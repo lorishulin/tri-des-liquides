@@ -73,6 +73,9 @@ button:disabled{opacity:.42;cursor:default}
  <button class="bigbtn ghost" id="soundBtnHome">🔊 Son : oui</button>
  <a class="bigbtn ghost" href="politique.html">🔒 Politique de confidentialité</a>
  <a class="bigbtn ghost" href="cgu.html">📜 Conditions d’utilisation (CGU)</a>
+ <a class="bigbtn ghost" href="suppression-donnees.html">🗑️ Suppression des données</a>
+ <button class="bigbtn ghost" id="eraseDataBtn">🗑️ Effacer mes données locales</button>
+ <p class="msg" id="eraseMsg"></p>
  <p class="wolf"><b>Michel :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p>
 </section>
 
@@ -135,7 +138,7 @@ button:disabled{opacity:.42;cursor:default}
  </div>
  <p class="wolf"><b>Michel :</b> « Regarde le liquide couler, c’est satisfaisant ! »</p>
 </section>
-<p class="wolf" style="margin-top:16px">Tri des Liquides — Core-C Studio · <a href="politique.html" style="color:#2dd4bf">Politique de confidentialité</a> · <a href="cgu.html" style="color:#2dd4bf">CGU</a></p>
+<p class="wolf" style="margin-top:16px">Tri des Liquides — Core-C Studio · <a href="politique.html" style="color:#2dd4bf">Politique de confidentialité</a> · <a href="cgu.html" style="color:#2dd4bf">CGU</a> · <a href="suppression-donnees.html" style="color:#2dd4bf">Suppression des données</a></p>
 </main>
 
 <div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité simulée">
@@ -464,5 +467,6 @@ $("howPlay").addEventListener("click",startGame);
 $("levelsBtn").onclick=()=>{render();show("levelsScreen")};
 $("howBtn").onclick=()=>show("howScreen");
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(!busy){render();show("home")}});
+$("eraseDataBtn").onclick=()=>{if(!confirm("Effacer toutes tes données locales ? Progression, étoiles, gemmes, indices, réponses et réglages seront perdus définitivement."))return;try{localStorage.removeItem("tri-etoiles")}catch(e){}unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;load(0);render();show("home");$("eraseMsg").textContent="✅ Tes données locales ont été effacées.";beep(880)};
 load(level);show("home");
 </script></body></html>
