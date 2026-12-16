@@ -13,9 +13,9 @@ h1{margin:0;font-size:36px;letter-spacing:-.03em;font-weight:850}.sub{text-align
 .screen{display:none}.screen.on{display:block;animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 button{font:inherit;border:1px solid transparent;border-radius:16px;padding:13px 16px;font-weight:760;cursor:pointer;background:linear-gradient(180deg,#35e0c8,#18b7a4);color:#06231f;box-shadow:0 10px 24px #14b8a633,inset 0 1px 0 #fff8;transition:.16s}
 button:hover{filter:brightness(1.05)}button:active{transform:translateY(1px) scale(.99)}
-button.ghost{background:#ffffff0d;color:var(--txt);box-shadow:none;border-color:var(--line)}
-button.bigbtn{display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0;font-size:17px;padding:16px 18px;text-align:left}
-button.bigbtn:after{content:"›";font-size:24px;opacity:.55}
+button.ghost,a.ghost{background:#ffffff0d;color:var(--txt);box-shadow:none;border-color:var(--line)}
+button.bigbtn,a.bigbtn{display:flex;text-decoration:none;align-items:center;justify-content:space-between;width:100%;margin:10px 0;font-size:17px;padding:16px 18px;text-align:left}
+button.bigbtn:after,a.bigbtn:after{content:"›";font-size:24px;opacity:.55}
 button:disabled{opacity:.42;cursor:default}
 .hero{display:flex;justify-content:center;gap:10px;margin:4px 0 14px}.hero i{width:34px;height:86px;border:2px solid #cfe8f2aa;border-top:0;border-radius:0 0 17px 17px;position:relative;overflow:hidden;background:linear-gradient(90deg,#fff2,#fff0 45%,#fff1)}
 .hero i:before{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(180deg,#fb7185,#e11d48)}
@@ -71,6 +71,7 @@ button:disabled{opacity:.42;cursor:default}
  <button class="bigbtn ghost" id="dailyBtn">🎁 Récompense quotidienne</button>
  <button class="bigbtn ghost" id="howBtn">❓ Comment jouer</button>
  <button class="bigbtn ghost" id="soundBtnHome">🔊 Son : oui</button>
+ <a class="bigbtn ghost" href="politique.html">🔒 Politique de confidentialité</a>
  <p class="wolf"><b>Michel :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p>
 </section>
 
@@ -133,6 +134,7 @@ button:disabled{opacity:.42;cursor:default}
  </div>
  <p class="wolf"><b>Michel :</b> « Regarde le liquide couler, c’est satisfaisant ! »</p>
 </section>
+<p class="wolf" style="margin-top:16px">Tri des Liquides — Core-C Studio · <a href="politique.html" style="color:#2dd4bf">Politique de confidentialité</a></p>
 </main>
 
 <div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité simulée">
