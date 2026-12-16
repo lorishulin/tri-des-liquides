@@ -223,10 +223,10 @@ function solveState(start,limit){
  }
  return null;
 }
-function generateLevel(n){
+function generateLevel(n,maxAttempts,solverLimit){
  // n = numero affiche (>15). Melange par echanges, puis verification solveur obligatoire.
  const colors=colorsForLevel(n);
- for(let attempt=0;attempt<220;attempt++){
+ for(let attempt=0;attempt<(maxAttempts||220);attempt++){
   const rand=rng(n*2654435761+attempt*40503+97);
   const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,c,c,c]);tubes.push([],[]);
   const swaps=Math.min(90,26+Math.floor((n-15)*1.6)+attempt%7);
@@ -240,33 +240,57 @@ function generateLevel(n){
   if(tubes.slice(0,colors).some(t=>new Set(t).size===1))continue;
   const mixed=tubes.slice(0,colors).reduce((acc,t)=>acc+new Set(t).size-1,0);
   if(mixed<colors)continue;
-  const path=solveState(tubes,90000);
+  const path=solveState(tubes,solverLimit||90000);
   if(path&&path.length>=colors*2)return tubes;
  }
  // Secours sur : motif regulier verifie par le meme solveur.
  for(let shift=1;shift<colors;shift++){
   const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,(c+shift)%colors,c,(c+shift)%colors]);tubes.push([],[]);
-  if(solveState(tubes,90000))return tubes;
+  if(solveState(tubes,solverLimit||90000))return tubes;
+ }
+ return LEVELS[LEVELS.length-1].map(t=>t.slice());
+}
+function fallbackLevel(n){
+ // Secours immediat, toujours gagnable : motif regulier verifie, sinon dernier niveau fait main.
+ const colors=colorsForLevel(n);
+ for(let shift=1;shift<colors;shift++){
+  const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,(c+shift)%colors,c,(c+shift)%colors]);tubes.push([],[]);
+  if(solveState(tubes,60000))return tubes;
  }
  return LEVELS[LEVELS.length-1].map(t=>t.slice());
 }
 function getLevelData(i){
  if(i<LEVELS.length)return LEVELS[i];
  const n=i+1;
- if(!genCache[n]){genCache[n]=generateLevel(n);persist()}
+ if(!genCache[n]){
+  // Le joueur arrive avant la preparation : essai rapide seulement, jamais de blocage.
+  // Si ca ne suffit pas, niveau de secours gagnable tout de suite.
+  try{genCache[n]=generateLevel(n,18,22000)}catch(e){genCache[n]=fallbackLevel(n)}
+  persist();
+ }
  return genCache[n];
 }
-let preparing=new Set();
+let preparing=false,prepareTarget=-1;
 function ensureAhead(i){
- // Pendant qu'on joue le niveau i, on prepare i+1 et surtout i+2 (ex. niveau 3 -> niveau 5 pret).
- [i+1,i+2].forEach(j=>{
-  if(j<LEVELS.length||genCache[j+1]||preparing.has(j))return;
-  preparing.add(j);
-  setTimeout(()=>{try{getLevelData(j)}catch(e){}preparing.delete(j)},30);
- });
+ // Pendant qu'on joue le niveau i, on prepare i+1 puis i+2 (ex. niveau 3 -> niveau 5 pret).
+ // Si le joueur avance plus vite que la generation, la file rattrape au fur et a mesure
+ // jusqu'a revenir a +2 d'avance, sans jamais bloquer le joueur.
+ prepareTarget=Math.max(prepareTarget,i+2);
+ if(preparing)return;
+ preparing=true;
+ const step=()=>{
+  let next=-1;
+  for(let j=LEVELS.length;j<=prepareTarget;j++){if(!genCache[j+1]){next=j;break}}
+  if(next===-1){preparing=false;return}
+  setTimeout(()=>{
+   try{genCache[next+1]=generateLevel(next+1);persist()}catch(e){try{genCache[next+1]=fallbackLevel(next+1);persist()}catch(_){}}
+   step(); // continue jusqu'a +2 d'avance, meme si le joueur a avance entre-temps
+  },30);
+ };
+ step();
 }
 /*GEN-END*/
-function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist()}
+function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);setTimeout(()=>ensureAhead(level),400);setTimeout(()=>ensureAhead(level),1500);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist()}
 function segEl(c,isTop){const s=document.createElement("div");s.className="seg"+(isTop?" top":"");s.style.background=COLORS[c].c;s.title=COLORS[c].n;return s}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function canClaimDaily(){return lastDaily!==todayKey()}
