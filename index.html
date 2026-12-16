@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tri des Liquides — Michel le loup astronaute</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#2b3a8f,#10163d 55%,#070a24);color:#fff;min-height:100dvh;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 130px 90px,#fff7,transparent),radial-gradient(2px 2px at 260px 50px,#ffe9a8aa,transparent),radial-gradient(1.5px 1.5px at 70px 180px,#fff6,transparent);background-size:320px 240px;opacity:.8}
+main{position:relative;max-width:560px;margin:auto;padding:16px 14px 28px}
+h1{margin:6px 0 2px;font-size:38px;text-align:center}.sub{text-align:center;opacity:.92;margin:0 0 14px;line-height:1.35}
+.card{background:#ffffff14;border:1px solid #ffffff2a;border-radius:24px;padding:16px;box-shadow:0 18px 50px #0006}
+.screen{display:none}.screen.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+button{font:inherit;border:0;border-radius:16px;padding:13px 16px;font-weight:850;cursor:pointer;background:#ffd84d;color:#241a00;box-shadow:0 4px 0 #c79a00}button:active{transform:translateY(2px);box-shadow:0 2px 0 #c79a00}
+button.ghost{background:#ffffff1c;color:#fff;box-shadow:none;border:1px solid #ffffff38}
+button.bigbtn{display:block;width:100%;margin:10px 0;font-size:20px;padding:16px}
+button:disabled{opacity:.45;cursor:default}
+.hero{text-align:center;font-size:64px;line-height:1.1}.progress{text-align:center;font-weight:800;background:#ffffff18;border:1px solid #ffffff2c;border-radius:999px;padding:9px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{background:#ffffff1f;border:1px solid #ffffff33;padding:7px 11px;border-radius:999px;font-weight:750}
+.levelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.levelgrid button{padding:18px 0;font-size:20px}
+#boardWrap{position:relative}
+#board{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 14px;padding:34px 2px 14px;min-height:310px}
+.tube{width:62px;height:192px;border:3px solid #dfe8ffcc;border-top:0;border-radius:0 0 29px 29px;position:relative;display:flex;flex-direction:column-reverse;overflow:visible;background:linear-gradient(90deg,#ffffff14,#ffffff05 42%,#ffffff1c);cursor:pointer;transition:transform .18s ease,border-color .18s;z-index:1}
+.tube:before{content:"";position:absolute;top:-3px;left:-5px;right:-5px;height:9px;border:3px solid #dfe8ffcc;border-radius:9px;background:#ffffff14;z-index:4;pointer-events:none}
+.tube .glass{position:absolute;inset:0;border-radius:0 0 26px 26px;overflow:hidden;display:flex;flex-direction:column-reverse;pointer-events:none}
+.tube .shine{position:absolute;top:14px;bottom:16px;left:8px;width:9px;border-radius:99px;background:linear-gradient(#ffffff55,#ffffff08);z-index:3;pointer-events:none}
+.tube.sel{transform:translateY(-15px);border-color:#ffd84d}
+.tube.pouring{transition:transform .48s cubic-bezier(.45,0,.25,1);z-index:6}
+.tube.hintA{outline:4px solid #7cfc9a;outline-offset:4px}.tube.hintB{outline:4px solid #ffd84d;outline-offset:4px}
+.badge{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#10240f;background:#7cfc9a;z-index:7;box-shadow:0 3px 10px #0008;animation:bob .7s ease-in-out infinite alternate}
+.badge.b{background:#ffd84d;color:#332600}@keyframes bob{to{transform:translate(-50%,-5px)}}
+.seg{height:25%;width:100%;position:relative;flex:0 0 auto;transition:height .30s ease-in-out;box-shadow:inset 0 -7px 12px #0003,inset 0 5px 8px #fff3}
+.seg.top:before{content:"";position:absolute;left:-8%;right:-8%;top:-6px;height:12px;border-radius:50%;background:inherit;filter:brightness(1.18);animation:wave 1.15s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateX(-2px) rotate(-1.2deg)}to{transform:translateX(2px) rotate(1.2deg)}}
+.seg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 28% 72%,#ffffffa8 0 2px,transparent 3px),radial-gradient(circle at 68% 42%,#ffffff88 0 1.6px,transparent 2.6px),radial-gradient(circle at 48% 86%,#ffffff77 0 1.3px,transparent 2.3px);animation:bubbles 1.8s linear infinite;opacity:.75}
+@keyframes bubbles{from{background-position:0 10px,0 4px,0 14px}to{background-position:0 -18px,0 -22px,0 -14px}}
+#stream{position:absolute;width:7px;border-radius:99px;z-index:5;pointer-events:none;transform-origin:50% 0;opacity:0;box-shadow:0 0 8px #fff5}
+#stream.on{opacity:.92;animation:flow .22s linear infinite}
+@keyframes flow{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.msg{text-align:center;min-height:30px;font-weight:850;font-size:18px;margin:8px;line-height:1.3}
+.msg.hintmsg{background:linear-gradient(135deg,#173d24,#243b12);border:1px solid #7cfc9a88;border-radius:16px;padding:11px}
+.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.wolf{text-align:center;font-size:15px;opacity:.95}.wolf b{font-size:17px}
+#win{display:none;text-align:center;padding:12px}#win.show{display:block}.big{font-size:44px}
+.confetti{position:fixed;top:-10px;font-size:22px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:20}@keyframes fall{to{transform:translateY(105dvh) rotate(340deg);opacity:.2}}
+.modal{position:fixed;inset:0;background:#05071add;display:none;place-items:center;z-index:30;padding:18px}.modal.on{display:grid}
+.adbox{max-width:430px;width:100%;background:linear-gradient(160deg,#fff,#dfe8ff);color:#17204d;border-radius:26px;padding:22px;text-align:center;box-shadow:0 24px 70px #000a}
+.adbox .adicon{font-size:64px}.adbox h2{margin:6px}.adbar{height:12px;background:#cbd5f5;border-radius:99px;overflow:hidden;margin:16px 0}.adbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd84d,#ff8a3d);transition:width .25s linear}
+.small{font-size:13px;opacity:.75}.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.shopgrid button{padding:16px 8px;line-height:1.35}.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.day{background:#ffffff18;border:1px solid #ffffff33;border-radius:16px;padding:13px 4px;text-align:center;font-weight:850}.day.done{background:#2e7d32}.day.today{outline:3px solid #ffd84d}.how li{margin:11px 0;line-height:1.4;font-size:17px}
+@media(max-width:380px){.tube{width:54px;height:170px}h1{font-size:31px}#board{gap:18px 10px}}
+@media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge{animation:none}}
+</style></head><body><div class="stars"></div><main>
+<h1>✨ Tri des Liquides</h1><p class="sub">🐺 Michel le loup astronaute a mélangé les liquides colorés.<br>Trie chaque couleur dans son tube !</p>
+
+<section class="card screen on" id="home">
+ <div class="hero">🐺🚀</div>
+ <div class="progress" id="homeProgress">⭐ 0 étoile</div>
+ <button class="bigbtn" id="playBtn">▶ Jouer</button>
+ <button class="bigbtn ghost" id="levelsBtn">🗺️ Niveaux</button>
+ <button class="bigbtn ghost" id="shopBtn">🛒 Boutique 💎</button>
+ <button class="bigbtn ghost" id="dailyBtn">🎁 Récompense quotidienne</button>
+ <button class="bigbtn ghost" id="howBtn">❓ Comment jouer</button>
+ <button class="bigbtn ghost" id="soundBtnHome">🔊 Son : oui</button>
+ <p class="wolf"><b>Michel :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p>
+</section>
+
+<section class="card screen" id="levelsScreen">
+ <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🗺️ Niveaux</span></div>
+ <div class="levelgrid" id="levelGrid"></div>
+</section>
+
+<section class="card screen" id="howScreen">
+ <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">❓ Comment jouer</span></div>
+ <ol class="how">
+  <li>Touche un tube pour le soulever.</li>
+  <li>Touche un autre tube : le liquide coule dedans.</li>
+  <li>On peut verser seulement sur la <b>même couleur</b>, ou dans un tube vide.</li>
+  <li>Gagne quand chaque tube plein contient <b>une seule couleur</b>.</li>
+  <li>💡 <b>Indice</b> : juste un petit coup, le tube <b>1</b> puis le tube <b>2</b>.</li>
+  <li>🧠 <b>Réponse</b> : Michel résout tout le niveau, coup par coup, automatiquement.</li>
+  <li>📺 Une pub récompense peut donner un indice ou une réponse en plus.</li>
+ </ol>
+ <button class="bigbtn" id="howPlay">▶ Jouer</button>
+</section>
+
+<section class="card screen" id="shopScreen">
+ <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🛒 Boutique</span><span class="pill gemPill">💎 0</span></div>
+ <p class="wolf"><b>Acheter des gemmes</b> — prototype : aucun vrai paiement pour l’instant.</p>
+ <div class="shopgrid">
+  <button data-buy-gems="50">💎 50 gemmes<br><small>0,99 € simulé</small></button>
+  <button data-buy-gems="150">💎 150 gemmes<br><small>2,99 € simulé</small></button>
+  <button data-buy-gems="400">💎 400 gemmes<br><small>5,99 € simulé</small></button>
+  <button id="adGemsBtn">📺 Pub simulée<br><small>+10 gemmes gratuites</small></button>
+ </div>
+ <p class="wolf"><b>Utiliser les gemmes</b></p>
+ <div class="shopgrid">
+  <button id="buyHintBtn">💡 +1 indice<br><small>5 💎</small></button>
+  <button id="buyAnswerBtn">🧠 +1 réponse<br><small>20 💎</small></button>
+ </div>
+ <p class="msg" id="shopMsg"></p>
+</section>
+
+<section class="card screen" id="dailyScreen">
+ <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🎁 Récompense quotidienne</span><span class="pill gemPill">💎 0</span></div>
+ <p class="wolf">Reviens chaque jour pour gagner des gemmes. Jour 7 = gros cadeau !</p>
+ <div class="daygrid" id="dayGrid"></div>
+ <button class="bigbtn" id="claimDailyBtn">🎁 Réclamer</button>
+ <p class="msg" id="dailyMsg"></p>
+</section>
+
+<section class="card screen" id="game">
+ <div class="top"><button class="ghost" data-home>☰ Menu</button><span class="pill" id="lvl">Niveau 1</span><span class="pill" id="moves">Coups : 0</span><span class="pill" id="score">⭐ 0</span><span class="pill gemPill">💎 0</span></div>
+ <div id="boardWrap"><div id="board"></div><div id="stream"></div></div>
+ <p class="msg" id="msg">Touche un tube, puis un autre tube.</p>
+ <div id="win"><div class="big">🎉⭐🐺</div><h2>Niveau terminé !</h2><p id="winTxt"></p><button id="next">Niveau suivant ➜</button></div>
+ <div class="row">
+  <button class="ghost" id="undo">↩ Annuler</button><button class="ghost" id="restart">↻ Recommencer</button>
+  <button class="ghost" id="hintBtn">💡 Indice</button>
+  <button class="ghost" id="answerBtn">🧠 Réponse</button>
+  <button class="ghost" id="adHintBtn">📺 Pub = +1 indice</button>
+  <button class="ghost" id="adAnswerBtn">📺 Pub = +1 réponse</button>
+  <button class="ghost" id="soundBtn">🔊 Son</button>
+ </div>
+ <p class="wolf"><b>Michel :</b> « Regarde le liquide couler, c’est satisfaisant ! »</p>
+</section>
+</main>
+
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité simulée">
+ <div class="adbox">
+  <div class="adicon" id="adIcon">📺</div>
+  <h2 id="adTitle">Publicité simulée</h2>
+  <p id="adText">Prototype : plus tard, une vraie pub AdMob pourra apparaître ici.</p>
+  <div class="adbar"><i id="adFill"></i></div>
+  <p><b id="adCount">5</b> secondes…</p>
+  <button id="adClose" disabled>Fermer</button>
+  <p class="small">Aucune vraie publicité pour l’instant.</p>
+ </div>
+</div>
+
+<script>
+"use strict";
+const COLORS=[
+ {n:"rouge",c:"linear-gradient(#ff7a7a,#e51f3d)",solid:"#f0445c"},{n:"bleu",c:"linear-gradient(#7ac7ff,#1663d9)",solid:"#3d8fe8"},
+ {n:"jaune",c:"linear-gradient(#ffe98a,#f5b800)",solid:"#ffcf2e"},{n:"vert",c:"linear-gradient(#8affb0,#0da653)",solid:"#35c96f"},
+ {n:"violet",c:"linear-gradient(#d6a6ff,#7b2bd6)",solid:"#a45ce8"},{n:"orange",c:"linear-gradient(#ffc37a,#f06400)",solid:"#ff8a2a"},
+ {n:"rose",c:"linear-gradient(#ffb3dd,#e83e9b)",solid:"#f46bb4"},{n:"cyan",c:"linear-gradient(#a8fff4,#00a8a8)",solid:"#25c8c0"}];
+const CAP=4;
+const LEVELS=[
+ [[0,1,0,1],[1,0,1,0],[],[]],
+ [[0,1,2,0],[2,0,1,2],[1,2,0,1],[],[]],
+ [[0,1,2,3],[3,2,1,0],[1,3,0,2],[2,0,3,1],[],[]],
+ [[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2],[],[]],
+ [[0,1,2,3],[4,3,2,1],[1,4,0,3],[2,0,4,2],[3,1,4,0],[],[]],
+ [[0,1,2,3],[4,0,1,2],[3,4,0,1],[2,3,4,0],[1,2,3,4],[],[]],
+ [[0,1,2,3],[4,5,0,1],[2,3,4,5],[5,4,3,2],[1,0,5,4],[3,2,1,0],[],[]],
+ [[0,1,2,3],[4,5,6,0],[1,2,3,4],[5,6,0,1],[2,3,4,5],[6,0,1,2],[3,4,5,6],[],[]],
+ [[0,1,2,3],[4,5,6,7],[7,6,5,4],[3,2,1,0],[0,2,4,6],[1,3,5,7],[6,4,2,0],[7,5,3,1],[],[]],
+ [[4,1,3,1],[2,3,3,4],[1,3,4,2],[0,2,0,4],[1,2,0,0],[],[]],
+ [[3,2,0,2],[2,4,0,3],[1,4,0,0],[1,2,3,1],[3,4,1,4],[],[]],
+ [[3,3,1,0],[1,5,0,4],[4,1,2,2],[1,5,4,3],[5,3,0,2],[4,5,2,0],[],[]],
+ [[3,0,3,5],[4,1,2,5],[0,0,5,5],[4,1,2,1],[4,4,1,2],[3,2,3,0],[],[]],
+ [[0,1,3,4],[2,2,6,1],[4,4,3,4],[5,3,0,5],[1,0,2,3],[6,5,1,0],[6,6,2,5],[],[]],
+ [[6,5,6,5],[5,0,2,4],[2,6,3,6],[1,4,2,3],[1,5,0,0],[0,3,4,1],[1,2,3,4],[],[]]
+];
+let save;try{save=JSON.parse(localStorage.getItem("tri-etoiles")||"{}")}catch(e){save={}}
+let unlocked=Math.min(LEVELS.length,Math.max(1,save.unlocked||1)),stars=save.stars||0,sound=save.sound!==false;
+let hints=(typeof save.hints==="number"?save.hints:3),answers=(typeof save.answers==="number"?save.answers:1),wins=save.wins||0;
+let gems=(typeof save.gems==="number"?save.gems:20),dailyDay=save.dailyDay||0,lastDaily=save.lastDaily||"";
+const DAILY=[5,10,15,20,25,30,50];
+let level=Math.min(unlocked-1,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,adTimer=null,adDone=null,hist=[];
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function persist(){try{localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily}))}catch(e){}}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function msg(s,hint=false){const m=$("msg");m.textContent=s;m.className="msg"+(hint?" hintmsg":"")}
+function topRun(t){if(!t.length)return{color:-1,count:0};const c=t[t.length-1];let n=0;for(let i=t.length-1;i>=0&&t[i]===c;i--)n++;return{color:c,count:n}}
+function canPour(a,b){if(a===b||!tubes[a].length||tubes[b].length>=CAP)return false;const r=topRun(tubes[a]);return !tubes[b].length||tubes[b][tubes[b].length-1]===r.color}
+function isSolved(t){return t.length===0||(t.length===CAP&&t.every(x=>x===t[0]))}
+function load(i){level=i;tubes=LEVELS[i].map(t=>t.slice());selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist()}
+function segEl(c,isTop){const s=document.createElement("div");s.className="seg"+(isTop?" top":"");s.style.background=COLORS[c].c;s.title=COLORS[c].n;return s}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function canClaimDaily(){return lastDaily!==todayKey()}
+function renderDaily(){const g=$("dayGrid");if(!g)return;g.innerHTML="";DAILY.forEach((n,i)=>{const d=document.createElement("div");d.className="day"+(i<dailyDay?" done":"")+((i===dailyDay&&canClaimDaily())?" today":"");d.innerHTML="Jour "+(i+1)+"<br>💎 "+n+(i<dailyDay?"<br>✓":"");g.appendChild(d)});const b=$("claimDailyBtn");b.disabled=!canClaimDaily();b.textContent=canClaimDaily()?("🎁 Réclamer +"+DAILY[dailyDay]+" 💎"):"✓ Déjà réclamé aujourd’hui"}
+function render(){
+ $("lvl").textContent="Niveau "+(level+1)+" / "+LEVELS.length;$("moves").textContent="Coups : "+moves;$("score").textContent="⭐ "+stars;
+ $("homeProgress").textContent="⭐ "+stars+" étoile"+(stars>1?"s":"")+" • 💎 "+gems+" gemmes • Niveau "+unlocked+" débloqué • 💡 "+hints+" indice"+(hints>1?"s":"")+" • 🧠 "+answers;
+ document.querySelectorAll(".gemPill").forEach(e=>e.textContent="💎 "+gems);
+ $("dailyBtn").textContent=canClaimDaily()?"🎁 Récompense quotidienne — à réclamer !":"🎁 Récompense quotidienne ✓";
+ renderDaily();
+ $("hintBtn").textContent="💡 Indice ("+hints+")";$("answerBtn").textContent="🧠 Réponse ("+answers+")";
+ $("soundBtn").textContent=sound?"🔊 Son":"🔇 Son";$("soundBtnHome").textContent=sound?"🔊 Son : oui":"🔇 Son : non";
+ const grid=$("levelGrid");grid.innerHTML="";
+ LEVELS.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i<unlocked?("⭐ "+(i+1)):"🔒";b.disabled=i>=unlocked;b.className=i===level?"":"ghost";b.onclick=()=>{load(i);show("game")};grid.appendChild(b)});
+ const bd=$("board");bd.innerHTML="";
+ tubes.forEach((t,i)=>{
+  const d=document.createElement("div");
+  d.className="tube"+(i===selected?" sel":"")+(hintPair&&hintPair[0]===i?" hintA":"")+(hintPair&&hintPair[1]===i?" hintB":"");
+  d.setAttribute("role","button");d.setAttribute("aria-label","Tube "+(i+1));
+  const glass=document.createElement("div");glass.className="glass";
+  t.forEach((c,j)=>glass.appendChild(segEl(c,j===t.length-1)));
+  d.appendChild(glass);
+  const shine=document.createElement("div");shine.className="shine";d.appendChild(shine);
+  if(hintPair&&(hintPair[0]===i||hintPair[1]===i)){const b=document.createElement("span");b.className="badge"+(hintPair[1]===i?" b":"");b.textContent=hintPair[0]===i?"1":"2";d.appendChild(b)}
+  d.onclick=()=>tap(i);bd.appendChild(d);
+ });
+}
+async function pour(a,b){
+ hist.push({tubes:tubes.map(t=>t.slice()),moves});if(hist.length>60)hist.shift();
+ busy=true;hintPair=null;
+ const els=[...document.querySelectorAll(".tube")],src=els[a],dst=els[b],wrap=$("boardWrap");
+ const sr=src.getBoundingClientRect(),dr=dst.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+ const dir=dr.left>=sr.left?1:-1;
+ const dx=(dr.left+dr.width/2)-(sr.left+sr.width/2)-dir*(dr.width*.72);
+ const dy=(dr.top-sr.top)-58;
+ src.classList.add("pouring");src.style.transform=`translate(${dx}px,${dy}px) rotate(${dir*58}deg)`;
+ const r=topRun(tubes[a]),n=Math.min(r.count,CAP-tubes[b].length);
+ beep(420,.16);
+ await sleep(470);
+ // Filet de liquide entre la bouche du tube penché et le tube cible.
+ const stream=$("stream");
+ const x1=sr.left-wr.left+sr.width/2+dx+dir*sr.width*.48,y1=sr.top-wr.top+dy+18;
+ const x2=dr.left-wr.left+dr.width/2,y2=dr.top-wr.top+8;
+ const len=Math.max(24,Math.hypot(x2-x1,y2-y1)),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;
+ stream.style.left=(x1-3.5)+"px";stream.style.top=y1+"px";stream.style.height=len+"px";
+ stream.style.background=`linear-gradient(${COLORS[r.color].solid},${COLORS[r.color].solid}cc)`;
+ stream.style.transform=`rotate(${ang}deg)`;stream.className="on";
+ // Transfert unité par unité : le niveau descend et monte doucement.
+ for(let k=0;k<n;k++){
+  const sGlass=src.querySelector(".glass"),dGlass=dst.querySelector(".glass");
+  const topSeg=sGlass.lastElementChild;
+  if(topSeg){topSeg.classList.remove("top");topSeg.style.height="0%"}
+  const ns=segEl(r.color,true);ns.style.height="0%";dGlass.appendChild(ns);
+  requestAnimationFrame(()=>{ns.style.height="25%"});
+  tubes[b].push(tubes[a].pop());
+  beep(540+k*90,.11);
+  await sleep(315);
+  if(topSeg)topSeg.remove();
+  [...sGlass.children].forEach((el,j,arr)=>el.classList.toggle("top",j===arr.length-1));
+ }
+ stream.className="";src.style.transform="";src.classList.remove("pouring");
+ await sleep(240);
+ moves++;busy=false;
+ if(tubes.every(isSolved)){
+  won=true;wins++;const gain=Math.max(1,4-Math.floor(moves/12));stars+=gain;
+  const gemGain=(Math.random()<0.45)?(3+Math.floor(Math.random()*6)):0;gems+=gemGain;
+  if(level+1<LEVELS.length)unlocked=Math.max(unlocked,level+2);
+  $("winTxt").textContent="Tu gagnes "+gain+" étoile"+(gain>1?"s":"")+" en "+moves+" coups !"+(gemGain?" Bonus : +"+gemGain+" 💎 gemmes !":"");
+  $("win").className="show";$("next").textContent=level+1<LEVELS.length?"Niveau suivant ➜":"Rejouer le dernier niveau";
+  confetti();[523,659,784,1046].forEach((f,j)=>setTimeout(()=>beep(f,.16),j*110));msg("Toutes les couleurs sont triées ! 🎉");
+ }else msg("Bien ! Le liquide a coulé. 💧");
+ render();persist();
+}
+function tap(i){
+ if(won||busy)return;
+ if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;hintPair=null;beep(520);render();return}
+ if(selected===i){selected=-1;render();return}
+ const a=selected;selected=-1;
+ if(!canPour(a,i)){msg("Impossible : même couleur dessus, ou tube vide.");beep(180,.12);render();return}
+ render();pour(a,i);
+}
+function confetti(){for(let i=0;i<32;i++){const s=document.createElement("span");s.className="confetti";s.textContent=["⭐","✨","💧"][i%3];s.style.left=(Math.random()*96)+"vw";s.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+function findHint(){
+ let best=null;
+ for(let a=0;a<tubes.length&&!best;a++)for(let b=0;b<tubes.length;b++){
+  if(!canPour(a,b)||isSolved(tubes[a]))continue;
+  if(tubes[b].length){best=[a,b];break}
+ }
+ if(!best)for(let a=0;a<tubes.length&&!best;a++)for(let b=0;b<tubes.length;b++){
+  if(canPour(a,b)&&!isSolved(tubes[a])&&new Set(tubes[a]).size>1){best=[a,b];break}
+ }
+ return best;
+}
+
+function solveCurrent(){
+ const start=tubes.map(t=>t.slice());
+ const solvedSt=st=>st.every(t=>!t.length||(t.length===CAP&&t.every(x=>x===t[0])));
+ const heur=st=>{let h=0;for(const t of st){if(t.length){h+=new Set(t).size-1;if(new Set(t).size===1&&t.length<CAP)h+=.5}}return h};
+ const key=st=>st.map(t=>t.join(",")).sort().join("|");
+ // Tas binaire simple pour A*
+ const heap=[];const push=it=>{heap.push(it);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p].f<=heap[i].f)break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}};
+ const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){let l=2*i+1,r=l+1,m=i;if(l<heap.length&&heap[l].f<heap[m].f)m=l;if(r<heap.length&&heap[r].f<heap[m].f)m=r;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
+ push({f:heur(start)*1.5,g:0,st:start,path:[]});
+ const seen=new Map([[key(start),0]]);let expansions=0;
+ while(heap.length){
+  const cur=pop();expansions++;
+  if(solvedSt(cur.st))return cur.path;
+  if(expansions>120000)return null;
+  const st=cur.st,firstEmpty=st.findIndex(t=>!t.length),seenSrc=new Set();
+  for(let a=0;a<st.length;a++){
+   const t=st[a];if(!t.length||isSolved(t))continue;
+   const sig=t.join(",");if(seenSrc.has(sig))continue;seenSrc.add(sig);
+   const r=topRun(t),seenDst=new Set();
+   for(let b=0;b<st.length;b++){
+    const u=st[b];
+    if(a===b||u.length>=CAP||(u.length&&u[u.length-1]!==r.color))continue;
+    if(!u.length&&(b!==firstEmpty||new Set(t).size===1))continue;
+    const dsig=(u.length?u[u.length-1]:-1)+":"+u.length;if(seenDst.has(dsig))continue;seenDst.add(dsig);
+    const ns=st.map(x=>x.slice()),n=Math.min(r.count,CAP-u.length);
+    for(let k=0;k<n;k++)ns[b].push(ns[a].pop());
+    const kk=key(ns),g=cur.g+1;
+    if(seen.has(kk)&&seen.get(kk)<=g)continue;
+    seen.set(kk,g);push({f:g+heur(ns)*1.5,g,st:ns,path:cur.path.concat([[a,b]])});
+   }
+  }
+ }
+ return null;
+}
+async function autoSolve(path){
+ busy=true;
+ for(let i=0;i<path.length;i++){
+  const [a,b]=path[i];hintPair=[a,b];selected=a;render();
+  msg("🧠 Réponse, coup "+(i+1)+" / "+path.length+" : tube "+(a+1)+" → tube "+(b+1),true);
+  await sleep(650);selected=-1;render();
+  await pour(a,b); // pour() remet busy=false à la fin de chaque coup
+  busy=true;
+ }
+ busy=false;render();persist();
+}
+function showAd(seconds,title,text,icon,onDone){
+ adDone=onDone;$("adTitle").textContent=title;$("adText").textContent=text;$("adIcon").textContent=icon;
+ $("adModal").className="modal on";$("adClose").disabled=true;$("adClose").textContent="Fermer";
+ let left=seconds;$("adCount").textContent=left;$("adFill").style.width="0%";
+ clearInterval(adTimer);
+ adTimer=setInterval(()=>{
+  left--;$("adCount").textContent=Math.max(0,left);
+  $("adFill").style.width=((seconds-left)/seconds*100)+"%";
+  if(left<=0){clearInterval(adTimer);$("adClose").disabled=false;$("adClose").textContent="Fermer ✕";beep(880)}
+ },1000);
+}
+$("adClose").onclick=()=>{$("adModal").className="modal";const f=adDone;adDone=null;if(f)f()};
+$("adHintBtn").onclick=()=>{if(busy)return;showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub jusqu’au bout pour gagner +1 indice.","🎁",()=>{
+ hints++;persist();render();msg("🎁 Bravo ! Tu gagnes +1 indice. Tu en as "+hints+".",true);beep(990);
+})};
+$("adAnswerBtn").onclick=()=>{if(busy)return;showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub jusqu’au bout pour gagner +1 réponse complète.","🧠",()=>{
+ answers++;persist();render();msg("🎁 Bravo ! Tu gagnes +1 réponse. Tu en as "+answers+".",true);beep(990);
+})};
+$("answerBtn").onclick=()=>{
+ if(busy||won)return;
+ let paidAnswer=false;
+ if(answers<=0){if(gems>=20){gems-=20;paidAnswer=true}else{msg("Plus de réponse ! Il faut 20 💎, ou touche « 📺 Pub = +1 réponse ».",true);beep(220);return}}
+ msg("🧠 Michel cherche la solution complète…",true);
+ setTimeout(()=>{
+  const path=solveCurrent();
+  if(!path){if(paidAnswer)gems+=20;persist();render();msg("🧠 Pas de solution depuis ici : recommence le niveau, puis demande la Réponse.",true);beep(220);return}
+  if(!path.length){msg("C’est déjà terminé ! 🎉",true);return}
+  if(!paidAnswer)answers--;persist();render();autoSolve(path);
+ },60);
+};
+$("hintBtn").onclick=()=>{
+ if(busy||won)return;
+ let paidHint=false;
+ if(hints<=0){if(gems>=5){gems-=5;paidHint=true}else{msg("Plus d’indice ! Il faut 5 💎, ou touche « 📺 Pub = +1 indice ».",true);beep(220);return}}
+ const best=findHint();
+ if(!best){msg("Aucun indice simple : essaie de libérer un tube.",true);return}
+ if(!paidHint)hints--;hintPair=best;selected=-1;persist();render();
+ msg("💡 Indice : verse le tube ① "+(best[0]+1)+" dans le tube ② "+(best[1]+1)+".",true);beep(880);
+};
+$("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("↩ Coup annulé.");render();persist()};
+$("shopBtn").onclick=()=>{render();show("shopScreen")};
+$("dailyBtn").onclick=()=>{render();show("dailyScreen")};
+document.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>{const n=+b.dataset.buyGems;gems+=n;persist();render();$("shopMsg").textContent="✅ Prototype : +"+n+" 💎 ajoutées, aucun vrai paiement.";beep(990)});
+$("adGemsBtn").onclick=()=>showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub pour gagner +10 gemmes.","💎",()=>{gems+=10;persist();render();$("shopMsg").textContent="🎁 +10 💎 gemmes ! Tu en as "+gems+".";beep(990)});
+$("buyHintBtn").onclick=()=>{if(gems<5){$("shopMsg").textContent="Pas assez de gemmes : il faut 5 💎.";return}gems-=5;hints++;persist();render();$("shopMsg").textContent="💡 +1 indice acheté. Indices : "+hints};
+$("buyAnswerBtn").onclick=()=>{if(gems<20){$("shopMsg").textContent="Pas assez de gemmes : il faut 20 💎.";return}gems-=20;answers++;persist();render();$("shopMsg").textContent="🧠 +1 réponse achetée. Réponses : "+answers};
+$("claimDailyBtn").onclick=()=>{if(!canClaimDaily())return;const n=DAILY[dailyDay];gems+=n;lastDaily=todayKey();dailyDay=(dailyDay+1)%7;persist();render();$("dailyMsg").textContent="🎁 +"+n+" 💎 gemmes ! Reviens demain pour la suite.";confetti();beep(990)};
+$("restart").onclick=()=>{if(!busy)load(level)};
+$("next").onclick=()=>{
+ const go=()=>{load(Math.min(level+1,LEVELS.length-1));show("game")};
+ // Pub interstitielle simulée de temps en temps : tous les 3 niveaux terminés.
+ if(wins>0&&wins%3===0)showAd(3,"Petite pub simulée","Prototype : une pub de temps en temps entre les niveaux, pas trop souvent.","📺",go);
+ else go();
+};
+function toggleSound(){sound=!sound;persist();render();beep(700)}
+$("soundBtn").onclick=toggleSound;$("soundBtnHome").onclick=toggleSound;
+function startGame(){show("game");try{load(level)}catch(e){tubes=LEVELS[level].map(t=>t.slice());render()}show("game")}
+$("playBtn").addEventListener("click",startGame);
+$("howPlay").addEventListener("click",startGame);
+$("levelsBtn").onclick=()=>{render();show("levelsScreen")};
+$("howBtn").onclick=()=>show("howScreen");
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(!busy){render();show("home")}});
+load(level);show("home");
+</script></body></html>
