@@ -73,9 +73,6 @@ h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-backg
 .levelgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .levelgrid button{padding:17px 0;font-size:17px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:5px}
 .levelgrid button.cur{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
-.how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.how li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px 15px;line-height:1.45;font-size:15.5px;color:#e2edf5}
-.how li svg{width:24px;height:24px;margin-top:1px}
 .balance{display:flex;align-items:center;gap:13px;border-radius:21px;padding:16px;margin-bottom:14px;background:linear-gradient(92deg,#164e63,#1e3a5f);border:1px solid #2dd4bf44;box-shadow:0 14px 30px #0006}
 .balance .gemdisc{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;color:#a5f3fc;background:linear-gradient(145deg,#0e7490,#155e75);box-shadow:inset 0 1px 0 #ffffff55,0 10px 20px #0006}
 .balance .gemdisc svg{width:31px;height:31px}
@@ -270,7 +267,7 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
   <button class="tile t-map" id="levelsBtn"><span class="thumb art-hero" style="background-position:50% 60%"></span><b>Niveaux</b><small id="levelsSub">Niveau 1 débloqué</small></button>
   <button class="tile t-shop" id="shopBtn"><span class="thumb art-shop" style="background-position:50% 55%"></span><b>Boutique</b><small>Gemmes et aides</small></button>
   <button class="tile t-gift" id="dailyBtn"><span class="dot" id="dailyDot"></span><span class="thumb art-gift" style="background-position:50% 52%"></span><b>Récompense</b><small id="dailySub">Chaque jour un cadeau</small></button>
-  <button class="tile t-help" id="howBtn"><span class="thumb art-wolf" style="background-size:190%;background-position:44% 14%"></span><b>Comment jouer</b><small>Les règles en 30 s</small></button>
+  <button class="tile t-help" id="tutoBtn"><span class="thumb art-wolf" style="background-size:190%;background-position:44% 14%"></span><b>Tutoriel</b><small>Michel t’explique tout</small></button>
  </div>
  <div class="wolfcard"><span class="avatar" role="img" aria-label="Michel le loup assis à côté d’une fiole"></span><p><b>Michel :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p></div>
  <p class="legalfoot">Tri des Liquides — Core-C Studio<br><a href="politique.html">Politique de confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="suppression-donnees.html">Suppression des données</a></p>
@@ -281,22 +278,6 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <div class="art art-hero banner banner-slim" style="background-position:50% 66%" role="img" aria-label="Fioles aux liquides colorés"></div>
  <p class="sub">Les niveaux sont infinis : les suivants sont créés à l’avance pendant que tu joues, de plus en plus complexes, et vérifiés gagnables.</p>
  <div class="levelgrid" id="levelGrid"></div>
-</section>
-
-<section class="screen" id="howScreen">
- <div class="screentitle"><button class="ghost backbtn" data-home aria-label="Retour"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h2>Comment jouer</h2></div>
- <div class="art art-wolf banner banner-slim" style="background-position:50% 30%" role="img" aria-label="Michel le loup à côté d’une fiole turquoise"></div>
- <ol class="how">
-  <li><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg><span>Touche un tube pour le soulever, puis touche un autre tube : le liquide coule dedans.</span></li>
-  <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>On peut verser seulement sur la <b>même couleur</b>, ou dans un tube vide.</span></li>
-  <li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span>Tu gagnes quand chaque tube plein contient <b>une seule couleur</b>.</span></li>
-  <li><svg class="ic ic-bulb" aria-hidden="true"><use href="#i-bulb"/></svg><span><b>Indice</b> : juste un petit coup, le tube <b>1</b> puis le tube <b>2</b>.</span></li>
-  <li><svg class="ic ic-wand" aria-hidden="true"><use href="#i-wand"/></svg><span><b>Réponse</b> : Michel résout tout le niveau, coup par coup, automatiquement.</span></li>
-  <li><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg><span>Plus d’indice ou de réponse ? Une pub ou quelques gemmes, et c’est reparti.</span></li>
-  <li><svg class="ic ic-gift" aria-hidden="true"><use href="#i-gift"/></svg><span>Reviens chaque jour : la récompense quotidienne donne gemmes, indices et réponses.</span></li>
- </ol>
-  <p style="margin-top:16px"><button class="ghost" id="tutoAgainBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button></p>
- <p style="margin-top:10px"><button class="playbtn" id="howPlay"> class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Jouer</span></button></p>
 </section>
 
 <section class="screen" id="shopScreen">
@@ -348,14 +329,13 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <div class="sheet">
   <button class="closex" data-close="settingsModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   <h2><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Réglages</h2>
-  <p class="sub2">Le son, les règles et tes données.</p>
+  <p class="sub2">Le son, le tutoriel et tes données.</p>
   <div class="stack">
    <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
     <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span style="font-weight:740">Son du jeu</span>
     <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
    </div>
    <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
-    <button id="settingsHowBtn"> class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Comment jouer</span></button>
    <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
    <a href="cgu.html"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Conditions d’utilisation (CGU)</span></a>
    <a href="suppression-donnees.html"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Suppression des données</span></a>
@@ -875,7 +855,6 @@ $("dailyBtn").onclick=openDaily;
 /* Réglages */
 $("gearBtn").onclick=()=>{render();openModal("settingsModal")};
 $("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();beep(700)};
-$("settingsHowBtn").onclick=()=>{closeModal("settingsModal");show("howScreen")};
 $("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
 $("eraseConfirmBtn").onclick=()=>{
  closeModal("eraseModal");
@@ -903,7 +882,7 @@ function maybeStartTuto(i){
  if(tutoDone){tutoActive=false;render();return}
  if(i===0){
   tutoActive=true;tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;
-  setTuto("Bienvenue ! Touche la fiole qui brille, celle avec la flèche : elle va se soulever.");
+  setTuto("Bienvenue, je t’explique tout ! But : chaque fiole pleine d’une seule couleur. Touche la fiole qui brille, celle avec la flèche : elle va se soulever.");
  }else if(i===1){
   tutoActive=true;
   if(!tutoHintDone){tutoStep="l2hint";setTuto("Niveau 2, petit rappel : on verse sur la même couleur, ou dans une fiole vide. Essaie le bouton Indice, il est gratuit pendant le tutoriel.")}
@@ -964,11 +943,11 @@ function tutoAfterPour(a,b){
  if(!tutoActive)return;
  if(tutoStep==="pouring1"){
   tutoStep="hint";
-  setTuto("Bien versé ! Maintenant essaie le bouton Indice qui brille, en bas : pendant le tutoriel il est gratuit, tu ne perds ni indice ni gemmes.");
+  setTuto("Bien versé ! L’Indice montre juste un petit coup, fiole 1 puis fiole 2. Essaie le bouton qui brille : gratuit pendant le tutoriel, tu ne perds rien.");
  }else if(tutoStep==="pouringHint"){
   if(level===0&&!tutoAnswerDone){
    tutoStep="answer";
-   setTuto("Parfait, tu as suivi l'indice ! Dernier essai : le bouton Réponse qui brille, gratuit pendant le tutoriel. Michel finit le niveau tout seul.");
+   setTuto("Parfait, tu as suivi l'indice ! Dernier essai : la Réponse, gratuite pendant le tutoriel, je résous tout le niveau. Après le tuto, sans aide, une pub ou des gemmes te débloquent.");
   }else if(!tutoAnswerDone){
    tutoStep="l2answer";
    setTuto("Parfait ! Essaie maintenant le bouton Réponse qui brille : gratuit pendant le tutoriel.");
@@ -980,7 +959,7 @@ function tutoAfterPour(a,b){
  if(won){
   if(level===0){
    tutoStep="l2next";
-   setTuto("Niveau 1 terminé, bravo ! Appuie sur Niveau suivant : petit rappel au niveau 2, toujours gratuit.");
+   setTuto("Niveau 1 terminé, bravo ! Les niveaux sont sans fin, ça monte très doucement puis ça plafonne, jamais impossible. Niveau suivant : petit rappel gratuit, et reviens chaque jour pour la récompense : gemmes, indices et réponses.");
   }else if(level===1){
    tutoDone=true;tutoActive=false;tutoStep="";persist();
    toast("Tutoriel terminé, bravo !");
@@ -990,23 +969,21 @@ function tutoAfterPour(a,b){
 }
 function endTuto(skipped){
  tutoDone=true;tutoActive=false;tutoStep="";persist();render();
- toast(skipped?"Tutoriel passé. Tu peux le refaire dans Comment jouer.":"Tutoriel terminé, bravo !");
+ toast(skipped?"Tutoriel passé. Tu peux le refaire depuis le menu, tuile Tutoriel.":"Tutoriel terminé, bravo !");
 }
 $("tutoSkip").onclick=()=>endTuto(true);
 function restartTuto(){
  tutoDone=false;tutoHintDone=false;tutoAnswerDone=false;persist();
  closeModal("settingsModal");load(0);show("game");
 }
-$("tutoAgainBtn").onclick=restartTuto;
+$("tutoBtn").onclick=restartTuto;
 $("settingsTutoBtn").onclick=restartTuto;
 
 /* Navigation */
 function startGame(){show("game");try{load(level)}catch(e){tubes=getLevelData(level).map(t=>t.slice());render()}show("game")}
 $("playBtn").addEventListener("click",startGame);
-$("howPlay").addEventListener("click",startGame);
 $("levelsBtn").onclick=()=>{render();show("levelsScreen")};
 $("shopBtn").onclick=()=>{render();show("shopScreen")};
-$("howBtn").onclick=()=>show("howScreen");
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{if(busy)return;render();show(b.dataset.nav)});
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(!busy){render();show("home")}});
 
