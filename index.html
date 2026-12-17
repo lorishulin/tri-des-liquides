@@ -224,6 +224,58 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 @media(max-height:500px){.tube{height:min(126px,36dvh)}#board[data-count="7"] .tube,#board[data-count="8"] .tube,#board[data-count="9"] .tube,#board[data-count="10"] .tube{height:min(118px,34dvh)}#board{padding-top:32px}.tutobar p{font-size:13.5px}.msgrow .avatar{display:none}.tabbar button{min-height:44px}}
 @media(hover:hover) and (pointer:fine){.tube:hover{transform:translateY(-6px)}.tube.sel:hover{transform:translateY(-18px) scale(1.035)}.tabbar button:hover{color:#e6f0f7}.tabbar button.on:hover{color:#04263b}}
 @media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge,.tube.tutoTarget,.tutoarrow,.controls button.tutoTarget{animation:none}.tabind{transition:none}.screen.on,#win.show,.sheet{animation:none}}
+
+/* Corrections captures 2026-12-17 : boutique lisible, victoire compacte, jeu téléphone sans défilement */
+.pack .packtxt{min-width:0}.pack small{display:inline-block;white-space:nowrap}.pack .was{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}.xmasbadge{white-space:nowrap}
+#win{padding:10px 12px;margin:6px 0;border-radius:18px;text-align:left}
+#win.show{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+#win h2{order:1;flex:1;min-width:0;margin:0;font-size:19px;line-height:1.15}
+#win .winart{order:2;width:44px;height:44px;aspect-ratio:1;margin:0;border-radius:13px;flex:0 0 auto}
+#win .nextTop{order:3;width:100%;min-height:46px;padding:10px 14px;font-size:16.5px;border-radius:15px;margin:1px 0 0}
+#winTxt{order:4;width:100%;margin:0;text-align:center;font-size:14px;line-height:1.25;font-weight:700}
+@media(max-width:699px){
+ main{padding:0 10px 78px}
+ .topbar{gap:6px;padding:calc(4px + env(safe-area-inset-top)) 0 5px}
+ .brand{gap:7px;font-size:15.5px}.brand .logo.avatar{width:34px;height:34px}
+ .topbar .pill{padding:5px 9px;font-size:13.5px}.iconbtn{width:44px;height:44px;border-radius:13px}
+ .gamehead{margin-top:4px;gap:5px}.gamehead .pill{padding:4px 8px;font-size:12.5px}
+ #boardWrap{margin-top:5px;border-radius:21px}
+ #board{gap:13px 10px;padding:34px 5px 11px}
+ .tube{width:56px;height:clamp(98px,17.5dvh,148px)}
+ #board[data-count="7"] .tube,#board[data-count="8"] .tube{width:52px;height:clamp(94px,16.5dvh,140px)}
+ #board[data-count="9"] .tube,#board[data-count="10"] .tube{width:48px;height:clamp(90px,15.5dvh,132px)}
+ .badge{top:-34px;width:27px;height:27px}.tutoarrow{top:-34px;width:27px;height:27px}
+ .tube.sel{transform:translateY(-13px) scale(1.03)}
+ .msgrow{gap:7px;margin:5px 1px}.msgrow .avatar{width:32px;height:32px}
+ .msg{font-size:13.5px;line-height:1.25;min-height:20px;margin:4px 2px}
+ .msg.hintmsg{padding:7px 9px;border-radius:13px}
+ .controls{gap:6px}.controls button{min-height:44px;padding:8px 5px;font-size:14px;border-radius:15px}
+ .controls button svg{width:19px;height:19px}.controls .count{min-width:22px;height:22px;font-size:12px}
+ .tabbar{bottom:calc(7px + env(safe-area-inset-bottom));width:min(532px,calc(100vw - 16px));padding:5px}
+ .tabind{top:5px;bottom:5px;left:5px;width:calc(50% - 5px)}
+ .tabbar button{min-height:48px;padding:7px 6px;font-size:15.5px}
+ .tutobar{gap:8px;margin-top:5px;padding:7px 9px;border-radius:16px}
+ .tutobar .avatar{width:34px;height:34px}.tutobar b{font-size:11.5px}
+ .tutobar p{font-size:13px;line-height:1.28}.tutobar .tutoskip{min-height:44px;padding:7px 8px;font-size:12px}
+ #game:has(.tutobar.on) .tube{height:clamp(88px,15.5dvh,124px)}
+ #game:has(#win.show) .tube{height:clamp(82px,14.5dvh,118px)}
+ #game:has(#win.show) .msgrow{display:none}
+ .pack{gap:10px;padding:12px}.pack .icwrap{width:45px;height:45px}.pack b{font-size:16px}
+ .pack small{font-size:12.8px}.pack .price{padding:8px 10px}
+}
+@media(max-width:360px){.pack small{font-size:11.8px}.pack .price{font-size:14px;padding:7px 8px}.brand{font-size:14.5px}}
+@media(orientation:landscape) and (max-height:620px){
+ #board{gap:12px 10px;padding:30px 6px 9px}
+ .tube{height:min(122px,34dvh)}
+ #board[data-count="7"] .tube,#board[data-count="8"] .tube,#board[data-count="9"] .tube,#board[data-count="10"] .tube{height:min(114px,32dvh)}
+ .msgrow{margin:4px 1px}.controls button{min-height:44px;padding:7px 5px}
+ #win{padding:8px 10px}#win .winart{width:36px;height:36px}#win .nextTop{min-height:44px}
+}
+@media(max-height:500px){
+ .tube{height:min(104px,31dvh)}
+ #board[data-count="7"] .tube,#board[data-count="8"] .tube,#board[data-count="9"] .tube,#board[data-count="10"] .tube{height:min(98px,29dvh)}
+ #board{padding-top:29px;padding-bottom:8px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.60 12.00 L19.75 13.54 L20.87 15.67 L18.57 16.39 L18.79 18.79 L16.39 18.57 L15.67 20.87 L13.54 19.75 L12.00 21.60 L10.46 19.75 L8.33 20.87 L7.61 18.57 L5.21 18.79 L5.43 16.39 L3.13 15.67 L4.25 13.54 L2.40 12.00 L4.25 10.46 L3.13 8.33 L5.43 7.61 L5.21 5.21 L7.61 5.43 L8.33 3.13 L10.46 4.25 L12.00 2.40 L13.54 4.25 L15.67 3.13 L16.39 5.43 L18.79 5.21 L18.57 7.61 L20.87 8.33 L19.75 10.46 Z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8Z"/></symbol>
@@ -281,7 +333,7 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <p class="secttl">Code cadeau</p>
  <div class="giftcode" id="giftCodeSection">
   <label for="giftCodeInput"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Tu as un code cadeau ?</label>
-  <p>Michel : « Écris ton code ici, je te donne le cadeau tout de suite. Chaque code marche une seule fois sur cet appareil. »</p>
+  <p>Michel : « Écris ton code ici, je te donne le cadeau tout de suite. Les codes cadeaux marchent une seule fois sur cet appareil. »</p>
   <div class="giftrow">
    <input id="giftCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ton code cadeau" aria-label="Code cadeau">
    <button id="giftCodeBtn" type="button">Valider</button>
@@ -651,7 +703,7 @@ async function pour(a,b){
   const gemGain=(Math.random()<0.45)?(3+Math.floor(Math.random()*6)):0;gems+=gemGain;
   unlocked=Math.max(unlocked,level+2);ensureAhead(level+1);
   $("winTxt").textContent="Tu gagnes "+gain+" étoile"+(gain>1?"s":"")+" en "+moves+" coups !"+(gemGain?" Bonus : +"+gemGain+" gemmes !":"");
-  $("win").className="show";try{$("win").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+  $("win").className="show";
   confetti();[523,659,784,1046].forEach((f,j)=>setTimeout(()=>beep(f,.16),j*110));msg("Toutes les couleurs sont triées !");
  }else msg("Bien ! Le liquide a coulé.");
  render();persist();tutoAfterPour(a,b);
@@ -706,9 +758,9 @@ function isChristmasPeriod(date){
  return d.getMonth()===11&&d.getDate()>=17&&d.getDate()<=26;
 }
 const GEM_PACKS=[
- {gems:50,price:"0,99 €",desc:"Pour quelques indices",icon:"gem",cls:""},
- {gems:150,price:"2,99 €",desc:"Le pack malin",icon:"spark",cls:""},
- {gems:400,price:"5,99 €",desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
+ {gems:50,xmasGems:65,price:"0,99 €",desc:"Pour quelques indices",icon:"gem",cls:""},
+ {gems:150,xmasGems:210,price:"2,99 €",desc:"Le pack malin",icon:"spark",cls:""},
+ {gems:400,xmasGems:600,price:"5,99 €",desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
 ];
 const MIXED_PACKS={
  decouverte:{name:"Pack Découverte",gems:100,hints:3,answers:1,price:"1,99 €",xmasBonusGems:50,icon:"gift",cls:"p-mix"},
@@ -716,25 +768,26 @@ const MIXED_PACKS={
 };
 function gemPackAmount(base,date){
  base=Math.floor(+base)||0;
- return isChristmasPeriod(date)&&GEM_PACKS.some(p=>p.gems===base)?Math.round(base*1.5):base;
+ const pack=GEM_PACKS.find(p=>p.gems===base);
+ return isChristmasPeriod(date)&&pack?pack.xmasGems:base;
 }
 function mixedPackContents(id,date){
  const p=MIXED_PACKS[id];if(!p)return null;
  const xmas=isChristmasPeriod(date);
  return{gems:p.gems+(xmas?p.xmasBonusGems:0),hints:p.hints,answers:p.answers,xmas:xmas,bonusGems:xmas?p.xmasBonusGems:0};
 }
-function xmasBadgeHTML(){return '<span class="xmasbadge">'+svgIcon("spark")+'Bonus Noël +50 %</span>'}
+function xmasBadgeHTML(bonus){return '<span class="xmasbadge">'+svgIcon("spark")+'Bonus Noël +'+bonus+' gemmes</span>'}
 function renderShopPacks(date){
  const row=$("packRow");if(!row)return;
  const xmas=isChristmasPeriod(date);
  let html="";
  GEM_PACKS.forEach(p=>{
   const amount=gemPackAmount(p.gems,date);
-  html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span><b>'+amount+' gemmes</b><small>'+p.desc+(xmas?' · au lieu de <span class="was">'+p.gems+'</span>':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML():'')+'</span><span class="price">'+p.price+'</span></button>';
+  html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+amount+' gemmes</b><small>'+(xmas?'au lieu de <span class="was">'+p.gems+'</span>':p.desc)+'</small>'+(xmas?'<br>'+xmasBadgeHTML(amount-p.gems):'')+'</span><span class="price">'+p.price+'</span></button>';
  });
  Object.keys(MIXED_PACKS).forEach(id=>{
   const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
-  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span><b>'+p.name+'</b><small>'+c.gems+' gemmes + '+c.hints+' indices + '+c.answers+' réponse'+(c.answers>1?'s':'')+(xmas?' · +'+c.bonusGems+' gemmes offertes':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML():'')+'</span><span class="price">'+p.price+'</span></button>';
+  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.name+'</b><small>'+c.gems+' gemmes +'+c.hints+' indices +'+c.answers+' réponse'+(c.answers>1?'s':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML(c.bonusGems):'')+'</span><span class="price">'+p.price+'</span></button>';
  });
  row.innerHTML=html;
  row.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>buyGems(+b.dataset.buyGems));
@@ -820,7 +873,7 @@ function doHint(free){
  const best=findHint();
  if(!best){if(!free)hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
  hintPair=best;selected=-1;persist();render();
- msg("Indice : verse le tube 1 ("+(best[0]+1)+") dans le tube 2 ("+(best[1]+1)+").",true);beep(880);
+ msg("Indice : verse le tube "+(best[0]+1)+" dans le tube "+(best[1]+1)+".",true);beep(880);
 }
 function doAnswer(free){
  msg("Michel cherche la solution complète…",true);
@@ -888,7 +941,7 @@ $("next").onclick=()=>{
    bout, dans l'ordre des jours à partir du 2026-12-18. Pour continuer après
    le 2027-12-17, générer une nouvelle année de codes et remplacer la chaîne. */
 const GIFT_CODES=[
- {id:"special-2026-12-17",hash:"94bf3c82f7b8c488e48d15441a43d164dc4e45ed7ffb76f01d8f765f61f0e212",start:"2026-12-17",end:"2026-12-17",label:"Code spécial de Michel",reward:{gems:5000,hints:100,answers:100}},
+ {id:"special-2026-12-17",hash:"94bf3c82f7b8c488e48d15441a43d164dc4e45ed7ffb76f01d8f765f61f0e212",start:"2026-12-17",end:"2026-12-17",label:"Code spécial de Michel",reusable:true,reward:{gems:5000,hints:100,answers:100}},
  {id:"noel-2026",hash:"5a16b173e877fcdd6f6fecfcf3126612a8d6bbc12b84ddec7f59d26cb59df013",start:"2026-12-17",end:"2026-12-31",label:"Code de Noël",reward:{gems:300,hints:10,answers:5}}
 ];
 
@@ -900,7 +953,7 @@ function dailyGiftDef(b64){
   if(DAILY_GIFT_HASHES.substr(i*43,43)===b64){
    const d=new Date(Date.UTC(2026,11,18)+i*86400000);
    const day=d.toISOString().slice(0,10);
-   return{id:"daily-"+day,start:day,end:day,label:"Code du jour de Michel",reward:DAILY_GIFT_REWARD};
+   return{id:"daily-"+day,start:day,end:day,label:"Code du jour de Michel",reusable:true,reward:DAILY_GIFT_REWARD};
   }
  }
  return null;
@@ -953,7 +1006,7 @@ async function redeemGiftCode(raw,date){
   const txt="Michel : « Ce code ne marche pas. Vérifie les lettres et les chiffres, puis réessaie. »";
   say(txt);beep(220);return{ok:false,reason:"unknown",message:txt};
  }
- if(usedGiftCodes.includes(hash)){
+ if(!def.reusable&&usedGiftCodes.includes(hash)){
   const txt="Michel : « Ce code a déjà été utilisé sur cet appareil. »";
   say(txt);beep(220);return{ok:false,reason:"used",message:txt};
  }
@@ -969,7 +1022,7 @@ async function redeemGiftCode(raw,date){
  gems+=def.reward.gems||0;
  hints+=def.reward.hints||0;
  answers+=def.reward.answers||0;
- usedGiftCodes.push(hash);
+ if(!def.reusable)usedGiftCodes.push(hash);
  persist();render();
  const txt="Michel : « Bravo, "+def.label+" accepté ! Tu gagnes "+giftRewardText(def.reward)+". »";
  say(txt);toast(txt);confetti();beep(990);
