@@ -282,6 +282,17 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 .pack .wasprice{text-decoration:line-through;text-decoration-thickness:2px;opacity:.72;font-size:.78em;font-weight:800}
 .settingsinfo{background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:12px 15px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .settingsinfo b{color:var(--txt)}
+.backupbox{display:grid;gap:10px;background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:14px 15px}
+.backupbox h3{margin:0;font-size:16px;display:flex;align-items:center;gap:9px}.backupbox h3 svg{width:22px;height:22px;color:#5eead4}
+.backupbox p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.codebox{width:100%;min-height:118px;resize:vertical;border:2px solid #f5c542;border-radius:16px;background:#081320;color:#dbeafe;font:700 13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;padding:13px;word-break:break-all;outline:none}
+.codebox:focus{border-color:#5eead4;box-shadow:0 0 0 3px #2dd4bf33}
+.codebox::placeholder{color:#7d93a8;font-family:inherit}
+.backupactions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.backupactions button{justify-content:center!important;text-align:center!important}
+.backupactions button.primary{background:linear-gradient(92deg,#fde047,#f59e0b)!important;color:#3a2403!important;border-color:transparent!important}
+.restoreconfirm{display:none;gap:10px;background:#fb718514;border:1px solid #fb718555;border-radius:16px;padding:13px}
+.restoreconfirm.on{display:grid}.restoreconfirm p{margin:0;color:var(--txt);font-size:14px;line-height:1.45}
 .switchrow small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;line-height:1.3;margin-top:2px}
 @media(max-width:699px){
  #game.on{display:flex;flex-direction:column;min-height:calc(100dvh - 150px)}
@@ -331,6 +342,8 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.2c3.4 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.6-6.8 6-11Z" fill="currentColor" fill-opacity=".2"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2 3.4" stroke-linecap="round"/></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.6-2.1-.4-1.2.5-2.4 1.8-2.4H17a4.5 4.5 0 0 0 4.5-4.5C21.5 7.2 17.2 3.5 12 3.5Z" fill="currentColor" fill-opacity=".13"/><circle cx="7.6" cy="10" r="1.25" fill="#fb7185" stroke="none"/><circle cx="11.4" cy="7.3" r="1.25" fill="#fbbf24" stroke="none"/><circle cx="15.6" cy="9.2" r="1.25" fill="#2dd4bf" stroke="none"/></symbol>
 <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6.2" cy="10" rx="2" ry="2.7" transform="rotate(-18 6.2 10)"/><ellipse cx="10" cy="6.8" rx="2.1" ry="2.9" transform="rotate(-6 10 6.8)"/><ellipse cx="14.3" cy="6.8" rx="2.1" ry="2.9" transform="rotate(6 14.3 6.8)"/><ellipse cx="17.9" cy="10" rx="2" ry="2.7" transform="rotate(18 17.9 10)"/><path d="M12 12.2c3.2 0 5.8 2.5 5.8 5.1 0 1.9-1.4 3-3.3 3-1 0-1.6-.4-2.5-.4s-1.5.4-2.5.4c-1.9 0-3.3-1.1-3.3-3 0-2.6 2.6-5.1 5.8-5.1Z"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11L19.5 7v13.5h-14.5Z" fill="currentColor" fill-opacity=".15"/><path d="M8 3.5v5h8v-5M8 20.5v-7h8v7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" transform="translate(2 2)"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l1.7 6.1 6.1 1.7-6.1 1.7L12 18.1l-1.7-6.1-6.1-1.7 6.1-1.7ZM19 15l.8 2.7 2.7.8-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8ZM5 15.5l.6 2 2 .6-2 .6-.6 2-.6-2-2-.6 2-.6Z"/></symbol>
 </defs></svg>
 <main id="mainEl">
@@ -413,12 +426,57 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
    <div class="settingsinfo"><b>Le score :</b> il monte à chaque niveau terminé, 100 points de base. Plus tu finis en peu de coups, plus tu gagnes de points en bonus : +50 jusqu’à 11 coups, +30 jusqu’à 23 coups, +15 jusqu’à 35 coups.</div>
    <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
    <button id="settingsGiftBtn"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Code cadeau</span></button>
+   <div class="backupbox" id="backupSection">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Sauvegarde</h3>
+    <p>Garde ton code de sauvegarde en lieu sûr et ne le donne à personne : il contient toute ta progression.</p>
+    <button id="createBackupBtn"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span>Créer mon code de sauvegarde</span></button>
+    <button id="restoreBackupBtn"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg><span>Restaurer une sauvegarde</span></button>
+   </div>
    <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
    <a href="cgu.html"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Conditions d’utilisation (CGU)</span></a>
    <a href="suppression-donnees.html"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Suppression des données</span></a>
    <button class="danger" id="eraseDataBtn"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Effacer mes données locales</span></button>
   </div>
   <p class="msg" id="eraseMsg"></p>
+ </div>
+</div>
+
+<div class="modal" id="backupModal" role="dialog" aria-modal="true" aria-label="Code de sauvegarde">
+ <div class="sheet">
+  <button class="closex" data-close="backupModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Code de sauvegarde</h2>
+  <p class="sub2">Copie ce code et conserve-le en lieu sûr : il te permettra de restaurer ta progression. Ne le donne à personne.</p>
+  <div class="stack">
+   <textarea class="codebox" id="backupCodeText" readonly aria-label="Ton code de sauvegarde"></textarea>
+   <div class="backupactions">
+    <button class="primary" id="copyBackupBtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier le code</span></button>
+    <button data-close="backupModal"><span>Fermer</span></button>
+   </div>
+  </div>
+  <p class="msg" id="backupMsg" aria-live="polite"></p>
+ </div>
+</div>
+
+<div class="modal" id="restoreModal" role="dialog" aria-modal="true" aria-label="Restaurer une sauvegarde">
+ <div class="sheet">
+  <button class="closex" data-close="restoreModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg>Restaurer une sauvegarde</h2>
+  <p class="sub2">Colle ton code de sauvegarde ici. Rien ne sera écrasé tant que tu n’auras pas confirmé.</p>
+  <div class="stack">
+   <textarea class="codebox" id="restoreCodeText" placeholder="Colle ton code de sauvegarde ici" aria-label="Code de sauvegarde à restaurer" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
+   <div class="restoreconfirm" id="restoreConfirmBox">
+    <p id="restoreSummary"></p>
+    <div class="backupactions">
+     <button class="primary" id="restoreConfirmBtn"><span>Oui, restaurer</span></button>
+     <button id="restoreCancelBtn"><span>Annuler</span></button>
+    </div>
+   </div>
+   <div class="backupactions">
+    <button class="primary" id="restoreCheckBtn"><span>Restaurer</span></button>
+    <button data-close="restoreModal"><span>Fermer</span></button>
+   </div>
+  </div>
+  <p class="msg" id="restoreMsg" aria-live="polite"></p>
  </div>
 </div>
 
@@ -1103,6 +1161,126 @@ $("settingsGiftBtn").onclick=()=>{
   if(section&&section.scrollIntoView)section.scrollIntoView({behavior:"smooth",block:"center"});
   if(input&&input.focus)input.focus();
  },380);
+};
+
+
+/* Sauvegarde par code, comme Coin Rush : progression complète, versionnée, somme de contrôle SHA-256. */
+const BACKUP_PREFIX="TRI1";
+function backupPayload(){
+ return{v:1,unlocked:unlocked,level:level,gems:gems,hints:hints,answers:answers,score:score,wins:wins,
+  dailyDay:dailyDay,lastDaily:lastDaily,usedGiftCodes:usedGiftCodes.slice(),
+  sound:sound,autoHint:autoHint,autoAnswer:autoAnswer,tutoDone:tutoDone,lastInterstitialAt:lastInterstitialAt};
+}
+function b64urlEncodeText(txt){
+ const bytes=new TextEncoder().encode(txt);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecodeText(b64){
+ const clean=String(b64||"").replace(/-/g,"+").replace(/_/g,"/");
+ const padded=clean+"=".repeat((4-clean.length%4)%4);
+ const bin=atob(padded),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return new TextDecoder().decode(bytes);
+}
+async function backupChecksum(payloadText){
+ if(!window.crypto||!window.crypto.subtle||typeof window.crypto.subtle.digest!=="function")throw new Error("crypto unavailable");
+ const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode("TriDesLiquidesSauvegardeV1:"+payloadText));
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16);
+}
+async function createBackupCode(){
+ const payloadText=JSON.stringify(backupPayload());
+ const body=b64urlEncodeText(payloadText);
+ const check=await backupChecksum(payloadText);
+ const grouped=body.replace(/(.{8})/g,"$1 ").trim();
+ return BACKUP_PREFIX+"."+grouped+"."+check;
+}
+function validBackupData(d){
+ const num=(x,min,max)=>typeof x==="number"&&Number.isFinite(x)&&x>=min&&x<=max;
+ return !!d&&d.v===1&&num(d.unlocked,1,1000000)&&num(d.level,0,999999)&&num(d.gems,0,1e12)&&
+  num(d.hints,0,1e9)&&num(d.answers,0,1e9)&&num(d.score,0,1e12)&&num(d.wins,0,1e9)&&
+  Number.isInteger(d.dailyDay)&&d.dailyDay>=0&&d.dailyDay<30&&
+  typeof d.lastDaily==="string"&&d.lastDaily.length<=20&&
+  Array.isArray(d.usedGiftCodes)&&d.usedGiftCodes.length<=1000&&d.usedGiftCodes.every(x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x))&&
+  typeof d.sound==="boolean"&&typeof d.autoHint==="boolean"&&typeof d.autoAnswer==="boolean"&&typeof d.tutoDone==="boolean"&&
+  num(d.lastInterstitialAt||0,0,1e15);
+}
+async function parseBackupCode(raw){
+ const compact=String(raw||"").replace(/\s+/g,"");
+ const parts=compact.split(".");
+ if(parts.length!==3||parts[0]!==BACKUP_PREFIX||!/^[A-Za-z0-9_-]+$/.test(parts[1])||!/^[a-f0-9]{16}$/.test(parts[2]))return null;
+ let payloadText,data;
+ try{payloadText=b64urlDecodeText(parts[1]);data=JSON.parse(payloadText)}catch(e){return null}
+ if(!validBackupData(data))return null;
+ let check;try{check=await backupChecksum(payloadText)}catch(e){return null}
+ return check===parts[2]?data:null;
+}
+let pendingRestore=null;
+function applyBackupData(d){
+ unlocked=Math.max(1,Math.floor(d.unlocked));level=Math.max(0,Math.floor(d.level));
+ gems=Math.floor(d.gems);hints=Math.floor(d.hints);answers=Math.floor(d.answers);
+ score=Math.floor(d.score);wins=Math.floor(d.wins);dailyDay=d.dailyDay;lastDaily=d.lastDaily;
+ usedGiftCodes=d.usedGiftCodes.slice();sound=d.sound;autoHint=d.autoHint;autoAnswer=d.autoAnswer;
+ tutoDone=d.tutoDone;lastInterstitialAt=d.lastInterstitialAt||0;
+ genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;
+ tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
+ load(level);render();persist();show("game");
+}
+async function restoreBackupCode(raw){
+ const data=await parseBackupCode(raw);
+ if(!data)return{ok:false,reason:"invalid"};
+ applyBackupData(data);
+ return{ok:true,data:data};
+}
+window.createBackupCode=createBackupCode;
+window.parseBackupCode=parseBackupCode;
+window.restoreBackupCode=restoreBackupCode;
+$("createBackupBtn").onclick=async()=>{
+ const msgEl=$("backupMsg");msgEl.textContent="";
+ try{
+  $("backupCodeText").value=await createBackupCode();
+  closeModal("settingsModal");openModal("backupModal");
+  const box=$("backupCodeText");box.focus();box.select();
+ }catch(e){toast("Impossible de créer le code de sauvegarde sur cet appareil.")}
+};
+$("copyBackupBtn").onclick=async()=>{
+ const box=$("backupCodeText"),msgEl=$("backupMsg");
+ box.focus();box.select();
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(box.value);
+  else if(!document.execCommand||!document.execCommand("copy"))throw new Error("copy failed");
+  msgEl.textContent="Code copié ! Garde-le en lieu sûr et ne le donne à personne.";
+  toast("Code de sauvegarde copié !");beep(990);
+ }catch(e){
+  msgEl.textContent="Le code est sélectionné : appuie longuement dessus, puis sur Copier.";
+ }
+};
+$("restoreBackupBtn").onclick=()=>{
+ pendingRestore=null;$("restoreConfirmBox").classList.remove("on");
+ $("restoreMsg").textContent="";closeModal("settingsModal");openModal("restoreModal");
+ setTimeout(()=>$("restoreCodeText").focus(),80);
+};
+$("restoreCheckBtn").onclick=async()=>{
+ const msgEl=$("restoreMsg");
+ const data=await parseBackupCode($("restoreCodeText").value);
+ if(!data){
+  pendingRestore=null;$("restoreConfirmBox").classList.remove("on");
+  msgEl.textContent="Ce code de sauvegarde est invalide ou incomplet. Rien n’a été écrasé : vérifie que tu as collé le code en entier.";
+  beep(220);return;
+ }
+ pendingRestore=data;msgEl.textContent="";
+ $("restoreSummary").textContent="Restaurer cette sauvegarde ? Niveau "+(data.level+1)+", "+data.gems+" gemmes, "+data.hints+" indices, "+data.answers+" réponses, score "+data.score+". Ta progression actuelle sera remplacée.";
+ $("restoreConfirmBox").classList.add("on");
+};
+$("restoreCancelBtn").onclick=()=>{
+ pendingRestore=null;$("restoreConfirmBox").classList.remove("on");
+ $("restoreMsg").textContent="Restauration annulée, ta progression actuelle est gardée.";
+};
+$("restoreConfirmBtn").onclick=()=>{
+ if(!pendingRestore)return;
+ const data=pendingRestore;pendingRestore=null;
+ closeModal("restoreModal");applyBackupData(data);
+ toast("Sauvegarde restaurée ! Niveau "+(data.level+1)+", "+data.gems+" gemmes.");
+ msg("Sauvegarde restaurée ! Bon retour au niveau "+(data.level+1)+".");beep(990);
 };
 
 /* Boutique */
