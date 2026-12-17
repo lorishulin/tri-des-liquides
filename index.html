@@ -9,7 +9,7 @@ background:radial-gradient(560px 340px at 12% -6%,#155e63 0,transparent 60%),rad
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#ffffff2e 0 1.4px,transparent 2.4px),radial-gradient(circle,#7dd3fc33 0 2px,transparent 3.4px),radial-gradient(circle,#f0abfc26 0 1.6px,transparent 2.8px);background-size:120px 150px,190px 230px,260px 310px;background-position:8px 20px,60px 90px,130px 40px}
 svg.ic{width:1.3em;height:1.3em;flex:0 0 auto;vertical-align:-.28em}
 .ic-gem{color:#67e8f9}.ic-star{color:#fbbf24}.ic-bulb{color:#fde047}.ic-wand{color:#c4b5fd}.ic-gift{color:#f9a8d4}
-main{position:relative;max-width:560px;margin:auto;padding:0 14px 104px}
+main{position:relative;max-width:560px;margin:auto;padding:0 14px 28px}
 main.ingame{padding-bottom:26px}
 .topbar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 2px 6px;background:linear-gradient(180deg,#0b1b2cf2,#0b1b2c00)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;letter-spacing:-.01em;margin-right:auto}
@@ -52,11 +52,10 @@ h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-backg
 .playbtn svg{width:22px;height:22px}
 .playbtn small{font-size:13px;font-weight:750;opacity:.75}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 16px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile.t-shop{grid-column:1/-1}
 .tile{position:relative;text-align:left;padding:16px 15px;border-radius:21px;background:linear-gradient(160deg,#ffffff15,#ffffff07);border:1px solid var(--line);color:var(--txt);box-shadow:0 12px 28px #0005,inset 0 1px 0 #ffffff1c}
 .tile .icwrap{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;margin-bottom:9px;color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 9px 18px #0006}
 .tile .icwrap svg{width:26px;height:26px}
-.tile.t-map .icwrap{background:linear-gradient(145deg,#0ea5e9,#2563eb)}
 .tile.t-shop .icwrap{background:linear-gradient(145deg,#f59e0b,#ea580c)}
 .tile.t-gift .icwrap{background:linear-gradient(145deg,#ec4899,#9333ea)}
 .tile.t-help .icwrap{background:linear-gradient(145deg,#14b8a6,#0f766e)}
@@ -70,9 +69,6 @@ h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-backg
 .screentitle h2 svg{width:27px;height:27px}
 .screentitle .sp{margin-left:auto}
 .backbtn{padding:9px 13px;border-radius:13px;display:inline-flex;align-items:center;gap:6px}
-.levelgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.levelgrid button{padding:17px 0;font-size:17px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:5px}
-.levelgrid button.cur{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
 .balance{display:flex;align-items:center;gap:13px;border-radius:21px;padding:16px;margin-bottom:14px;background:linear-gradient(92deg,#164e63,#1e3a5f);border:1px solid #2dd4bf44;box-shadow:0 14px 30px #0006}
 .balance .gemdisc{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;color:#a5f3fc;background:linear-gradient(145deg,#0e7490,#155e75);box-shadow:inset 0 1px 0 #ffffff55,0 10px 20px #0006}
 .balance .gemdisc svg{width:31px;height:31px}
@@ -88,10 +84,16 @@ h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-backg
 .pack b{font-size:17px;display:block}.pack small{color:var(--mut);font-weight:630}
 .pack .price{margin-left:auto;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:860;padding:9px 14px;border-radius:999px;box-shadow:0 8px 18px #f59e0b44;white-space:nowrap}
 .pack .price.free{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
+.pack{position:relative}.pack .was{text-decoration:line-through;opacity:.75}.xmasbadge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,#166534,#15803d);color:#dcfce7;font-size:11.5px;font-weight:850;letter-spacing:.02em}.pack.p-mix .icwrap{color:#fbcfe8;background:linear-gradient(145deg,#831843,#6d28d9)}.pack.p-michel .icwrap{color:#fde68a;background:linear-gradient(145deg,#713f12,#9a3412)}
 .shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .shopgrid button{padding:16px 10px;line-height:1.5;color:var(--txt);background:linear-gradient(160deg,#ffffff14,#ffffff07);border-color:var(--line);box-shadow:none;font-size:16px;border-radius:19px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .shopgrid button svg.bigic{width:29px;height:29px}
 .shopgrid button small{color:var(--mut);font-weight:650;display:inline-flex;align-items:center;gap:4px}
+.giftcode{padding:16px;border-radius:21px;background:linear-gradient(160deg,#83184355,#164e6355);border:1px solid #f9a8d455;box-shadow:0 12px 28px #0005}
+.giftcode label{display:flex;align-items:center;gap:9px;font-weight:820;font-size:16px}.giftcode label svg{width:24px;height:24px;color:#f9a8d4}
+.giftcode p{color:var(--mut);line-height:1.45;margin:8px 0 12px;font-size:14.5px}
+.giftrow{display:flex;gap:9px}.giftrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:15px;background:#081320cc;color:var(--txt);font:inherit;font-weight:760;letter-spacing:.04em;text-transform:uppercase;padding:13px 14px;outline:none}.giftrow input:focus{border-color:#5eead4;box-shadow:0 0 0 3px #2dd4bf33}.giftrow input::placeholder{color:#7d93a8;letter-spacing:0;text-transform:none}
+.giftrow button{flex:0 0 auto;padding:13px 18px}.giftcode .msg{margin-bottom:0}
 .gamehead{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:2px 0 0}
 .gamehead .backbtn{padding:7px 10px;font-size:13.5px;border-radius:12px;white-space:nowrap}
 .gamehead .pill{padding:6px 9px;font-size:13px}
@@ -162,11 +164,6 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 #win button{display:inline-flex;align-items:center;gap:8px}
 .confetti{position:fixed;top:-12px;width:9px;height:13px;border-radius:3px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:40}
 @keyframes fall{to{transform:translateY(105dvh) rotate(340deg);opacity:.25}}
-.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:4px;padding:6px;border-radius:24px;background:#0d1f33e8;border:1px solid var(--line);box-shadow:0 18px 44px #000a;backdrop-filter:blur(12px)}
-.bottomnav.hide{display:none}
-.navbtn{background:transparent;color:var(--mut);box-shadow:none;border-radius:18px;padding:8px 20px;font-size:12.5px;font-weight:760;display:flex;flex-direction:column;align-items:center;gap:3px}
-.navbtn svg{width:23px;height:23px}
-.navbtn.on{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
 .modal{position:fixed;inset:0;background:#04090fd9;display:none;place-items:center;z-index:30;padding:16px}
 .modal.on{display:grid}
 .sheet{position:relative;width:100%;max-width:440px;max-height:88dvh;overflow:auto;border-radius:26px;padding:22px;background:linear-gradient(165deg,#17304a,#0f2036);border:1px solid #ffffff26;box-shadow:0 28px 70px #000c;animation:in .26s ease}
@@ -198,19 +195,13 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 .day.done{background:#14532d;border-color:#22c55e66}
 .day.today{outline:2.5px solid var(--teal);background:#134e4a}
 .day.j7{grid-column:span 2}
-.adbox{text-align:center}
-.adbox .adicon{display:flex;justify-content:center;color:#7dd3fc}
-.adbox .adicon svg{width:62px;height:62px}
-.adbox h2{justify-content:center;margin-right:0}
-.adbar{height:12px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:16px 0}
-.adbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#38bdf8);transition:width .25s linear}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:35;max-width:92vw;background:#0f2c26f2;border:1px solid #2dd4bf66;color:#e6fff8;padding:13px 18px;border-radius:17px;font-weight:740;text-align:center;box-shadow:0 16px 40px #000a;opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .legalfoot{text-align:center;font-size:12.5px;color:#7d93a8;margin:22px 0 0;line-height:1.7}
 .legalfoot a{color:#5eead4;text-decoration:none}
 #board[data-count="7"] .tube,#board[data-count="8"] .tube{width:60px;height:166px}
 #board[data-count="9"] .tube,#board[data-count="10"] .tube{width:54px;height:156px}
-@media(max-width:390px){.tube{width:56px;height:164px}#board[data-count="7"] .tube,#board[data-count="8"] .tube{width:52px;height:156px}#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:48px;height:146px}h1{font-size:30px}#board{gap:22px 9px;padding-top:40px}.navbtn{padding:8px 15px}.brand{font-size:15px}.pill{padding:6px 9px;font-size:13px}}
+@media(max-width:390px){.tube{width:56px;height:164px}#board[data-count="7"] .tube,#board[data-count="8"] .tube{width:52px;height:156px}#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:48px;height:146px}h1{font-size:30px}#board{gap:22px 9px;padding-top:40px}.brand{font-size:15px}.pill{padding:6px 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge,.tube.tutoTarget,.tutoarrow,.controls button.tutoTarget{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -264,7 +255,6 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
   <span class="pill" id="chipAnswers"><svg class="ic ic-wand" aria-hidden="true"><use href="#i-wand"/></svg><span id="chipAnswersVal">1</span></span>
  </div>
  <div class="tiles">
-  <button class="tile t-map" id="levelsBtn"><span class="thumb art-hero" style="background-position:50% 60%"></span><b>Niveaux</b><small id="levelsSub">Niveau 1 débloqué</small></button>
   <button class="tile t-shop" id="shopBtn"><span class="thumb art-shop" style="background-position:50% 55%"></span><b>Boutique</b><small>Gemmes et aides</small></button>
   <button class="tile t-gift" id="dailyBtn"><span class="dot" id="dailyDot"></span><span class="thumb art-gift" style="background-position:50% 52%"></span><b>Récompense</b><small id="dailySub">Chaque jour un cadeau</small></button>
   <button class="tile t-help" id="tutoBtn"><span class="thumb art-wolf" style="background-size:190%;background-position:44% 14%"></span><b>Tutoriel</b><small>Michel t’explique tout</small></button>
@@ -273,28 +263,29 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <p class="legalfoot">Tri des Liquides — Core-C Studio<br><a href="politique.html">Politique de confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="suppression-donnees.html">Suppression des données</a></p>
 </section>
 
-<section class="screen" id="levelsScreen">
- <div class="screentitle"><h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Niveaux</h2><span class="pill sp" id="levelsInfo">Niveau 1</span></div>
- <div class="art art-hero banner banner-slim" style="background-position:50% 66%" role="img" aria-label="Fioles aux liquides colorés"></div>
- <p class="sub">Les niveaux sont infinis : les suivants sont créés à l’avance pendant que tu joues, de plus en plus complexes, et vérifiés gagnables.</p>
- <div class="levelgrid" id="levelGrid"></div>
-</section>
-
 <section class="screen" id="shopScreen">
- <div class="screentitle"><h2><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Boutique</h2></div>
+ <div class="screentitle"><button class="ghost backbtn" data-home><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>Menu</span></button><h2><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Boutique</h2></div>
  <div class="art art-shop banner" style="background-position:50% 54%" role="img" aria-label="Coffre rempli de gemmes turquoise et violettes"></div>
  <div class="balance"><span class="gemdisc"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span><span><span class="big gemCount">0</span><small>tes gemmes</small></span></div>
- <p class="secttl">Acheter des gemmes</p>
- <div class="packrow">
-  <button class="pack" data-buy-gems="50"><span class="icwrap"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span><span><b>50 gemmes</b><small>Pour quelques indices</small></span><span class="price">0,99 €</span></button>
-  <button class="pack" data-buy-gems="150"><span class="icwrap"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span><b>150 gemmes</b><small>Le pack malin</small></span><span class="price">2,99 €</span></button>
-  <button class="pack p-gold" data-buy-gems="400"><span class="icwrap"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg></span><span><b>400 gemmes</b><small>Le gros trésor</small></span><span class="price">5,99 €</span></button>
+ <p class="secttl">Packs</p>
+ <div class="packrow" id="packRow"></div>
+ <div class="packrow" style="margin-top:10px">
   <button class="pack p-ad" id="adGemsBtn"><span class="icwrap"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg></span><span><b>+10 gemmes gratuites</b><small>En regardant une pub</small></span><span class="price free">Gratuit</span></button>
  </div>
  <p class="secttl">Utiliser les gemmes</p>
  <div class="shopgrid">
   <button id="buyHintBtn"><svg class="ic ic-bulb bigic" aria-hidden="true"><use href="#i-bulb"/></svg><span>+1 indice</span><small>5 <svg class="ic ic-gem" aria-hidden="true"><use href="#i-gem"/></svg></small></button>
   <button id="buyAnswerBtn"><svg class="ic ic-wand bigic" aria-hidden="true"><use href="#i-wand"/></svg><span>+1 réponse</span><small>20 <svg class="ic ic-gem" aria-hidden="true"><use href="#i-gem"/></svg></small></button>
+ </div>
+ <p class="secttl">Code cadeau</p>
+ <div class="giftcode" id="giftCodeSection">
+  <label for="giftCodeInput"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Tu as un code cadeau ?</label>
+  <p>Michel : « Écris ton code ici, je te donne le cadeau tout de suite. Chaque code marche une seule fois sur cet appareil. »</p>
+  <div class="giftrow">
+   <input id="giftCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ton code cadeau" aria-label="Code cadeau">
+   <button id="giftCodeBtn" type="button">Valider</button>
+  </div>
+  <p class="msg" id="giftMsg" aria-live="polite"></p>
  </div>
  <p class="msg" id="shopMsg"></p>
 </section>
@@ -319,23 +310,18 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 </section>
 </main>
 
-<nav class="bottomnav" id="bottomNav">
- <button class="navbtn on" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Accueil</span></button>
- <button class="navbtn" data-nav="levelsScreen"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Niveaux</span></button>
- <button class="navbtn" data-nav="shopScreen"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span>Boutique</span></button>
-</nav>
-
 <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Réglages">
  <div class="sheet">
   <button class="closex" data-close="settingsModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   <h2><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Réglages</h2>
-  <p class="sub2">Le son, le tutoriel et tes données.</p>
+  <p class="sub2">Le son, le tutoriel, les codes cadeaux et tes données.</p>
   <div class="stack">
    <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
     <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span style="font-weight:740">Son du jeu</span>
     <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
    </div>
    <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
+   <button id="settingsGiftBtn"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Code cadeau</span></button>
    <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
    <a href="cgu.html"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Conditions d’utilisation (CGU)</span></a>
    <a href="suppression-donnees.html"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Suppression des données</span></a>
@@ -385,17 +371,6 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  </div>
 </div>
 
-<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité">
- <div class="sheet adbox">
-  <div class="adicon" id="adIcon"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg></div>
-  <h2 id="adTitle">Publicité</h2>
-  <p class="sub2" id="adText">Regarde jusqu’au bout pour recevoir ta récompense.</p>
-  <div class="adbar"><i id="adFill"></i></div>
-  <p><b id="adCount">5</b> secondes…</p>
-  <div class="stack"><button class="primary" id="adClose" disabled><span>Fermer</span></button></div>
- </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -428,17 +403,17 @@ let save;try{save=JSON.parse(localStorage.getItem("tri-etoiles")||"{}")}catch(e)
 let unlocked=Math.max(1,save.unlocked||1),stars=save.stars||0,sound=save.sound!==false;
 let hints=(typeof save.hints==="number"?save.hints:3),answers=(typeof save.answers==="number"?save.answers:1),wins=save.wins||0;
 let gems=(typeof save.gems==="number"?save.gems:20),dailyDay=save.dailyDay||0,lastDaily=save.lastDaily||"";
+let usedGiftCodes=Array.isArray(save.usedGiftCodes)?save.usedGiftCodes.filter(x=>typeof x==="string"):[];
 const DAILY=[{gems:10},{hints:2},{gems:20},{answers:1},{gems:30,hints:2},{answers:2},{gems:60,hints:3,answers:1}];
-let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,adTimer=null,adDone=null,hist=[];
+let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,hist=[];
+let lastInterstitialAt=(typeof save.lastInterstitialAt==="number"?save.lastInterstitialAt:0);
 let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,gen}))}catch(e){}}
+function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,gen}))}catch(e){}}
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
- $("bottomNav").classList.toggle("hide",id==="game");
  $("mainEl").classList.toggle("ingame",id==="game");
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.nav===id));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function openModal(id){$(id).classList.add("on")}
@@ -596,8 +571,6 @@ function render(){
  $("chipStarsVal").textContent=stars;$("chipHintsVal").textContent=hints;$("chipAnswersVal").textContent=answers;
  document.querySelectorAll(".gemVal").forEach(e=>e.textContent=gems);
  document.querySelectorAll(".gemCount").forEach(e=>e.textContent=gems);
- $("levelsSub").textContent="Niveau "+unlocked+" débloqué";
- $("levelsInfo").textContent=stars+" étoile"+(stars>1?"s":"")+" • Niveau "+unlocked+" débloqué";
  $("dailyDot").classList.toggle("on",canClaimDaily());
  $("dailySub").textContent=canClaimDaily()?"Un cadeau t’attend !":"Reviens demain";
  $("hintCount").textContent=tutoActive?"Gratuit (tuto)":hints;$("answerCount").textContent=tutoActive?"Gratuit (tuto)":answers;
@@ -609,11 +582,7 @@ function render(){
  $("tutoBar").className="tutobar"+(tutoActive?" on":"");
  document.querySelector(".msgrow").style.display=tutoActive?"none":"";
  $("soundSwitch").checked=sound;
- renderDaily();
- const grid=$("levelGrid");grid.innerHTML="";
- const total=Math.max(unlocked,level+1),start=Math.max(0,total-80);
- for(let i=start;i<total;i++){const b=document.createElement("button");b.textContent=(i+1);b.className=i===level?"cur":"ghost";b.onclick=()=>{load(i);show("game")};grid.appendChild(b)}
- const nb=document.createElement("button");nb.innerHTML=svgIcon("lock")+"<span>"+(total+1)+"</span>";nb.disabled=true;nb.className="ghost";grid.appendChild(nb);
+ renderDaily();renderShopPacks();
  const bd=$("board");bd.innerHTML="";bd.dataset.count=tubes.length;
  tubes.forEach((t,i)=>{
   const d=document.createElement("div");
@@ -711,19 +680,6 @@ async function autoSolve(path){
  }
  busy=false;render();persist();
 }
-function showAd(seconds,title,text,icon,onDone){
- adDone=onDone;$("adTitle").textContent=title;$("adText").textContent=text;$("adIcon").innerHTML=svgIcon(icon||"tv");
- openModal("adModal");$("adClose").disabled=true;$("adClose").querySelector("span").textContent="Fermer";
- let left=seconds;$("adCount").textContent=left;$("adFill").style.width="0%";
- clearInterval(adTimer);
- adTimer=setInterval(()=>{
-  left--;$("adCount").textContent=Math.max(0,left);
-  $("adFill").style.width=((seconds-left)/seconds*100)+"%";
-  if(left<=0){clearInterval(adTimer);$("adClose").disabled=false;$("adClose").querySelector("span").textContent="Fermer";beep(880)}
- },1000);
-}
-$("adClose").onclick=()=>{closeModal("adModal");const f=adDone;adDone=null;if(f)f()};
-
 /* Pont Kodular / App Inventor : messages envoyés à l’application Android. */
 function bridgeSend(message){
  try{if(window.Kodular&&typeof window.Kodular.setWebViewString==="function"){window.Kodular.setWebViewString(message);return true}}catch(e){}
@@ -733,12 +689,75 @@ function bridgeSend(message){
 function hasBridge(){
  return !!((window.Kodular&&typeof window.Kodular.setWebViewString==="function")||(window.AppInventor&&typeof window.AppInventor.setWebViewString==="function"));
 }
-/* Appelé par Kodular après un achat de gemmes réussi. */
-function triGrantGems(n){
+/* Bonus de Noël automatique : 17 au 26 décembre inclus, chaque année, date locale.
+   Hors période (dès le 27 décembre, donc en 2027), tout redevient normal tout seul. */
+function isChristmasPeriod(date){
+ const d=date?new Date(date):new Date();
+ return d.getMonth()===11&&d.getDate()>=17&&d.getDate()<=26;
+}
+const GEM_PACKS=[
+ {gems:50,price:"0,99 €",desc:"Pour quelques indices",icon:"gem",cls:""},
+ {gems:150,price:"2,99 €",desc:"Le pack malin",icon:"spark",cls:""},
+ {gems:400,price:"5,99 €",desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
+];
+const MIXED_PACKS={
+ decouverte:{name:"Pack Découverte",gems:100,hints:3,answers:1,price:"1,99 €",xmasBonusGems:50,icon:"gift",cls:"p-mix"},
+ michel:{name:"Pack Michel",gems:800,hints:10,answers:5,price:"7,99 €",xmasBonusGems:400,icon:"paw",cls:"p-michel"}
+};
+function gemPackAmount(base,date){
+ base=Math.floor(+base)||0;
+ return isChristmasPeriod(date)&&GEM_PACKS.some(p=>p.gems===base)?Math.round(base*1.5):base;
+}
+function mixedPackContents(id,date){
+ const p=MIXED_PACKS[id];if(!p)return null;
+ const xmas=isChristmasPeriod(date);
+ return{gems:p.gems+(xmas?p.xmasBonusGems:0),hints:p.hints,answers:p.answers,xmas:xmas,bonusGems:xmas?p.xmasBonusGems:0};
+}
+function xmasBadgeHTML(){return '<span class="xmasbadge">'+svgIcon("spark")+'Bonus Noël</span>'}
+function renderShopPacks(date){
+ const row=$("packRow");if(!row)return;
+ const xmas=isChristmasPeriod(date);
+ let html="";
+ GEM_PACKS.forEach(p=>{
+  const amount=gemPackAmount(p.gems,date);
+  html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span><b>'+amount+' gemmes</b><small>'+p.desc+(xmas?' · <span class="was">'+p.gems+'</span> au lieu de '+p.gems:'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML():'')+'</span><span class="price">'+p.price+'</span></button>';
+ });
+ Object.keys(MIXED_PACKS).forEach(id=>{
+  const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
+  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span><b>'+p.name+'</b><small>'+c.gems+' gemmes + '+c.hints+' indices + '+c.answers+' réponse'+(c.answers>1?'s':'')+(xmas?' · +'+c.bonusGems+' gemmes offertes':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML():'')+'</span><span class="price">'+p.price+'</span></button>';
+ });
+ row.innerHTML=html;
+ row.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>buyGems(+b.dataset.buyGems));
+ row.querySelectorAll("[data-buy-pack]").forEach(b=>b.onclick=()=>buyPack(b.dataset.buyPack));
+}
+function buyGems(n){
+ if(bridgeSend("buy_gems_"+n)){$("shopMsg").textContent="Achat en cours dans l’application…"}
+ else{$("shopMsg").textContent="Les achats se font dans l’application Android.";beep(220)}
+}
+function buyPack(id){
+ if(!MIXED_PACKS[id])return;
+ if(bridgeSend("buy_pack_"+id)){$("shopMsg").textContent="Achat en cours dans l’application…"}
+ else{$("shopMsg").textContent="Les achats se font dans l’application Android.";beep(220)}
+}
+/* Appelé par Kodular après un achat de gemmes réussi : n = quantité normale du pack
+   (50, 150 ou 400). Le bonus de Noël est ajouté ici selon la date du jour. */
+function triGrantGems(n,date){
  n=Math.floor(+n)||0;if(n<=0)return;
- gems+=n;persist();render();
- $("shopMsg").textContent="+"+n+" gemmes ajoutées ! Tu en as "+gems+".";
- toast("+"+n+" gemmes ! Tu en as "+gems+".");beep(990);
+ const amount=gemPackAmount(n,date);
+ gems+=amount;persist();render();
+ const bonus=amount-n;
+ $("shopMsg").textContent="+"+amount+" gemmes ajoutées"+(bonus>0?" (dont +"+bonus+" de bonus Noël)":"")+" ! Tu en as "+gems+".";
+ toast("+"+amount+" gemmes ! Tu en as "+gems+".");beep(990);
+}
+/* Appelé par Kodular après l’achat réussi d’un pack mixte : 'decouverte' ou 'michel'. */
+function triGrantPack(id,date){
+ const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
+ if(!p||!c)return;
+ gems+=c.gems;hints+=c.hints;answers+=c.answers;
+ persist();render();beep(990);
+ const txt=p.name+" : +"+c.gems+" gemmes"+(c.bonusGems>0?" (dont +"+c.bonusGems+" de bonus Noël)":"")+", +"+c.hints+" indices, +"+c.answers+" réponse"+(c.answers>1?"s":"")+" !";
+ $("shopMsg").textContent=txt;
+ toast("Michel : « "+txt+" »");
 }
 /* Appelé par Kodular après une pub récompense terminée : 'hint', 'answer' ou 'gems'. */
 let pendingHelp=null;
@@ -749,7 +768,6 @@ function triGrantReward(type){
  else return;
  persist();render();beep(990);
  if(pendingHelp===type&&(type==="hint"||type==="answer")){
-  // La pub a été regardée depuis la popup d’aide : on utilise tout de suite le bonus gagné.
   pendingHelp=null;
   if(type==="hint"){hints--;persist();render();doHint()}
   else{answers--;persist();render();doAnswer()}
@@ -758,14 +776,33 @@ function triGrantReward(type){
  toast(type==="hint"?"+1 indice ! Tu en as "+hints+".":type==="answer"?"+1 réponse ! Tu en as "+answers+".":"+10 gemmes ! Tu en as "+gems+".");
  if(type==="gems")$("shopMsg").textContent="+10 gemmes ! Tu en as "+gems+".";
 }
+/* Appelé par Kodular si une pub ne charge pas ou échoue : aucun crédit, aucun blocage. */
+function triAdFailed(type){
+ if(pendingHelp===type)pendingHelp=null;
+ const txt="Michel : « La pub n’a pas voulu se lancer, ce n’est pas grave. Réessaie plus tard, rien n’est perdu. »";
+ toast(txt);
+ if(type==="gems")$("shopMsg").textContent=txt;
+ else if(type==="hint"||type==="answer")msg(txt,true);
+ render();
+}
+/* Appelé par Kodular quand la pub entre niveaux se ferme. */
+function triInterstitialClosed(){render()}
 window.triGrantGems=triGrantGems;
+window.triGrantPack=triGrantPack;
 window.triGrantReward=triGrantReward;
+window.triAdFailed=triAdFailed;
+window.triInterstitialClosed=triInterstitialClosed;
+window.isChristmasPeriod=isChristmasPeriod;
 function rewarded(type){
  const messages={hint:"rewarded_hint",answer:"rewarded_answer",gems:"rewarded_gems"};
  if(bridgeSend(messages[type])){toast("Pub en cours…");return}
- // Navigateur web : pas de pont, on garde le compte à rebours.
- const labels={hint:["bulb","Regarde jusqu’au bout pour gagner +1 indice."],answer:["wand","Regarde jusqu’au bout pour gagner +1 réponse complète."],gems:["gem","Regarde jusqu’au bout pour gagner +10 gemmes."]};
- showAd(5,"Publicité",labels[type][1],labels[type][0],()=>triGrantReward(type));
+ // Site web : pas de fausse pub, pas de récompense gratuite.
+ pendingHelp=null;
+ const txt="Michel : « Les pubs récompense sont dans l’application Android. »";
+ toast(txt);
+ if(type==="gems")$("shopMsg").textContent=txt;
+ else msg(txt,true);
+ beep(220);
 }
 
 /* Indice / Réponse : le compteur est déjà consommé ou payé avant l’appel. */
@@ -816,21 +853,141 @@ $("helpShopBtn").onclick=()=>{closeModal("helpModal");render();show("shopScreen"
 
 $("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("Coup annulé.");render();persist();if(tutoActive&&level===0&&moves===0){tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;setTuto("Touche la fiole qui brille, celle avec la flèche.");render()}};
 $("restart").onclick=()=>{if(!busy)load(level)};
+/* Pub entre niveaux, rarement : tous les 5 niveaux terminés, jamais pendant le
+   tutoriel, jamais avant le niveau 6, au maximum une toutes les 3 minutes. */
+function shouldShowInterstitial(now){
+ now=(typeof now==="number"?now:Date.now());
+ return !tutoActive&&(level+1)>=6&&wins>0&&wins%5===0&&(now-lastInterstitialAt)>=3*60*1000;
+}
+window.shouldShowInterstitial=shouldShowInterstitial;
 $("next").onclick=()=>{
  const go=()=>{load(level+1);show("game")};
- // Petite pub entre niveaux tous les 3 niveaux terminés.
- if(wins>0&&wins%3===0){
-  if(bridgeSend("interstitial"))go(); // dans l’app : on n’attend pas, le joueur n’est jamais bloqué
-  else showAd(3,"Publicité","Une petite pause pub, puis le niveau suivant.","tv",go);
- }else go();
+ if(shouldShowInterstitial()&&bridgeSend("interstitial")){
+  lastInterstitialAt=Date.now();persist();
+ }
+ go(); // jamais bloqué : sans pont Kodular, pas de fausse pub
+};
+
+
+/* Codes cadeaux : le jeu ne contient que l'empreinte SHA-256 de chaque code,
+   jamais le code en clair. Pour ajouter un code plus tard, ajouter une ligne
+   dans GIFT_CODES avec son empreinte, ses dates locales et sa récompense.
+   Code personnel quotidien : un code différent chaque jour du 2026-12-18 au
+   2027-12-17, valable le jour même seulement. DAILY_GIFT_HASHES contient les
+   365 empreintes SHA-256 (base64url, 43 caractères chacune) collées bout à
+   bout, dans l'ordre des jours à partir du 2026-12-18. Pour continuer après
+   le 2027-12-17, générer une nouvelle année de codes et remplacer la chaîne. */
+const GIFT_CODES=[
+ {id:"special-2026-12-17",hash:"94bf3c82f7b8c488e48d15441a43d164dc4e45ed7ffb76f01d8f765f61f0e212",start:"2026-12-17",end:"2026-12-17",label:"Code spécial de Michel",reward:{gems:5000,hints:100,answers:100}},
+ {id:"noel-2026",hash:"41148c121420da9d06299ea5fd432d81ee619288d5768b8a07d4cabc680063ed",start:"2026-12-17",end:"2026-12-31",label:"Code de Noël",reward:{gems:300,hints:10,answers:5}}
+];
+
+const DAILY_GIFT_START="2026-12-18";
+const DAILY_GIFT_REWARD={gems:5000,hints:100,answers:100};
+const DAILY_GIFT_HASHES="6VwU34tcXaBtgD8oJvb8hfY0Vh9QVZkkto3qS6jh_Ggx9oBxmy6a09QtabYQhUxhkv_G9vG2bsz_Kna3sb9O5Q39-88jRYfZW0Y8O36YKNkAd-LEhL1MojdK8JBexqiNU-0pqEflpF1DVA4kBl6DNTmq54RLjkTSiU3Mnvi2K6rUr038llhPwPmsQPSB_OfmV1cBkV-Z7-jWYtIzehDAjH4XPHsfyBdB2Ki4pqCf2CarEbypgEiHslDHTSUyP4rbz4ojj7eEOIPG5ajDgYWauv8Bd2aTlb8NnA7n4v2ZmQp7kUIwTrc9wxvV946g0xkrR4L38pFUAVhr7TArdxhpsEBwGDeYlXToMEqum-R_GdJgbTOw9z9sRG_JRIgRQBjWMG4bi2fs5KvXKIafNZCHsu5An5PDCzd9G-Fenl7KZedbqoMOXvA3L_OkW-sXYKC70LgnOH3JP_4j4qDd3fPgpWHMshcLx7V4VLo3YWsp3lbLXg5Q1FNUlYNAu29kMKoQg93QXE3YP62CLhS1Plnaa1z1HiW02SWuAA-s4jxJI1NsVbMfSSTOvQ8BVUltvu-F0R2WLXu8lNKHKufS0zf5u17CNAUeWLqcA69PE5wi27rHTF-D5PlXIXMuMEpsO6PZQVdjE192NdtMFMz84BhHH2zNjDG8UCYBfojlLYFwllftxiSkXqBq7nnkbq5JswarOgJcEJj-YrVX4D8uFTPjl2WCV8otXfHm-1t_Mi7KrSDDazgXQqZ15tsW2FdzqtTXxT0lRc7-hALkwZycpNSluoqx-uhjb__0o4qVk-vM0iU3on3jwkCmcmNmY1-d3i5Oq0BcrM1U7GmQelzBxAzMmSB0xU5wovzA0Zm-tp2rrpx0Kcdea5B3WTlcztOy4ctjnF-Jiqgs6NYX71v7oDh9y2N8jRR8Fq3_WniHlKnPNafN6zfZUgZRxIIdp3W6e-i91enrWTsevfOxXguNyoEe3UClVieFsMPk5S1biiPoQ3AMRsne6DRBGF1k-yXkAp5bBOD-pVwUI-5kqbUIJUlOjoXJ81FVw0cy2e0QLEbSKrs-PFAObWIP6hT-oEJ6m1_C0KrdiLhMWucw6eRcxA-nvQAp-8ey8QQjO3jJRK7B4psjaaA0a2rMa9HGvhKrQ9LCnBCCFOn1MvJZ8LvuJu5RPpJBn581KhfYddDpQhYVb3jm_8Hi3CPYs-pxEw97VVtdNRxy_rpLMmP7EzL3JEAD9KjX2MVlyX0ewzPb3Ni1kjBHk0Ub1GjersYGAxeQYIwe4FipJfb7RgIlj0au44j7C5tkDi3pY97U0a0PVIBje1wCgWvq-_EuIPGmB2blxTLfF5asBaSoaYzfdUxVt8vnVKPxUPBaPYbwwvVxVuYhHxG41zxjty7J6_HvF_Enh9KAfHFtTvB7l0QhF1n0LTadNd8TSlk9XC2vezspQogNmOVfM-rE2K1QTodjPzTKlLVRMpwluqSECusUIoCYmee1ecgQzZV4fGCs4u8SmPserPBLM9wjJdP7M_GzncJKLT2UGlccrqW4Y-uwJTK6R--saAWYy9yRGAoqljTldptGnIe4IMtsq4YnG8k0_sRqqa8IsBgI_xUhikaGak7l6ZUAhdsJD9BLEvbe_gtVr1LQcZRIqYOjbZz5ZjP5YzViruG1QY6J0qndJNDDsc3zG5hKaBUJO1D1cBMmIg_S9gDGTsbGoN8wr3l4kP04c9_7UsOLtlQ9Net_lgXbit-Zp7ij0XsJs1cNqsl6VtYJClRLLkY8uIhFXYvnIMH1K_W-yVpm9YmvUnQinskp8gHAhByyV-PwphVfIQawfWOTFVP5p41AgPwCF0X28PAYQhFmJb3yUeJ0aJIwL0D6k1hy8RBvoeiG7ikGhrRfsAL8msnpXNOr7-HyPzUsESchL5nrajfN_-s-ZFlgEUT3dSIb2ULPGhPlq3ZmA8fnSEkBcYRHwjTES3IjPrLFCCFc10H3okgVxTUWeNHcxAT9UAm9iq_afP9idRM_r6Pr7dpec-ziA-h2inD1Lv6oQc-APs3PMrb_4Zm5RBG46qoI2vC85hybv-5SCG7yrxAU8WC59MjOzeo3rARKj0mx4L9yQMM1vdblkePX8aIiV0vVPi3nl_oWOEdMhfDOtTBoIliMbAwqattrk-s_Dqmi6yKnDD2tAbTpcdfsI-Zm8QIJZgF2YpnDhm-yOCb_-kChdeiKVT7MveVTodtuRGMmS1RpjoXYCW8xXDg134tk5vNqgdwKNpoRm-wBQAxE2MJW9uJt2RspDflUnyzckdvRqhkItpiraAK8AdlztB2dU7nKS18jBEnjIYjOyAyRACn8SMnUg-mpqIvLURmAOM6i0N93cnFlodQwOo6NoL28QFCewyw8KLUfzHL0dWuEs89HRqrSU2NkBirJ65bsMQrVV7_gkkwI7viGaAORCt9WqtcrffuPY4c5pLeUrhoNtzujbJjAOqd39_RLU0ojqCEDYsfQHUB_vMvuAx9atfkIE6b065t8Y93BkYSLEHgmeJif0Yd0OeRPkFAE7IFIy9x8jIDsrDV-pfNpRI_Pzl6rJ4y2nT_GHjrIrUvvcjz2AJy7ty_DCAd768rE7y_of0_Fy5rZ7ob8ZSg6yhEdb3p1_RxAGtlGOIMEm0dgRv8xZJJj9CH3181s3oQklkdmbEDKrpBnBqfQzfK17H7bhXqlMwBF3xlwylG38R37WfeNunrt7OaqgrZvwY5PIKUcxAvR3K4ZVbzJSHaUvEFgkR5gxco47U9ErDzYUdx0dMeFu8CPlzvhGFIA41IYMct9Kt75VOz8rRw4FKGVFIexdWhIEBk-4WvIjvKdnY-NeikxHAbSsc3MRTzc2k2YMRBelhRTxUSOTodTwLCYccZ-mdAT4jslRy7NxprePCrvglRRBB9A_fvgB7k7LRJcEzPGgSN3g_0ktcuSRSrZtbtoGqea23ZzsYNeiw8fDls_Pu18-2QhV-XJcICTq9BjpmJIsyDbF2iM74f9ybrHXoRZUZmtyAEYAL0ePirPcjaKjb_64xCQdgO6rqWjZU1kw1ZJY0rxdqcSseqw57u6gxNb2seTiuqTHsaqaLcYFKPQppK8a2c-oCuFvrcLsIlien-ssRfq9dHUNUiNfwbbJ-Y-LqzRVkaGaaHq-TWKZvMFKyAR4J5wvRLLzFCkrlFe9YD-qOPf95D4-K5jKxve-xqhVceC64ieyV0Ld2Sp98VOYOruZ0NRoYUKMgD62R0wiNI88-YzFDgHkDSd3vJLjXPs38wrQDuK8l4uftO-l7214GapIofN-wY4KG9kXozPXqgtKu9l5z0QlLBwvwVo2SX_tCAVyoP4hAt8IJIJDjFJW4-SmcHhrcgvZkD_R-Ru-FUTVmdQECMcO3CZLJKq1jbosOpy27zSjqya_ZF-cexdnZFcbAyNcUu29-tw4HDaIU9sp3pIS3ud8VBzhbBjrarFTaw91utlPSfP53DO6g2uab09dLglURq-86ee6TDNJZ5eUQ8xo0JDzTcqluYxqPzruYkQAxqX2_ccn2yezAQpOUYx8paG43DR8GjEmQ8eDwhtEouIqSKJ7gsbIKAnq6DcocvJQUdCEPD2fDzCTdotXkzwEDg6oUljuTTW-ucLRGrxcF9849KhlGn3s9pHUuNdo1I3SLvW0sF-UImK4Q6XJ-R6qjrUtmYlH-lfbRHiyXBvQ4TAHpan1RNi-ZwSJzf9J35DbY3SqUBZFpuAcxFMSeDNMeB4tn489zQRXKOIo_gSRAlJPOCDd4mdTaBLfwcX-1GEyrmAB6UUERAcp45kmZ8rj2pP_IOxIUlh8NrHRUVTHE8CcacnCvwDV_hs8-tG2pWW6YI80a-ys3glQcNYMWjNtgMzRsM_R3T-nGbwzjQjvym1H8C_fXYtBRmG6tgnG-CeUJI16Ared7ZlweP9Gk7b6UDZuuah8M_R_jgYx4IUybUg2DMQ3DSEU60wLn0KXoZ8XlTrRhauY0odWfakmNfojJA4_cyvTbW-tBtNEglY-LRb-85gHl-aiRTR_CFHbApFSkmv2zKA34tBqJrFhZAfcDtIH0krvORI2XIJ--mMifbb4RfOfVCt1gytt5dvZC035RE87ifaUxHaGuBau31ezpG0iQgCT62GMN4fddL23bs8siswtLX_WvI_9rattDRZRDEOv-vRs1u3FoiBfg0HmeQJQMRrGVObk_akBbDJUq8yRoH3TLNAutjr133LDENuSB4SoawyuaxshxHexL9pqlEpwTyGKwNY7X59Pjf9iEDnBFCcV3D-mFB2_9diQ13AKAAs8x1qOxGkMPwRboJ0EpHYIK3TFUUzTrNMOoydlFT6BV8Jh615nXxew9yhGhdARYrNB5Yrm28KnvJrMf2HzKN8OAa1syrthsBulMsiLIMwuyBef0G91vVn-oYWwqZeC4tlIGiL9X4X44gpFhRXZpSRB_WvLA4KINEY-K8lrylDjA4URoudee955Ev5vk44JY9iRcAGMJj1ZxOjPzNNIUFvXoUG-wRathkq2zdJjsULoMSOywAMiCW7_oHEfl4sJaarJYO2JL8zlgOLHnGUx1ktijEOsl-Deo1fqXWl88LMScAdQ2eHRB5EH9kQ8JZdLIq0hGJRnPztrlMLAEBs3naJnvf4jrJChwjKTCeu2ZZYqF8xOfVhAp_jq_jj_GcM8F5PN9Usm04kEf4UUQQqo-cyPP5NlIJpPHQ4vHkdlKVoJi7WUYx_b0T3TTbYvmrJsyHjjiwLW_iHirijnqfF_YvuU-kykiKCN7bj3CrnFCjPMBATdFQP4p3YqjUIUOSsB4t_uGfgSUNyAnY2-qvLePrXH1g7jHBYRpUZTpcUiYJZwbtjiMgsyCclsMe9wnJ927powNQ2KagrlKSH52WoALnjma0ZSor_SIYMA5T1GRhriv1WahU-PLav2qwdG5izu9OrUhOOssecVSYIBgktYVBwc90bbrfs9-yS_aOqFrsMW6REE51wQlt7pT-vdSavIYUOjAsfJtUGEItaydJg4yHTpOHuOYsxYiiMyrMfoImzhYE8nplcsltw3l4jSSnRV3jHG2xamU6HPITyhZ9yh9IEgYgPwhXW__pzE-jGgm62Pwx7tgmww7sWvifoUopZM-OOdF6jDbQRMVgMlTQ1MxhSqFGdtEa4xRHyK0wIyOh58kQ9Ynk-1FHs3T1E1LYUi4Bowabjw8gw2tsadC5Te_v7hFo6yCE69uv_wZIRebgAVgWsIKLkVwi4l5paNdij2rZe4PtL1ZdOrxuDL-QQBdIT4BE1-4aLQMC97Zc_uhHfnKddVUkUz0yDElOiotopk29_SjyoPnfMb-PCzrSWH8AhG3i6g4qp5C8zzlqEf84cw8nVFPv_2ck5ORtv2Z-7FYFaqLMbNK1JYRisJwgxEXjpcXWhD1u2H0HueWiV6QVoSQdxFzOGJQgpCpC8SqR2VX4Dw4-IiO3xAOQzIG-SXBtLPP3GhJ2NLlQS4dCH8M0EegqzE3uHVmQ8DuflV4Y3Z0yQIhDGSLLaZVnABKrX-6I0R0aPyPyzurMxY3PeZZnxPeeiUuu7pnnRzn7Q14NB5TmbunnyisZ-pII7n6uGLG6uSkNLn00gV7jH0TU-dilxYlsvIA2VXKPp4bPRFGrEBhe9joaxeRsG_lfcG-Kd6BX7GdJWyTFEwbjgYNfjH2njibzmjs-YkyDMPNUGENTQuWSsOdKCKAdoiPg30pP09rM3ICr475bhYLNC4bSFTBqOxySpvsvCipbxI0Z9X7hPf5WGvmaVQ30DIMvQ7J9JEoEiiJTQEkTgr90usP6ZGReLLEt6Uz-lruCzdjvJU2wo9oNWH-570AQAKKRgobh-tw4lPn-H6PXviYb_pWWGqjAFECBt2SeJ1-pFrokgQuhWdqfyWdlwuaKpwDEb0cZpv0mbyt1P-R0_VU38yYu3tGOXG5VXRE936wdgedLSjRVfdrAxRsKBmb6FpDBh035kliXcHpUqVmkWdcObeP1_GxmhNFxqdFIr4pg-KF68pxl50yg5gEbtYRWlVeGXGQ4GO2tGFN-n-1izSrgdE0QKVNGdV1TGkLuajc5t9IMxaZx_aJduTeMcNiw37nba44uGXgtjQY7vzGegs2YNGUI8fBCNUdVMufVAXGNu0iBhEtHCu6Taj7nVrqLzjTEsJ6cUxdi2sl6ukDY-8CpBmcmomxb2BE6DgVvZ9RseIapBGTtE4RuYQyF5AkUmRxW-XnQhg6EeRBQwCESgGdNtKKA9sU1orp-fbLvC11-xmMY3qEDXfRanufJLxfKEq_-tlldVXAEUARrNj5NYqSo6wpZl8ekQbYF2BgvpWBLp4uUAAm9-GUjor-4ERDD2FOCBp5gwJK8uoUQGsxQkuagfskblWGHMvPMqfG56w8eahxP2XDsqNVE8ZPKoTUbQBNDC7zUHBNM6gHAwP_tRCxIAcH3A9ksHB2aGUfnXRqm70sRZfWkkD4Z5J4cD8NNXFTNk-qNww9Y-zBCbP14TmN617PhGqdWJecEMpWzMG3inGqJliOcUCIBTU2WFn1T2pTx6rP7hKqJpslxRTPUfdPAeBq2dXoo2oq2BqTrhd96ixAoQn0R7LlhrD00vgzzUHo8xodVU6UUcVi11eGL-jNyfsGAsT1Imib8g3ZXjKDim1SJR6ruDkwytX-sipVd2zbzHy7OYgIudr9HdlYFJIYDyw1AtRFHg8_lRmZhpNraBtuuBxCM69pVKHyle6fFwco3LKDburIcnkmoOWW0EwQYjfEzPpsaAmW9sVhbzRGmw7MRskgZDT8Ll5YxmrbNCis2ih-pj1UOgYLlRLyGrCR_LKj_RpjP1os66x2afTHsT6KfzJBryFU-ZpPjEMYlmt1iOuOifoxAQmWyKwz-M9tEGbQYX2BoMLwScQOCFD011NiN4xH-7JDwHgQNbJttEzYeakY7LNiU1lNEJEcZj2sbn4sko7KuXU4cHH0yvcNSaoi6OIxlBS_zvkP-yPS980xfGvmtkKZ6iw1JvWBJ90H1Xp45RiGI4oQsyzvQVohg--Bx5TOQdnJaA4YRIDI_W8CjWC9-oEm1Wpt4qPS4CYvbmD_8Qg_GOGe8idS24tUFFOoQQxeU_g4mzgGYtUYBb2QLknJpP4VVO1IHioF-WEaadDZ8btmdCT7_AT8H28Aer7KD_BPE_NthLIW7JPJmVAjAtY9Km-IXkLH9dBYDJDZlS1lV5VJR21mOEpuTEMmITtO5W5CGel7YQudgDcNgHFVE8aApSNr9WyBE0UNyhoPpJwwBSVE8UM2shUNk01xCaserDjzN11Q6ULMHHbSNV9YGHYyTXGBHE1U8z7C0rr7itjXJJBemvTRWwYFTzP_NH6yDOfjJ5saRlrSeBDaB4_iACVTqGKJ2569rELRcS5KJZIQ3psdJDTM-iZYao9OZxj1enFAY_wXjt-38R05fEfpT3MVtPCNO8stNGRMcgK40yNS21ewZi4FsdG4EQckl_NDxgVEgj3LUCJmxft4equtp5qN4FOzQbI6lFkQWQp5b7ywwbHqG5KNI-mTuCklge4lQyvBrEkcwVmmsw4jK-LP27Dc1slt7MMRjUrEj8Y0AKJXpoZaRYRLhobLgYElTEiTHQHeksTCWV2eXotlpFPwj10OcOLKUFbiP1rIF5WGREIYkhEz4Qtx-e3Azn7ZS3JZjnwcR_lLXszaf-4fktC5vREJCgso-wtVBRm2A_AVmv-KzmkF0SesnBK6pMwX0MJdGlYyMOLJJkTPYnJdY99ejDaSGvAPf2F7rzTaY9tJnw3UoB0RqoAddbkH5d5nNNXbv0n2kgjF3lTK5iRogdCmkwMhD9DetIo0VTId9yh9j7focJy6labf7Ot4HeMm4JR1YCdBEXtQwFdoP5nh63OnOHe62FNv28Co-Mavws3Ezlyi11rd4nVrae6-pravM6NUSx6EX3mm_lUD6uAloe74l_E2UVgvqUMNgPdbONd9XZJwaV5tixnE67t4ULUsaNTP45PqdzMW5krOn7bofwUZVky4xUAwsoc8A2co5PcKEX9BYudcrEMPPhecyCDYIzZyTE-_w4egmbXuRxpJ14kfwjeUikGGqUzub1aWyXogoDtRGKf8ghXCxEDwSbo_8Zx_24WQk2RFX2DSyneQuSg2k7nwstYf7dY8hPCEHoNYnRFou4MHkyNatGc-P16fg9m23a84eDlfDphuUUGuytYopJfr_1PMDF2UUNiDsbp_FpBI6ylZqjTvQXAV5rLTkoMKYWn7rSonqXGISdYp8EHisuElfJxWf3_3evh-ZNU2UcDQq02YowXkcIc-ijWfmkasLNIkmsORFsZ5RFjpcUi00UyBMK8EuYHkjoeRst947cO7OaUJPR2DThizpb6EzpEpSQYzPG94GwivIwuWa8bdw9qIgL8xR_9FZ-uCihlj-kN9a_ZFiiYxYoY3XErkMR2dNBvU642OZXsRHp6uhHCD0VxUZ6gT0d1AO7XPLugzGToKBPRWELUWVzh2oKaOb5WMF3gx2YTtwep4GU9RwzZ1uAT9dwEYml6wL1huepNf44MChPcD_6CmfXwcqOTKAow6i1hJewJHbNe5iTlySDyJKQN2IB8CLRLFZsWHwMTPCu2LquG-aAhBZuCI9FOeaGX0wYQEOW8jmroGtx0B71OswIjFnAl9C5naDqUHH8XVgLCsxownxS06ewede9j6g2xHq3P1Wn5d2XbyZVdA_LTKA3QYKUE_hzZp5kEz6zhxML4veJppWFEZE76gX5l3MV5e7kBhXIUKpP5URkvCEvhyBTgq4whrxzFidxvq1c9pYqs3AHDKf8xzZD4Qx2yy7Xpzm95DqwDXj1lfJPn4uZC9IflItwqBsa9UMmmFpWnY_xiSGth6XrrcoL3V0yVocucZcokcZcaMX53rCJdhrPkJDE7zw2G9VBqlXLeZ8QJ-yUO6R8oYWFlmkv6y2t1qeJsi91fgUwcMdPT3Fw4DxCfYTk5ko_CVMcDlQeBignCGVThVqH2r2KFCo47Xxd2j--wLOeggo3n3cf5uf_k6SpZ4OdTO8xi98xFQN15fni3qMHNpWogB8-cyIu9eKVfgfooZyFvIaQfBQglEZEf3APZ3SV3OXctScj4_nrOoHRh3XpaPcVf6nn5tLfKKQ0nh8i0YWjTNwuD-PCwD3K92dGVenZHdBQVShtmFxFoXPrTDsgD7ntSc3Od91x29JtALK_3eBMxPUOtHk11G_gnxBnJtF88jN58ybYXphRT6upMPlQmTjdJ2I3YUCqkVKpgYXV11gbYDOcpRruRPE0AmRlEHPHjVa1LowpMSYeS_yreasQTEVOUfc9GhgpCE7AjRoxEbZxe2Q1wKRVzn0O5V2YPUVEGhzFWEsmvKOxbDDT9bW2vpkNLv-M5AObM2_TEfpBbYugPC7Wsw0eA4gFSql4c1trHPWH8ewz-kDWO75-0qsNY7yGBQQsy1UIqVaZ9V3A5X2f2tYN7-k6A_XRA57p0JyJAKeNzY8B6boQVATiWi48YbdXRJFI9V_mh7FyE_xfuc0j8CQaiEuAHYS1xHMu7hDD5krivp_oJ6OceJ1Touha1JmMVZ7HQRWglZHPmR-98e1X0YsjUQ-FMrOHhXoJLv0Ev2SCgCtQe1qXCynNxy25QnRdFMVHJbtG4a1IUi0AZ2TSXkrnBb4eYxoZt3c2JV30D2dzWDrP8vhj0I3-_0d1yghWf1RLAov2vHinqVx222r27wdg-X5HVrGMWEUweDD8v-3AZOukQH4o9Yay-f3YiArskl0mAjr3RfnvmexZ0lT32IeRoTo8Ye1iZ2YbKr2H_V4li_YoIZVwTMf1yCdcv82nksOwa3o_nkA9iuadj8HHU9P08g08SyX8eDGEYW2aqM491whA_0GdnaqIlXmMZL89bvuy4oeXYX1Z_uVS5Jg1zOC5RRqZgMf4e2M9zcccRttH5BLurtzwuFW_dk3JgwJJsb03iRlMIvqyghduuj6oszfAL2oRDgdwfWz2K3QYy65-62m9WSku518B1-VAT9fvWgkez5RSnGCYT1z0JIje-vL146KNnsSFz3tuFSnJCIUqxSsrBN9AVI2dER9sTkvniFj2KH2ngbv1Ktc6DNVfcDGHKcxhZOFoKH_8UD8w3pd-gfpq9Gb4FkrFbmpY8R9bCqwDlf2lHHT8FyJHWVXQPf8a_C2KuWcEDA-riZ7lZbBslp3DS_ol_GQdvDrmfDjwp4PFBPGGrcqlLrXIrXOBp-l5XGUh_0e_0Qg78_cpfko-szdewlfEox7BHhRaNJQLP8le5r2HYYw5HknXbiJFhWdIu_3T0dLcQioQdQkiR-E1DEgGjZachaVRwjKRUC5kDaqPme6TuYw3jjWY8Rq4nPD0KwiYiJ6DFylQ8edraH5obbOirqTNukwtENyAZ1i4UggKl8Lr_hWg4WKQrnS5cgklNKvKkL71Icn7Edp-GNyETcd5UvNmMwlUJfNCZcSXqx0iMUzMf4pAoS0M_IcTGtoqsjAOS6RhSuQVpNsCNbVoYMbDfkK4mvkxbVqhxvWTro0TG6SSsnwq2vI7HSCnL1su9rHLUsJnLIy1BOInEQHl78FEBL6XXV9XXGXh6lZ82NGsa36MPb3EUenmaW1iuGrleuWGV0fUJDHBXcJXT81UeB8nb41eU4yMkn7DvuOuX78wHobXaWzo2ZM-8br7slBRwQi2hnnvdSonVM-1nB_KiXxvS-InUuGJaebTpljqq1q7PBVnt6lYZkEbmfkJg0FUqIwrXoMtJt_5zvHQ2L8W5zJ1WmmoO-cwodEMnbv9otsv4tMQEjz9XE7JwUTvkMY0DsQXbwBFpg-Il_ZP32KC5rmKBaDN8-9AXZjHkwl1A5ECb3V47KgB8AMy1Sxy4RdGxo_g_WVNExvQyDeZEqbrVQpL-Kc4V-yURYN7oiYbBDzyOaOaPiN08JFkYh8X78F5OJgN9uFFklO7wN9LQW-9nGFTNY4J9le2gDD9h9Ub7Amg8wQd35W_Uo1YV_Co7It9O8_FYxRNkg8--8L4wT6XsLRhgM_VEmCYSXE5NtI5rO0J75_p81giHc8r3xqS6_1D4xzsLRqNFO-tU4tZKsHhGKCDWvKwfAZASNG8ZwBboeKaLd5uBzQQ0ltAgC2mKMvFuDKN3jXSux1YphxIwRImwhFTAmrlXSn7NFZoGFWrEY9u6hT92Yj4ufGM8n7PSWcbojxUuyYxKZpoKtoSXXlo-9Dj3BYiJgjGsCIEFCpKzP5fV1CoMOJJBwhUeAFR6HSF9n1mont2N2_UYUB9DNNL8QruOG3oRfQIczjswVlTjgktQntHIahsCaXQ6lcy0fh-TFgoqNvjb2-0kSicFe5VmfXFKA1clVNuTcn2ic-OVoRW7lmRyS4p2MkDRsw5Mc8CWTbR8jLBbuHq2keO_25nGSIbehUpkmE-DnflV0ycxh9qwo6756yHHqjYgYiP_SuKkngF6SBO7eQwDhU4k3iVKFyuRGlxx0ASbeGpzJjg_M4WNM9P7uBDvx2I2cO42fxClwu88cbIjQseLaEccXL362Pq4F9qY3C5qyWfBislk9jCo09C6uOD2RvSSRaBesLee54npfSImzXuyTFeRkKhocazC4UzKRcYGozLZyhosav89F4qcajlovQwyUKQ4Ju7sjHIaC6U-xbNF0KIRmAOiIjp64mme7s4FWQPFGioqRIm0rxTF4z0Yy-DasSR_t3JwmYBaONdC23g7Ipo3ck2otiGbc6y1nnLepCUgQfBP_kEU-w4iQ--Cia3e8ZqXUZbBFLbJGW3Ztq_s881nzMn0AfzbyqgPancLr8aATnggiPWgpMog0Z76TuJKbI1ZLw2jlITwZnEl73q-tVy-1A46FcS-sjp_-rQdFYjcgnB-0bceseajwlT5zN_aMireWoCITLkllybG13LqB38yxN2yn-VfCcTiCoAwGIz37-5pM_JwIpywPuxTNxdsW6NVcivOYyMt4GSOJCh3rmARjxckoxtQjrblqkWz8LPiJbEBM0rfXWk55JW8VJZV7LS0_SwO4FvtGGN6glAjrm8hJe3u4o9Aa7Pce1ocVPmsvUUcQohIIvCjUGWJky9x6RJ7q6yG36bjx0yw6jhbKc-CRXOogxYglLyQxeps0yoXZ1ZxjRzz2Gb6lvvciljOk34oS17kjn4QG5oXYRJJEpbC_b3-FpJDdFvMgGew3Q5KjZ4A4C4wzlBkAqAb-giTJOWXK3iNcsPyNVr5DzWidBFwP6E9CkplFhi_3zITLfW8czrI1xBOYS6tiHMCZ1Rv-kn103CloVh4wcMv6c9R5or3pNkL6-ul5PR0y3tu_tFvGtXDmyTYuK4x6j4xS_kAbyDQpkXJt-E16lAvFmNf0dB49Uqnfl0hwpUh8q1VgMjYC1jO8DzPEdab7NDk5olAYT3b1GpqbUxi32vztx8VO5etbww8-0hDVO61GgPSd_VTPWcFZJGLMqeFvRWPcGFOjuMqsN1qzAJBmLzc0MursAuhgeSLIOIUerMZShoC_3TrI0Ep9DQltuuV1_psS2orqgs0b-bijZMKkDBgFpVxvBmHLsitXkuageB0FIVlepkoaJ3H6rxKm0KnmYRllwuu3ROHCP4eb51LouOmDeARfPUU1Oj_MBU0ckyDSYfgryGQ8AMLN9pambcio3ODbDc-IPOxu1ZZJeE86g8m4oYWvalkgjMIUFvk0RvrmnH-KmHgYVIIOKIW6PMOrZjN1O0F-7SXXk8ew_eKgJrAT_xNZ1yw8apdYrK8OQ_JBvLsF2qMTLPHbyU84g7s-ijJpkpQMCBelbX3Tq2-AFQbkKyLyBrwL3glf1ibSarFmRTIyZIo7v8I8WKsVHPUwbNRsPi1JXrRj3H0FiQNd4t9xZG_A92fhf48zzn0jhAXbihLoHS0qnUP_eMXLRJDhbn7VVvWeNEY_frsmqdmEkOusRzEVVcj23YhDW_SUjF-r7x4G-lI2Hg6pB5u4ulngZNElY7r_6qv7Hidz2ld8pkjB7fYTvgrXGd-BDx1x7wIz-LuxifLXqH-PHB8P4d6GGuVt4xnIBVFFAHOMQQwMp4fHAGsKkd6-fymM4EWzk59lhJJWQgfBPfTdNsq2gSi0MyI1hwfDrA6APcyyEvG3MGr3Wm8jgfQibSkn1ijdqDKUL_vZbfKfFuK-41uQ016OnuLjy6dbCUTuharHloIsgks0Or_r8PIR3VK8ouqhCF4VXA_2mfuK7Vyaqw7pGzwo88bamBjlQDi8Ok_dNLSQFvw6Isbewpuj62zc9e2uQxE0U-_10WTbhAQl4cY10iVVPMvLyU1CgB_Ejg_rUrldRMg46VjaAO70x2eLah4ZHKspju3hDXsjIpZPYpcAFm3BUooEbjQHbx-0LCZFV0Rcy9179bZydvd2H7-_OTRfw5UE98I5VRQF_hQ9byKjqXbmBo9k9eu4f5CpTBx16eGoPuoVks2EExXh_9gBt_3dcWYCU4SNl3qPHhMYBTHg0uBLQ7vojFvEOU_i2l0a9p8F4H12mTYleXc6gD45cr3DDR-WPaovRx4dxj1PjkfvThZL8h63CAF8Kfs6by7niL9jSPqSF8XQU2oL-1H1m00vGF9T-KL9Z5t7R8TrlpCwadevBoCZUP69fRl9s25HTSCW3ZkyD-JSQhb2jzpOpHeZ22eaqDBIvaIQICGE1zJztdQr37AmnR6DtaSF-VDHXqmGUF-EBbUIAo5rVoAXNadmU4JiMWPfujmEAfsJZ1NM5-epyPaBh4ildAAHpPxw1SIsMqhyIbWKS3zyCDzkq_tCsAdN4GM28THJguz-BxXTIX0PcBpnez1ATqAUtegQJ7LhdRFgrclw-Lc0ShVaMzbAOF655miIn6V6JMZe7o8xPnaMtPOMBYIeBJhbjo5KW7aZrJZjrcb7cwfIDI0bFESrJ8cI5x-ZMAUw2vHFs-EUjf7ciepa0jMnyg9WtBEf0Eiij4qD3_nnAvdYhX1pfdRePAVeWBPVQS3x9H_jATTMAklu2ZwHvwHg4oxRNd2mVQoVkL0aD-dLSxBe9476t7YCwtesNYttJK40kYkID4Tn5koG29cdj2efzhhKU9KlHoUm1DcBPiP2Dgl8LSg3urtGJCyaT3tzbHahb2xDoryqwOj9dc-Ed53z0WJmgddvxkyRWU3PSjKaXk7tsf1uB7UVCKBlWMTkRqOwGzzI4wF8kI4I_PJpj8fQMIQ05itzDA8ZwdPm0oxMBBMDlyR1RUk3xn3wO_6mSPETYj4fYPhoimWMggdNa_sC4UfwWeRZipNNZAEkuqj6HouT1FHV4jvL9I4gErweyh7rsgWRdxlSpmqre7mXjB5KHM167bW4wKTyv28agXSFCHtIaMQ0N4h05cl-eYN_yc9koFF0zo90xdIrUh3QqfBV9Ascui2Y-uWfR7Biw2jvBx6FvK3jLdNRslJSq55gpLlfzY6at_z5fvX8JoDELFsfP4EjP2CqEYLl2lFp7ALaR-z4oTX3cprGVCyyyuQgzZvXuD7KaTNCMCs7MfJgNmlEphQMh6C4KVltcqmn9XKJRCMA0zAHE5ZGzAGRDmUs5eqQqw8Z-e9snZC3-6TZSWW71V1elrVqC22VoTdmkYZp96BfWoFV4_eZPdEWOFmcNC5ODdIK8Rk-fMVcdlmwSfEsGJicsAlUfIWrzMhI6P7OgZwwIdBtZHZT0mroVoferJL3qCNk7Sn5ye2WfQy5QP1FqvgRcq_rUNnTmMlbnoCpOUZ0260KFSt55evnGnFQ5ZQvFV_ACQNGUyiK_yqEClCgFmb0DA_GhdV5DxHFvBvdriAvFKR0Kg5DRz4AMnUoD8fvZ_T_Y-z0AgSj2yTMJJc2k0qliqGfy1eZ6KgIEu9TiLfmMTIgmS7jfbiKK36h25J-KWpxda2eEsqQMjLjpFV1DDvrpLcYbl__XB6D1TC9xEJuBf7poIs0AccDir5o2FmEnvvXcQi2KY35pR0ZFIh4djKC6tXugWNxqjhMmimTI_h6XGDh0S-wY8x4kENwhcV8jKqUpzYYbfP8WVL8Hqi-YxENrg4Q76iRICUnlqzkHyWv3UD5_JKqAssiVfvnkInxj51836URoaQ35wgTCphF6nHE26Xeh-VAogR21WJj6bYDzTGaTYnFl19LEsTIRFOYY5gb6mj5O9VTkNA9eWzX1N2j8mgmkyIG1JslwDqJcJh6A-b_VAJDPadIvXVdyPFg78n7M9ggHUNQK3DoAwN1-iVhF6ZGl9oBhMG4f3d1ct3VY-vUQggn-PthZhUGlSKbiogKj6b34F2RD2bGs3Ie-t5FuKaCC4dYSqv6rzoOG4MYRjDAdEzKBk0mhz1ddjJpXKM0fNxOIf21utGl8xaBTJSCgm_irZ6yGwyisZ6B6n_9bMlldedYyuyKeEg5vh-GryKuDnJTrc9YHGkcT8-A0EMZ1KF63_ktipM4e6dUUMhko1WcrUYH7Mq-RG1mV9zU_yA5WYbwdIzusN1zjVB7RawL1qap2YYVJNUxoV5JIxp9IWl6aSEqshivHaQ7lPCS4mbfbZl5eNPjAsRiYcL_AuLaNtzoJ_4AftysQkq40vTsSi8uZ7MHebLRoNStTcreZCc1NCmzKNoeKViSzZtb4Enzm-5WFiskRRlD5787vZKG3K9PFQlVsUHYLMs7wyTDmm-Lt9qQf4_7HEacj0HPfaatytWybLkMw";
+function dailyGiftDef(b64){
+ for(let i=0;i*43<DAILY_GIFT_HASHES.length;i++){
+  if(DAILY_GIFT_HASHES.substr(i*43,43)===b64){
+   const d=new Date(Date.UTC(2026,11,18)+i*86400000);
+   const day=d.toISOString().slice(0,10);
+   return{id:"daily-"+day,start:day,end:day,label:"Code du jour de Michel",reward:DAILY_GIFT_REWARD};
+  }
+ }
+ return null;
+}
+function normalizeGiftCode(raw){
+ return String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+function localDateKey(date){
+ const d=date?new Date(date):new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+async function giftCodeDigest(raw){
+ const code=normalizeGiftCode(raw);
+ if(!code||!window.crypto||!window.crypto.subtle||typeof window.crypto.subtle.digest!=="function"||typeof TextEncoder==="undefined")return null;
+ try{
+  const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(code));
+  const bytes=new Uint8Array(digest);
+  const hex=Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("");
+  let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+  const b64=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return{hex:hex,b64:b64};
+ }catch(e){return null}
+}
+async function giftCodeHash(raw){
+ const d=await giftCodeDigest(raw);
+ return d?d.hex:null;
+}
+function giftRewardText(r){
+ const parts=[];
+ if(r.gems)parts.push("+"+r.gems+" gemmes");
+ if(r.hints)parts.push("+"+r.hints+" indice"+(r.hints>1?"s":""));
+ if(r.answers)parts.push("+"+r.answers+" réponse"+(r.answers>1?"s":""));
+ return parts.join(", ");
+}
+async function redeemGiftCode(raw,date){
+ const out=$("giftMsg");
+ const say=txt=>{if(out)out.textContent=txt};
+ if(!normalizeGiftCode(raw)){
+  const txt="Michel : « Écris ton code cadeau, puis appuie sur Valider. »";
+  say(txt);beep(220);return{ok:false,reason:"empty",message:txt};
+ }
+ const digest=await giftCodeDigest(raw);
+ const hash=digest?digest.hex:null;
+ if(!hash){
+  const txt="Michel : « Je ne peux pas vérifier les codes sur cet appareil pour le moment. Rien n’a été utilisé. »";
+  say(txt);beep(220);return{ok:false,reason:"unavailable",message:txt};
+ }
+ const def=GIFT_CODES.find(c=>c.hash===hash)||dailyGiftDef(digest.b64);
+ if(!def){
+  const txt="Michel : « Ce code ne marche pas. Vérifie les lettres et les chiffres, puis réessaie. »";
+  say(txt);beep(220);return{ok:false,reason:"unknown",message:txt};
+ }
+ if(usedGiftCodes.includes(hash)){
+  const txt="Michel : « Ce code a déjà été utilisé sur cet appareil. »";
+  say(txt);beep(220);return{ok:false,reason:"used",message:txt};
+ }
+ const today=localDateKey(date);
+ if(today<def.start){
+  const txt="Michel : « Ce code n’est pas encore valable. Garde-le pour plus tard. »";
+  say(txt);beep(220);return{ok:false,reason:"not-started",message:txt};
+ }
+ if(today>def.end){
+  const txt="Michel : « Ce code est expiré, il ne peut plus donner de cadeau. »";
+  say(txt);beep(220);return{ok:false,reason:"expired",message:txt};
+ }
+ gems+=def.reward.gems||0;
+ hints+=def.reward.hints||0;
+ answers+=def.reward.answers||0;
+ usedGiftCodes.push(hash);
+ persist();render();
+ const txt="Michel : « Bravo, "+def.label+" accepté ! Tu gagnes "+giftRewardText(def.reward)+". »";
+ say(txt);toast(txt);confetti();beep(990);
+ const input=$("giftCodeInput");if(input)input.value="";
+ return{ok:true,reason:"accepted",message:txt,reward:{gems:def.reward.gems||0,hints:def.reward.hints||0,answers:def.reward.answers||0}};
+}
+window.redeemGiftCode=redeemGiftCode;
+window.normalizeGiftCode=normalizeGiftCode;
+let giftCodeBusy=false;
+async function submitGiftCode(){
+ if(giftCodeBusy)return;
+ giftCodeBusy=true;
+ const btn=$("giftCodeBtn");if(btn)btn.disabled=true;
+ try{await redeemGiftCode($("giftCodeInput").value)}
+ finally{giftCodeBusy=false;if(btn)btn.disabled=false}
+}
+$("giftCodeBtn").onclick=submitGiftCode;
+$("giftCodeInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitGiftCode()});
+$("settingsGiftBtn").onclick=()=>{
+ closeModal("settingsModal");render();show("shopScreen");
+ setTimeout(()=>{
+  const section=$("giftCodeSection"),input=$("giftCodeInput");
+  if(section&&section.scrollIntoView)section.scrollIntoView({behavior:"smooth",block:"center"});
+  if(input&&input.focus)input.focus();
+ },380);
 };
 
 /* Boutique */
-document.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>{
- const n=+b.dataset.buyGems;
- if(bridgeSend("buy_gems_"+n)){$("shopMsg").textContent="Achat en cours dans l’application…"}
- else{$("shopMsg").textContent="Les achats de gemmes se font dans l’application Android.";beep(220)}
-});
 $("adGemsBtn").onclick=()=>rewarded("gems");
 $("buyHintBtn").onclick=()=>{if(gems<5){$("shopMsg").textContent="Pas assez de gemmes : il faut 5 gemmes.";return}gems-=5;hints++;persist();render();$("shopMsg").textContent="+1 indice acheté. Indices : "+hints};
 $("buyAnswerBtn").onclick=()=>{if(gems<20){$("shopMsg").textContent="Pas assez de gemmes : il faut 20 gemmes.";return}gems-=20;answers++;persist();render();$("shopMsg").textContent="+1 réponse achetée. Réponses : "+answers};
@@ -858,7 +1015,7 @@ $("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();beep(7
 $("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
 $("eraseConfirmBtn").onclick=()=>{
  closeModal("eraseModal");
- unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;tutoDone=false;tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
+ unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;lastInterstitialAt=0;usedGiftCodes=[];tutoDone=false;tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
  load(0);render();show("home");
  try{localStorage.removeItem("tri-etoiles")}catch(e){}
  $("eraseMsg").textContent="Tes données locales ont été effacées.";
@@ -982,9 +1139,7 @@ $("settingsTutoBtn").onclick=restartTuto;
 /* Navigation */
 function startGame(){show("game");try{load(level)}catch(e){tubes=getLevelData(level).map(t=>t.slice());render()}show("game")}
 $("playBtn").addEventListener("click",startGame);
-$("levelsBtn").onclick=()=>{render();show("levelsScreen")};
 $("shopBtn").onclick=()=>{render();show("shopScreen")};
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{if(busy)return;render();show(b.dataset.nav)});
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(!busy){render();show("home")}});
 
 load(level);show("home");
