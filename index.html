@@ -227,7 +227,7 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 @media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge,.tube.tutoTarget,.tutoarrow,.controls button.tutoTarget{animation:none}.tabind{transition:none}.screen.on,#win.show,.sheet{animation:none}}
 
 /* Corrections captures 2026-12-17 : boutique lisible, victoire compacte, jeu téléphone sans défilement */
-.pack .packtxt{min-width:0}.pack small{display:inline-block;white-space:nowrap}.pack .was{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}.xmasbadge{white-space:nowrap}
+.pack .packtxt{min-width:0}.pack small{display:inline-block;white-space:nowrap}.pack .was{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}.xmasbadge{white-space:nowrap}.popbadge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;margin-right:5px;padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff7ed;font-size:11.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}.popbadge.best{background:linear-gradient(90deg,#7c3aed,#db2777)}.promoline{display:none;margin:-4px 2px 10px;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#14532d,#166534);color:#dcfce7;font-weight:850;font-size:13.5px;text-align:center}.promoline.on{display:block}
 #win{padding:10px 12px;margin:6px 0;border-radius:18px;text-align:left}
 #win.show{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
 #win h2{order:1;flex:1;min-width:0;margin:0;font-size:19px;line-height:1.15}
@@ -373,6 +373,7 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <div class="art art-shop banner" style="background-position:50% 54%" role="img" aria-label="Coffre rempli de gemmes turquoise et violettes"></div>
  <div class="balance"><span class="gemdisc"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span><span><span class="big gemCount">0</span><small>tes gemmes</small></span></div>
  <p class="secttl">Packs</p>
+ <p class="promoline" id="promoLine">Promo Noël jusqu'au 26 décembre : prix réduits, puis retour aux prix normaux.</p>
  <div class="packrow" id="packRow"></div>
  <div class="packrow" style="margin-top:10px">
   <button class="pack p-ad" id="adGemsBtn"><span class="icwrap"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg></span><span><b>+10 gemmes gratuites</b><small>En regardant une pub</small></span><span class="price free">Gratuit</span></button>
@@ -905,12 +906,12 @@ function isChristmasPeriod(date){
 }
 const GEM_PACKS=[
  {gems:50,price:"0,99 €",xmasPrice:"0,69 €",xmasPct:30,desc:"Pour quelques indices",icon:"gem",cls:""},
- {gems:150,price:"2,99 €",xmasPrice:"1,99 €",xmasPct:33,desc:"Le pack malin",icon:"spark",cls:""},
+ {gems:150,price:"2,99 €",xmasPrice:"1,99 €",xmasPct:33,desc:"Le pack malin",icon:"spark",cls:"",badge:"Le plus populaire",badgeCls:""},
  {gems:400,price:"5,99 €",xmasPrice:"3,99 €",xmasPct:33,desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
 ];
 const MIXED_PACKS={
  decouverte:{name:"Pack Découverte",gems:100,hints:3,answers:1,price:"1,99 €",xmasPrice:"1,29 €",xmasPct:35,icon:"gift",cls:"p-mix"},
- michel:{name:"Pack Michel",gems:800,hints:10,answers:5,price:"7,99 €",xmasPrice:"4,99 €",xmasPct:38,icon:"paw",cls:"p-michel"}
+ michel:{name:"Pack Michel",gems:800,hints:10,answers:5,price:"7,99 €",xmasPrice:"4,99 €",xmasPct:38,icon:"paw",cls:"p-michel",badge:"Meilleur rapport",badgeCls:"best"}
 };
 function gemPackAmount(base,date){
  return Math.floor(+base)||0; // quantités normales, même pendant la promo Noël
@@ -919,18 +920,20 @@ function mixedPackContents(id,date){
  const p=MIXED_PACKS[id];if(!p)return null;
  return{gems:p.gems,hints:p.hints,answers:p.answers,xmas:isChristmasPeriod(date),bonusGems:0};
 }
+function popBadgeHTML(p){return p.badge?'<span class="popbadge '+(p.badgeCls||"")+'">'+svgIcon("star")+p.badge+"</span>":""}
 function xmasBadgeHTML(pct){return '<span class="xmasbadge">'+svgIcon("spark")+'Promo Noël -'+pct+' %</span>'}
 function priceHTML(p,xmas){return xmas?'<span class="price"><span class="wasprice">'+p.price+'</span><span>'+p.xmasPrice+'</span></span>':'<span class="price">'+p.price+'</span>'}
 function renderShopPacks(date){
  const row=$("packRow");if(!row)return;
  const xmas=isChristmasPeriod(date);
+ const pl=$("promoLine");if(pl)pl.classList.toggle("on",xmas);
  let html="";
  GEM_PACKS.forEach(p=>{
   html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.gems+' gemmes</b><small>'+p.desc+'</small>'+(xmas?'<br>'+xmasBadgeHTML(p.xmasPct):'')+'</span>'+priceHTML(p,xmas)+'</button>';
  });
  Object.keys(MIXED_PACKS).forEach(id=>{
   const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
-  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.name+'</b><small>'+c.gems+' gemmes +'+c.hints+' indices +'+c.answers+' réponse'+(c.answers>1?'s':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML(p.xmasPct):'')+'</span>'+priceHTML(p,xmas)+'</button>';
+  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.name+'</b><small>'+c.gems+' gemmes +'+c.hints+' indices +'+c.answers+' réponse'+(c.answers>1?'s':'')+'</small>'+((p.badge||xmas)?'<br>'+popBadgeHTML(p)+(xmas?xmasBadgeHTML(p.xmasPct):''):'')+'</span>'+priceHTML(p,xmas)+'</button>';
  });
  row.innerHTML=html;
  row.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>buyGems(+b.dataset.buyGems));
