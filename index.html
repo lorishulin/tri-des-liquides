@@ -276,6 +276,31 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  #board[data-count="7"] .tube,#board[data-count="8"] .tube,#board[data-count="9"] .tube,#board[data-count="10"] .tube{height:min(98px,29dvh)}
  #board{padding-top:29px;padding-bottom:8px}
 }
+
+/* Promo Noël prix + réglages auto + rééquilibrage téléphone 2026-12-17 */
+.pack .price{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.12}
+.pack .wasprice{text-decoration:line-through;text-decoration-thickness:2px;opacity:.72;font-size:.78em;font-weight:800}
+.settingsinfo{background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:12px 15px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.settingsinfo b{color:var(--txt)}
+.switchrow small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;line-height:1.3;margin-top:2px}
+@media(max-width:699px){
+ #game.on{display:flex;flex-direction:column;min-height:calc(100dvh - 150px)}
+ #game.on .controls{margin-top:auto}
+ .tube{width:60px;height:clamp(126px,22dvh,182px)}
+ #board[data-count="7"] .tube,#board[data-count="8"] .tube{width:55px;height:clamp(118px,20.5dvh,170px)}
+ #board[data-count="9"] .tube,#board[data-count="10"] .tube{width:50px;height:clamp(110px,19dvh,158px)}
+ #board{gap:16px 11px;padding:38px 5px 15px}
+ .msgrow{margin:9px 1px}
+ #game:has(.tutobar.on) .tube{height:clamp(104px,18dvh,150px)}
+ #game:has(#win.show) .tube{height:clamp(98px,17dvh,142px)}
+}
+@media(max-width:699px) and (max-height:640px){
+ #game.on{min-height:calc(100dvh - 138px)}
+ .tube{height:clamp(104px,19dvh,140px)}
+ #board[data-count="7"] .tube,#board[data-count="8"] .tube{height:clamp(98px,18dvh,132px)}
+ #board[data-count="9"] .tube,#board[data-count="10"] .tube{height:clamp(92px,17dvh,124px)}
+ #board{padding:32px 5px 10px;gap:12px 10px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.60 12.00 L19.75 13.54 L20.87 15.67 L18.57 16.39 L18.79 18.79 L16.39 18.57 L15.67 20.87 L13.54 19.75 L12.00 21.60 L10.46 19.75 L8.33 20.87 L7.61 18.57 L5.21 18.79 L5.43 16.39 L3.13 15.67 L4.25 13.54 L2.40 12.00 L4.25 10.46 L3.13 8.33 L5.43 7.61 L5.21 5.21 L7.61 5.43 L8.33 3.13 L10.46 4.25 L12.00 2.40 L13.54 4.25 L15.67 3.13 L16.39 5.43 L18.79 5.21 L18.57 7.61 L20.87 8.33 L19.75 10.46 Z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8Z"/></symbol>
@@ -348,7 +373,7 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <div class="gamehead">
   <span class="pill" id="lvl">Niveau 1</span>
   <span class="pill" id="moves">Coups : 0</span>
-  <span class="pill" id="score"><svg class="ic ic-star" aria-hidden="true"><use href="#i-star"/></svg><span id="scoreVal">0</span></span>
+  <span class="pill" id="score" title="Étoiles gagnées en finissant les niveaux en peu de coups" aria-label="Étoiles"><svg class="ic ic-star" aria-hidden="true"><use href="#i-star"/></svg><span id="scoreVal">0</span></span>
  </div>
  <div class="tutobar" id="tutoBar"><span class="avatar" role="img" aria-label="Michel le loup"></span><div class="tutotxt"><b>Michel te guide</b><p id="tutoText"></p></div><button class="tutoskip" id="tutoSkip">Passer le tutoriel</button></div>
  <div id="win"><h2>Niveau terminé !</h2><button id="next" class="nextTop"><span>Niveau suivant</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><p id="winTxt"></p><div class="art art-win winart" role="img" aria-label="Trophée doré et trois tubes d’une seule couleur"></div></div>
@@ -378,6 +403,15 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
     <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span style="font-weight:740">Son du jeu</span>
     <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
    </div>
+   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
+    <svg class="ic ic-bulb" aria-hidden="true"><use href="#i-bulb"/></svg><span style="font-weight:740">Indice automatique<small>Après 25 secondes sans coup, Michel montre un indice gratuit.</small></span>
+    <label class="switch"><input type="checkbox" id="autoHintSwitch"><i></i></label>
+   </div>
+   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
+    <svg class="ic ic-wand" aria-hidden="true"><use href="#i-wand"/></svg><span style="font-weight:740">Solution automatique<small>Après 45 secondes sans coup, la solution se lance en utilisant 1 réponse.</small></span>
+    <label class="switch"><input type="checkbox" id="autoAnswerSwitch"><i></i></label>
+   </div>
+   <div class="settingsinfo"><b>Les étoiles :</b> tu en gagnes en finissant un niveau. Moins tu fais de coups, plus tu gagnes d’étoiles : 4 étoiles jusqu’à 11 coups, 3 étoiles de 12 à 23 coups, 2 étoiles de 24 à 35 coups, 1 étoile à partir de 36 coups.</div>
    <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
    <button id="settingsGiftBtn"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Code cadeau</span></button>
    <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
@@ -462,6 +496,7 @@ let save;try{save=JSON.parse(localStorage.getItem("tri-etoiles")||"{}")}catch(e)
 let unlocked=Math.max(1,save.unlocked||1),stars=save.stars||0,sound=save.sound!==false;
 let hints=(typeof save.hints==="number"?save.hints:3),answers=(typeof save.answers==="number"?save.answers:1),wins=save.wins||0;
 let gems=(typeof save.gems==="number"?save.gems:20),dailyDay=((save.dailyDay||0)%30+30)%30,lastDaily=save.lastDaily||""; // migration douce : ancien compteur 7 jours garde tel quel dans le calendrier 30 jours
+let autoHint=save.autoHint===true,autoAnswer=save.autoAnswer===true;
 let usedGiftCodes=Array.isArray(save.usedGiftCodes)?save.usedGiftCodes.filter(x=>typeof x==="string"):[];
 const DAILY=[
  {gems:10},{hints:2},{gems:20},{answers:1},{gems:30,hints:2},{answers:2},{gems:60,hints:3,answers:1},
@@ -474,7 +509,7 @@ let lastInterstitialAt=(typeof save.lastInterstitialAt==="number"?save.lastInter
 let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,gen}))}catch(e){}}
+function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,autoHint,autoAnswer,gen}))}catch(e){}}
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
  $("mainEl").classList.toggle("ingame",id==="game");
@@ -600,7 +635,7 @@ function ensureAhead(i){
  step();
 }
 /*GEN-END*/
-function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);setTimeout(()=>ensureAhead(level),400);setTimeout(()=>ensureAhead(level),1500);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist();maybeStartTuto(i)}
+function load(i){level=i;noteActivity();tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);setTimeout(()=>ensureAhead(level),400);setTimeout(()=>ensureAhead(level),1500);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist();maybeStartTuto(i)}
 function segEl(c,isTop){const s=document.createElement("div");s.className="seg"+(isTop?" top":"");s.style.setProperty("--c1",COLORS[c].l);s.style.setProperty("--c2",COLORS[c].d);s.title=COLORS[c].n;return s}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function canClaimDaily(){return lastDaily!==todayKey()}
@@ -632,7 +667,7 @@ function renderDaily(){
  const dm=$("dailyMichel");if(dm)dm.textContent=canClaimDaily()?("Michel : « Jour "+(dailyDay+1)+" sur 30, ton cadeau t’attend ! »"):("Michel : « Cadeau du jour déjà récupéré. Reviens demain pour le jour "+(dailyDay+1)+" ! »");
 }
 function render(){
- $("lvl").textContent="Niveau "+(level+1)+" ∞";$("moves").textContent="Coups : "+moves;$("scoreVal").textContent=stars;
+ $("lvl").textContent="Niveau "+(level+1);$("moves").textContent="Coups : "+moves;$("scoreVal").textContent=stars;
  document.querySelectorAll(".gemVal").forEach(e=>e.textContent=gems);
  document.querySelectorAll(".gemCount").forEach(e=>e.textContent=gems);
  $("hintCount").textContent=tutoActive?"Gratuit (tuto)":hints;$("answerCount").textContent=tutoActive?"Gratuit (tuto)":answers;
@@ -643,7 +678,7 @@ function render(){
  $("answerBtn").classList.toggle("tutoTarget",tt.button==="answerBtn");
  $("tutoBar").className="tutobar"+(tutoActive?" on":"");
  document.querySelector(".msgrow").style.display=tutoActive?"none":"";
- $("soundSwitch").checked=sound;
+ $("soundSwitch").checked=sound;$("autoHintSwitch").checked=autoHint;$("autoAnswerSwitch").checked=autoAnswer;
  renderDaily();renderShopPacks();
  const bd=$("board");bd.innerHTML="";bd.dataset.count=tubes.length;
  tubes.forEach((t,i)=>{
@@ -709,7 +744,7 @@ async function pour(a,b){
  render();persist();tutoAfterPour(a,b);
 }
 function tap(i){
- if(won||busy)return;
+ if(won||busy)return;noteActivity();
  if(tutoActive&&tutoTapGuard(i))return;
  if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;if(!(tutoActive&&(tutoStep==="followSrc"||tutoStep==="followDst")))hintPair=null;beep(520);render();return}
  if(selected===i){selected=-1;render();return}
@@ -751,43 +786,41 @@ function bridgeSend(message){
 function hasBridge(){
  return !!((window.Kodular&&typeof window.Kodular.setWebViewString==="function")||(window.AppInventor&&typeof window.AppInventor.setWebViewString==="function"));
 }
-/* Bonus de Noël automatique : 17 au 26 décembre inclus, chaque année, date locale.
-   Hors période (dès le 27 décembre, donc en 2027), tout redevient normal tout seul. */
+/* Promo de Noël automatique : 17 au 26 décembre inclus, chaque année, date locale.
+   Prix réduits affichés (à régler à l'identique dans Google Play), quantités normales.
+   Hors période (dès le 27 décembre, donc en 2027), prix normaux tout seuls. */
 function isChristmasPeriod(date){
  const d=date?new Date(date):new Date();
  return d.getMonth()===11&&d.getDate()>=17&&d.getDate()<=26;
 }
 const GEM_PACKS=[
- {gems:50,xmasGems:65,price:"0,99 €",desc:"Pour quelques indices",icon:"gem",cls:""},
- {gems:150,xmasGems:210,price:"2,99 €",desc:"Le pack malin",icon:"spark",cls:""},
- {gems:400,xmasGems:600,price:"5,99 €",desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
+ {gems:50,price:"0,99 €",xmasPrice:"0,69 €",xmasPct:30,desc:"Pour quelques indices",icon:"gem",cls:""},
+ {gems:150,price:"2,99 €",xmasPrice:"1,99 €",xmasPct:33,desc:"Le pack malin",icon:"spark",cls:""},
+ {gems:400,price:"5,99 €",xmasPrice:"3,99 €",xmasPct:33,desc:"Le gros trésor",icon:"crown",cls:"p-gold"}
 ];
 const MIXED_PACKS={
- decouverte:{name:"Pack Découverte",gems:100,hints:3,answers:1,price:"1,99 €",xmasBonusGems:50,icon:"gift",cls:"p-mix"},
- michel:{name:"Pack Michel",gems:800,hints:10,answers:5,price:"7,99 €",xmasBonusGems:400,icon:"paw",cls:"p-michel"}
+ decouverte:{name:"Pack Découverte",gems:100,hints:3,answers:1,price:"1,99 €",xmasPrice:"1,29 €",xmasPct:35,icon:"gift",cls:"p-mix"},
+ michel:{name:"Pack Michel",gems:800,hints:10,answers:5,price:"7,99 €",xmasPrice:"4,99 €",xmasPct:38,icon:"paw",cls:"p-michel"}
 };
 function gemPackAmount(base,date){
- base=Math.floor(+base)||0;
- const pack=GEM_PACKS.find(p=>p.gems===base);
- return isChristmasPeriod(date)&&pack?pack.xmasGems:base;
+ return Math.floor(+base)||0; // quantités normales, même pendant la promo Noël
 }
 function mixedPackContents(id,date){
  const p=MIXED_PACKS[id];if(!p)return null;
- const xmas=isChristmasPeriod(date);
- return{gems:p.gems+(xmas?p.xmasBonusGems:0),hints:p.hints,answers:p.answers,xmas:xmas,bonusGems:xmas?p.xmasBonusGems:0};
+ return{gems:p.gems,hints:p.hints,answers:p.answers,xmas:isChristmasPeriod(date),bonusGems:0};
 }
-function xmasBadgeHTML(bonus){return '<span class="xmasbadge">'+svgIcon("spark")+'Bonus Noël +'+bonus+' gemmes</span>'}
+function xmasBadgeHTML(pct){return '<span class="xmasbadge">'+svgIcon("spark")+'Promo Noël -'+pct+' %</span>'}
+function priceHTML(p,xmas){return xmas?'<span class="price"><span class="wasprice">'+p.price+'</span><span>'+p.xmasPrice+'</span></span>':'<span class="price">'+p.price+'</span>'}
 function renderShopPacks(date){
  const row=$("packRow");if(!row)return;
  const xmas=isChristmasPeriod(date);
  let html="";
  GEM_PACKS.forEach(p=>{
-  const amount=gemPackAmount(p.gems,date);
-  html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+amount+' gemmes</b><small>'+(xmas?'au lieu de <span class="was">'+p.gems+'</span>':p.desc)+'</small>'+(xmas?'<br>'+xmasBadgeHTML(amount-p.gems):'')+'</span><span class="price">'+p.price+'</span></button>';
+  html+='<button class="pack '+p.cls+'" data-buy-gems="'+p.gems+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.gems+' gemmes</b><small>'+p.desc+'</small>'+(xmas?'<br>'+xmasBadgeHTML(p.xmasPct):'')+'</span>'+priceHTML(p,xmas)+'</button>';
  });
  Object.keys(MIXED_PACKS).forEach(id=>{
   const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
-  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.name+'</b><small>'+c.gems+' gemmes +'+c.hints+' indices +'+c.answers+' réponse'+(c.answers>1?'s':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML(c.bonusGems):'')+'</span><span class="price">'+p.price+'</span></button>';
+  html+='<button class="pack '+p.cls+'" data-buy-pack="'+id+'"><span class="icwrap">'+svgIcon(p.icon)+'</span><span class="packtxt"><b>'+p.name+'</b><small>'+c.gems+' gemmes +'+c.hints+' indices +'+c.answers+' réponse'+(c.answers>1?'s':'')+'</small>'+(xmas?'<br>'+xmasBadgeHTML(p.xmasPct):'')+'</span>'+priceHTML(p,xmas)+'</button>';
  });
  row.innerHTML=html;
  row.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>buyGems(+b.dataset.buyGems));
@@ -802,14 +835,13 @@ function buyPack(id){
  if(bridgeSend("buy_pack_"+id)){$("shopMsg").textContent="Achat en cours dans l’application…"}
  else{$("shopMsg").textContent="Les achats se font dans l’application Android.";beep(220)}
 }
-/* Appelé par Kodular après un achat de gemmes réussi : n = quantité normale du pack
-   (50, 150 ou 400). Le bonus de Noël est ajouté ici selon la date du jour. */
+/* Appelé par Kodular après un achat de gemmes réussi : n = quantité du pack
+   (50, 150 ou 400), toujours la quantité normale, promo Noël ou pas. */
 function triGrantGems(n,date){
  n=Math.floor(+n)||0;if(n<=0)return;
  const amount=gemPackAmount(n,date);
  gems+=amount;persist();render();
- const bonus=amount-n;
- $("shopMsg").textContent="+"+amount+" gemmes ajoutées"+(bonus>0?" (dont +"+bonus+" de bonus Noël)":"")+" ! Tu en as "+gems+".";
+ $("shopMsg").textContent="+"+amount+" gemmes ajoutées ! Tu en as "+gems+".";
  toast("+"+amount+" gemmes ! Tu en as "+gems+".");beep(990);
 }
 /* Appelé par Kodular après l’achat réussi d’un pack mixte : 'decouverte' ou 'michel'. */
@@ -818,7 +850,7 @@ function triGrantPack(id,date){
  if(!p||!c)return;
  gems+=c.gems;hints+=c.hints;answers+=c.answers;
  persist();render();beep(990);
- const txt=p.name+" : +"+c.gems+" gemmes"+(c.bonusGems>0?" (dont +"+c.bonusGems+" de bonus Noël)":"")+", +"+c.hints+" indices, +"+c.answers+" réponse"+(c.answers>1?"s":"")+" !";
+ const txt=p.name+" : +"+c.gems+" gemmes, +"+c.hints+" indices, +"+c.answers+" réponse"+(c.answers>1?"s":"")+" !";
  $("shopMsg").textContent=txt;
  toast("Michel : « "+txt+" »");
 }
@@ -869,11 +901,11 @@ function rewarded(type){
 }
 
 /* Indice / Réponse : le compteur est déjà consommé ou payé avant l’appel. */
-function doHint(free){
+function doHint(free,auto){
  const best=findHint();
  if(!best){if(!free)hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
  hintPair=best;selected=-1;persist();render();
- msg("Indice : verse le tube "+(best[0]+1)+" dans le tube "+(best[1]+1)+".",true);beep(880);
+ msg((auto?"Indice automatique : verse le tube ":"Indice : verse le tube ")+(best[0]+1)+" dans le tube "+(best[1]+1)+".",true);beep(880);
 }
 function doAnswer(free){
  msg("Michel cherche la solution complète…",true);
@@ -884,6 +916,30 @@ function doAnswer(free){
   persist();render();autoSolve(path);
  },60);
 }
+/* Indice / solution automatiques (réglages, désactivés par défaut) */
+let autoHintTimer=null,autoAnswerTimer=null,autoHintFired=false,autoAnswerFired=false;
+function autoIdleBlocked(){
+ return tutoActive||won||busy||!$("game").classList.contains("on")||!!document.querySelector(".modal.on");
+}
+function clearAutoIdle(){clearTimeout(autoHintTimer);clearTimeout(autoAnswerTimer);autoHintTimer=autoAnswerTimer=null}
+function noteActivity(){
+ autoHintFired=false;autoAnswerFired=false;clearAutoIdle();
+ if(autoHint)autoHintTimer=setTimeout(fireAutoHint,25000);
+ if(autoAnswer)autoAnswerTimer=setTimeout(fireAutoAnswer,45000);
+}
+function fireAutoHint(){
+ if(!autoHint||autoHintFired)return;
+ if(autoIdleBlocked()){autoHintTimer=setTimeout(fireAutoHint,5000);return}
+ autoHintFired=true;doHint(true,true);
+}
+function fireAutoAnswer(){
+ if(!autoAnswer||autoAnswerFired)return;
+ if(autoIdleBlocked()){autoAnswerTimer=setTimeout(fireAutoAnswer,5000);return}
+ autoAnswerFired=true;
+ if(answers>0){answers--;persist();render();msg("Solution automatique : Michel résout le niveau pour toi.",true);doAnswer()}
+ else msg("Solution automatique : tu n’as plus de réponse, je ne peux pas lancer la solution. Gagne une réponse ou regarde une pub depuis le bouton Réponse.",true);
+}
+window.noteActivity=noteActivity;window.fireAutoHint=fireAutoHint;window.fireAutoAnswer=fireAutoAnswer;
 let helpType="hint";
 function openHelp(type){
  helpType=type;
@@ -914,8 +970,8 @@ $("helpPayBtn").onclick=()=>{
 };
 $("helpShopBtn").onclick=()=>{closeModal("helpModal");render();show("shopScreen")};
 
-$("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("Coup annulé.");render();persist();if(tutoActive&&level===0&&moves===0){tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;setTuto("Touche la fiole qui brille, celle avec la flèche.");render()}};
-$("restart").onclick=()=>{if(!busy)load(level)};
+$("undo").onclick=()=>{noteActivity();if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("Coup annulé.");render();persist();if(tutoActive&&level===0&&moves===0){tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;setTuto("Touche la fiole qui brille, celle avec la flèche.");render()}};
+$("restart").onclick=()=>{noteActivity();if(!busy)load(level)};
 /* Pub entre niveaux, rarement : tous les 5 niveaux terminés, jamais pendant le
    tutoriel, jamais avant le niveau 6, au maximum une toutes les 3 minutes. */
 function shouldShowInterstitial(now){
@@ -936,7 +992,7 @@ $("next").onclick=()=>{
    jamais le code en clair. Pour ajouter un code plus tard, ajouter une ligne
    dans GIFT_CODES avec son empreinte, ses dates locales et sa récompense.
    Code personnel quotidien : un code différent chaque jour du 2026-12-18 au
-   2027-12-17, valable le jour même seulement. DAILY_GIFT_HASHES contient les
+   2027-12-17, valable le jour même seulement, réutilisable à l'infini, expire à minuit. DAILY_GIFT_HASHES contient les
    365 empreintes SHA-256 (base64url, 43 caractères chacune) collées bout à
    bout, dans l'ordre des jours à partir du 2026-12-18. Pour continuer après
    le 2027-12-17, générer une nouvelle année de codes et remplacer la chaîne. */
@@ -953,7 +1009,7 @@ function dailyGiftDef(b64){
   if(DAILY_GIFT_HASHES.substr(i*43,43)===b64){
    const d=new Date(Date.UTC(2026,11,18)+i*86400000);
    const day=d.toISOString().slice(0,10);
-   return{id:"daily-"+day,start:day,end:day,label:"Code du jour de Michel",reusable:true,reward:DAILY_GIFT_REWARD};
+   return{id:"daily-"+day,start:day,end:day,label:"Code du jour de Michel",reusable:true,reward:DAILY_GIFT_REWARD}; // jour même seulement, expire à minuit
   }
  }
  return null;
@@ -1074,11 +1130,13 @@ $("claimDailyBtn").onclick=claimDaily;
 
 /* Réglages */
 $("gearBtn").onclick=()=>{render();openModal("settingsModal")};
+$("autoHintSwitch").onchange=e=>{autoHint=!!e.target.checked;persist();render();noteActivity();toast(autoHint?"Indice automatique activé : après 25 secondes sans coup.":"Indice automatique désactivé.")};
+$("autoAnswerSwitch").onchange=e=>{autoAnswer=!!e.target.checked;persist();render();noteActivity();toast(autoAnswer?"Solution automatique activée : après 45 secondes sans coup, avec 1 réponse.":"Solution automatique désactivée.")};
 $("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();beep(700)};
 $("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
 $("eraseConfirmBtn").onclick=()=>{
  closeModal("eraseModal");
- unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;lastInterstitialAt=0;usedGiftCodes=[];tutoDone=false;tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
+ unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;lastInterstitialAt=0;usedGiftCodes=[];autoHint=false;autoAnswer=false;tutoDone=false;tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
  load(0);render();show("game");if(canClaimDaily())setTimeout(openDaily,700);
  try{localStorage.removeItem("tri-etoiles")}catch(e){}
  $("eraseMsg").textContent="Tes données locales ont été effacées.";
