@@ -293,6 +293,20 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 .backupactions button.primary{background:linear-gradient(92deg,#fde047,#f59e0b)!important;color:#3a2403!important;border-color:transparent!important}
 .restoreconfirm{display:none;gap:10px;background:#fb718514;border:1px solid #fb718555;border-radius:16px;padding:13px}
 .restoreconfirm.on{display:grid}.restoreconfirm p{margin:0;color:var(--txt);font-size:14px;line-height:1.45}
+.setcard{background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.setrow{display:flex;align-items:center;gap:11px;padding:11px 0}
+.setrow+.setrow{border-top:1px solid #ffffff14}
+.setrow svg{width:21px;height:21px;color:#7dd3fc;flex:none}
+.setrow .lab{flex:1;font-weight:740;font-size:15px}
+.setrow small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;line-height:1.3;margin-top:1px}
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .stack .setgrid button{justify-content:center;text-align:center;padding:13px 8px;font-size:14.5px}
+.scoreline{color:var(--mut);font-size:13px;line-height:1.4;padding:2px 4px}
+.scoreline b{color:var(--txt)}
+.legallinks{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:4px 0 0}
+.sheet .stack .legallinks a{width:auto;padding:4px 2px;background:none;border:0;font-size:13px;font-weight:650;color:#7dd3fc}
+.sheet .stack button.erasequiet{justify-content:center;padding:8px;background:none;border:0;color:#fda4af;font-size:13.5px;font-weight:650}
+.backupbox.compact{padding:12px 14px;gap:8px}
 .switchrow small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;line-height:1.3;margin-top:2px}
 @media(max-width:699px){
  #game.on{display:flex;flex-direction:column;min-height:calc(100dvh - 150px)}
@@ -409,33 +423,38 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  <div class="sheet">
   <button class="closex" data-close="settingsModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   <h2><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Réglages</h2>
-  <p class="sub2">Le son, le tutoriel, les codes cadeaux et tes données.</p>
   <div class="stack">
-   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
-    <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span style="font-weight:740">Son du jeu</span>
-    <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
+   <div class="setcard">
+    <div class="setrow">
+     <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span class="lab">Son du jeu</span>
+     <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
+    </div>
+    <div class="setrow">
+     <svg class="ic ic-bulb" aria-hidden="true"><use href="#i-bulb"/></svg><span class="lab">Indice automatique<small>Après 25 s sans coup, un indice gratuit s’affiche tout seul.</small></span>
+     <label class="switch"><input type="checkbox" id="autoHintSwitch"><i></i></label>
+    </div>
+    <div class="setrow">
+     <svg class="ic ic-wand" aria-hidden="true"><use href="#i-wand"/></svg><span class="lab">Solution automatique<small>Après 45 s sans coup, ça verse tout seul (utilise 1 réponse).</small></span>
+     <label class="switch"><input type="checkbox" id="autoAnswerSwitch"><i></i></label>
+    </div>
    </div>
-   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
-    <svg class="ic ic-bulb" aria-hidden="true"><use href="#i-bulb"/></svg><span style="font-weight:740">Indice automatique<small>Après 25 secondes sans coup, Michel montre un indice gratuit.</small></span>
-    <label class="switch"><input type="checkbox" id="autoHintSwitch"><i></i></label>
+   <p class="scoreline"><b>Score :</b> 100 points par niveau, +50 / +30 / +15 si tu finis en peu de coups.</p>
+   <div class="setgrid">
+    <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Tutoriel</span></button>
+    <button id="settingsGiftBtn"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Code cadeau</span></button>
    </div>
-   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
-    <svg class="ic ic-wand" aria-hidden="true"><use href="#i-wand"/></svg><span style="font-weight:740">Solution automatique<small>Après 45 secondes sans coup, la solution se lance en utilisant 1 réponse.</small></span>
-    <label class="switch"><input type="checkbox" id="autoAnswerSwitch"><i></i></label>
-   </div>
-   <div class="settingsinfo"><b>Le score :</b> il monte à chaque niveau terminé, 100 points de base. Plus tu finis en peu de coups, plus tu gagnes de points en bonus : +50 jusqu’à 11 coups, +30 jusqu’à 23 coups, +15 jusqu’à 35 coups.</div>
-   <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
-   <button id="settingsGiftBtn"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Code cadeau</span></button>
-   <div class="backupbox" id="backupSection">
+   <div class="backupbox compact" id="backupSection">
     <h3><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Sauvegarde</h3>
-    <p>Garde ton code de sauvegarde en lieu sûr et ne le donne à personne : il contient toute ta progression.</p>
+    <p>Ton code contient toute ta progression : garde-le en lieu sûr, ne le donne à personne.</p>
     <button id="createBackupBtn"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span>Créer mon code de sauvegarde</span></button>
     <button id="restoreBackupBtn"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg><span>Restaurer une sauvegarde</span></button>
    </div>
-   <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
-   <a href="cgu.html"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Conditions d’utilisation (CGU)</span></a>
-   <a href="suppression-donnees.html"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Suppression des données</span></a>
-   <button class="danger" id="eraseDataBtn"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Effacer mes données locales</span></button>
+   <div class="legallinks">
+    <a href="politique.html"><span>Politique de confidentialité</span></a>
+    <a href="cgu.html"><span>CGU</span></a>
+    <a href="suppression-donnees.html"><span>Suppression des données</span></a>
+   </div>
+   <button class="danger erasequiet" id="eraseDataBtn"><span>Effacer mes données locales</span></button>
   </div>
   <p class="msg" id="eraseMsg"></p>
  </div>
@@ -565,7 +584,21 @@ let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=
 let lastInterstitialAt=(typeof save.lastInterstitialAt==="number"?save.lastInterstitialAt:0);
 let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+let AC=null,masterGain=null;
+function audioCtx(){if(!sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();if(!masterGain){const comp=AC.createDynamicsCompressor();comp.threshold.value=-22;comp.ratio.value=6;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4200;masterGain=AC.createGain();masterGain.gain.value=.55;masterGain.connect(lp);lp.connect(comp);comp.connect(AC.destination)}return AC}catch(e){return null}}
+function tone(f,d=.14,type="sine",vol=.09,delay=0,glide=0){const ac=audioCtx();if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(Math.max(40,glide),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+d+.05)}
+function noiseBurst(d=.35,vol=.05,fFrom=1100,fTo=520,delay=0){const ac=audioCtx();if(!ac)return;const t=ac.currentTime+delay,len=Math.max(1,Math.floor(ac.sampleRate*d)),buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=ac.createBufferSource();src.buffer=buf;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.1;bp.frequency.setValueAtTime(fFrom,t);bp.frequency.exponentialRampToValueAtTime(fTo,t+d);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.0008,t+d);src.connect(bp);bp.connect(g);g.connect(masterGain);src.start(t)}
+function sfx(kind){if(!sound)return;
+ if(kind==="pour"){noiseBurst(.5,.045,1200,480);tone(392,.32,"sine",.028,0,294)}
+ else if(kind==="bubble"){const base=520+Math.random()*260;tone(base,.13,"sine",.045,0,base*1.5)}
+ else if(kind==="select"){tone(659,.11,"triangle",.055);tone(880,.14,"sine",.04,.055)}
+ else if(kind==="denied"){tone(220,.18,"sine",.06,0,174);tone(165,.2,"triangle",.035,.05,147)}
+ else if(kind==="win"){[[523,0],[659,.11],[784,.22],[1046,.34]].forEach(([f,dl])=>{tone(f,.34,"triangle",.075,dl);tone(f*2,.22,"sine",.022,dl)});noiseBurst(.45,.018,5200,7000,.3)}
+ else if(kind==="reward"){tone(988,.14,"triangle",.06);tone(1318,.24,"sine",.055,.09);tone(1568,.3,"sine",.028,.18)}
+ else if(kind==="button"){tone(587,.07,"triangle",.032,0,523)}
+ else if(kind==="hint"){tone(784,.16,"sine",.05);tone(1046,.2,"sine",.038,.09)}
+}
+function beep(f,d=.12){if(!sound)return;if(f<=260){sfx("denied");return}if(f>=900){sfx("reward");return}tone(f,Math.max(.1,d),"triangle",.055);tone(f*2,Math.max(.08,d*.8),"sine",.018,.01)}
 function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,score,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,autoHint,autoAnswer,gen}))}catch(e){}}
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -764,7 +797,7 @@ async function pour(a,b){
  const dy=(dr.top-sr.top)-58;
  src.classList.add("pouring");src.style.transform=`translate(${dx}px,${dy}px) rotate(${dir*58}deg)`;
  const r=topRun(tubes[a]),n=Math.min(r.count,CAP-tubes[b].length);
- beep(420,.16);
+ sfx("pour");
  await sleep(470);
  // Filet de liquide entre la bouche du tube penché et le tube cible.
  const stream=$("stream");
@@ -782,7 +815,7 @@ async function pour(a,b){
   const ns=segEl(r.color,true);ns.style.height="0%";dGlass.appendChild(ns);
   requestAnimationFrame(()=>{ns.style.height="25%"});
   tubes[b].push(tubes[a].pop());
-  beep(540+k*90,.11);
+  sfx("bubble");
   await sleep(315);
   if(topSeg)topSeg.remove();
   [...sGlass.children].forEach((el,j,arr)=>el.classList.toggle("top",j===arr.length-1));
@@ -796,17 +829,17 @@ async function pour(a,b){
   unlocked=Math.max(unlocked,level+2);ensureAhead(level+1);
   $("winTxt").textContent="+"+gain+" points en "+moves+" coups !"+(gemGain?" Bonus : +"+gemGain+" gemmes !":"");
   $("win").className="show";
-  confetti();[523,659,784,1046].forEach((f,j)=>setTimeout(()=>beep(f,.16),j*110));msg("Toutes les couleurs sont triées !");
+  confetti();sfx("win");msg("Toutes les couleurs sont triées !");
  }else msg("Bien ! Le liquide a coulé.");
  render();persist();tutoAfterPour(a,b);
 }
 function tap(i){
  if(won||busy)return;noteActivity();
  if(tutoActive&&tutoTapGuard(i))return;
- if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;if(!(tutoActive&&(tutoStep==="followSrc"||tutoStep==="followDst")))hintPair=null;beep(520);render();return}
+ if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;if(!(tutoActive&&(tutoStep==="followSrc"||tutoStep==="followDst")))hintPair=null;sfx("select");render();return}
  if(selected===i){selected=-1;render();return}
  const a=selected;selected=-1;
- if(!canPour(a,i)){msg("Impossible : même couleur dessus, ou tube vide.");beep(180,.12);render();return}
+ if(!canPour(a,i)){msg("Impossible : même couleur dessus, ou tube vide.");sfx("denied");render();return}
  render();pour(a,i);
 }
 function confetti(){const cols=["#2dd4bf","#38bdf8","#fbbf24","#fb7185","#a78bfa"];for(let i=0;i<36;i++){const s=document.createElement("span");s.className="confetti";s.style.background=cols[i%cols.length];s.style.left=(Math.random()*96)+"vw";s.style.animationDelay=(Math.random()*.5)+"s";if(i%3===0)s.style.borderRadius="50%";document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
@@ -962,7 +995,7 @@ function doHint(free,auto){
  const best=findHint();
  if(!best){if(!free)hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
  hintPair=best;selected=-1;persist();render();
- msg((auto?"Indice automatique : verse le tube ":"Indice : verse le tube ")+(best[0]+1)+" dans le tube "+(best[1]+1)+".",true);beep(880);
+ msg((auto?"Indice automatique : verse le tube ":"Indice : verse le tube ")+(best[0]+1)+" dans le tube "+(best[1]+1)+".",true);sfx("hint");
 }
 function doAnswer(free){
  msg("Michel cherche la solution complète…",true);
@@ -1305,11 +1338,12 @@ function claimDaily(){
 }
 $("claimDailyBtn").onclick=claimDaily;
 
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("tube"))sfx("button")},true);
 /* Réglages */
 $("gearBtn").onclick=()=>{render();openModal("settingsModal")};
 $("autoHintSwitch").onchange=e=>{autoHint=!!e.target.checked;persist();render();noteActivity();toast(autoHint?"Indice automatique activé : après 25 secondes sans coup.":"Indice automatique désactivé.")};
 $("autoAnswerSwitch").onchange=e=>{autoAnswer=!!e.target.checked;persist();render();noteActivity();toast(autoAnswer?"Solution automatique activée : après 45 secondes sans coup, avec 1 réponse.":"Solution automatique désactivée.")};
-$("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();beep(700)};
+$("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();sfx("select")};
 $("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
 $("eraseConfirmBtn").onclick=()=>{
  closeModal("eraseModal");
