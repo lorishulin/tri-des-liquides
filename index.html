@@ -1,113 +1,215 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tri des Liquides — Michel le loup astronaute</title>
+<title>Tri des Liquides</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0d1622;--panel:#162232e8;--line:#ffffff1f;--txt:#eef4f8;--mut:#9fb2c3;--teal:#2dd4bf;--teal2:#14b8a6;--gold:#f5c451}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 520px at 50% -12%,#1d3a4a 0,#122334 42%,#0a121e 100%);color:var(--txt);min-height:100dvh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 18% 22%,#2dd4bf14,transparent 28%),radial-gradient(circle at 84% 12%,#60a5fa12,transparent 26%);pointer-events:none}
-main{position:relative;max-width:580px;margin:auto;padding:22px 14px 34px}
-.brand{text-align:center;margin:4px 0 18px}.logo{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#1e3a4c,#132635);border:1px solid var(--line);box-shadow:0 14px 34px #0007,inset 0 1px 0 #fff2}
-h1{margin:0;font-size:36px;letter-spacing:-.03em;font-weight:850}.sub{text-align:center;color:var(--mut);margin:7px auto 0;line-height:1.45;max-width:430px;font-size:15px}
-.card{background:linear-gradient(165deg,#1a2a3df2,#121f2ef5);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff14;backdrop-filter:blur(10px)}
-.screen{display:none}.screen.on{display:block;animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-button{font:inherit;border:1px solid transparent;border-radius:16px;padding:13px 16px;font-weight:760;cursor:pointer;background:linear-gradient(180deg,#35e0c8,#18b7a4);color:#06231f;box-shadow:0 10px 24px #14b8a633,inset 0 1px 0 #fff8;transition:.16s}
-button:hover{filter:brightness(1.05)}button:active{transform:translateY(1px) scale(.99)}
-button.ghost,a.ghost{background:#ffffff0d;color:var(--txt);box-shadow:none;border-color:var(--line)}
-button.bigbtn,a.bigbtn{display:flex;text-decoration:none;align-items:center;justify-content:space-between;width:100%;margin:10px 0;font-size:17px;padding:16px 18px;text-align:left}
-button.bigbtn:after,a.bigbtn:after{content:"›";font-size:24px;opacity:.55}
-button:disabled{opacity:.42;cursor:default}
-.hero{display:flex;justify-content:center;gap:10px;margin:4px 0 14px}.hero i{width:34px;height:86px;border:2px solid #cfe8f2aa;border-top:0;border-radius:0 0 17px 17px;position:relative;overflow:hidden;background:linear-gradient(90deg,#fff2,#fff0 45%,#fff1)}
-.hero i:before{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(180deg,#fb7185,#e11d48)}
-.hero i:nth-child(2):before{background:linear-gradient(180deg,#38bdf8,#2563eb);height:82%}.hero i:nth-child(3):before{background:linear-gradient(180deg,#fbbf24,#f59e0b);height:55%}
-.progress{text-align:center;font-weight:700;color:#cfe0ec;background:#ffffff0a;border:1px solid var(--line);border-radius:999px;padding:10px 12px;margin:12px 0;font-size:14px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
-.pill{background:#ffffff0d;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:720;font-size:14px;color:#dbe7f0}
-.levelgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.levelgrid button{padding:16px 0;font-size:17px}
-#boardWrap{position:relative;background:radial-gradient(420px 240px at 50% 0,#ffffff10,transparent 70%);border:1px solid #ffffff10;border-radius:24px;margin-top:14px}
-#board{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:24px 15px;padding:42px 6px 22px;min-height:330px}
-.tube{width:64px;height:198px;border:2.5px solid #d7e9f2b8;border-top:0;border-radius:4px 4px 30px 30px;position:relative;display:flex;flex-direction:column-reverse;overflow:visible;background:linear-gradient(90deg,#ffffff17,#ffffff04 38%,#ffffff0d 72%,#ffffff1c);box-shadow:inset 0 -18px 24px #0003,inset 8px 0 14px #fff1,0 16px 22px #0005;cursor:pointer;transition:transform .2s ease,border-color .2s,box-shadow .2s;z-index:1}
-.tube:before{content:"";position:absolute;top:-4px;left:-6px;right:-6px;height:11px;border:2.5px solid #d7e9f2cc;border-radius:10px;background:linear-gradient(#ffffff22,#ffffff08);z-index:4;pointer-events:none;box-shadow:0 2px 5px #0003}
-.tube:after{content:"";position:absolute;left:10%;right:10%;bottom:-13px;height:10px;border-radius:50%;background:#0008;filter:blur(5px);z-index:-1}
+:root{--txt:#f2f7fb;--mut:#a7bccd;--line:#ffffff1e;--teal:#2dd4bf;--blue:#38bdf8;--gold:#fbbf24;--pink:#fb7185;--card:#ffffff0d}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);min-height:100dvh;overflow-x:hidden;
+background:
+ radial-gradient(560px 340px at 12% -6%,#155e63 0,transparent 60%),
+ radial-gradient(520px 360px at 96% 8%,#1e3a8a66 0,transparent 62%),
+ radial-gradient(700px 520px at 50% 112%,#4c1d9566 0,transparent 65%),
+ linear-gradient(180deg,#0b1b2c,#081320 55%,#0a1220)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+background-image:radial-gradient(circle,#ffffff2e 0 1.4px,transparent 2.4px),radial-gradient(circle,#7dd3fc33 0 2px,transparent 3.4px),radial-gradient(circle,#f0abfc26 0 1.6px,transparent 2.8px);
+background-size:120px 150px,190px 230px,260px 310px;background-position:8px 20px,60px 90px,130px 40px}
+main{position:relative;max-width:560px;margin:auto;padding:0 16px 104px}
+main.ingame{padding-bottom:26px}
+.topbar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 2px 10px;
+background:linear-gradient(180deg,#0b1b2cf2,#0b1b2c00)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+background:linear-gradient(145deg,#164e63,#1e3a5f);border:1px solid var(--line);box-shadow:0 8px 20px #0006,inset 0 1px 0 #fff3}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#ffffff12;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:760;font-size:14px;color:#e6f0f7;white-space:nowrap}
+.iconbtn{width:40px;height:40px;padding:0;border-radius:13px;font-size:19px;display:grid;place-items:center;background:#ffffff12;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+button{font:inherit;border:1px solid transparent;border-radius:16px;padding:13px 16px;font-weight:760;cursor:pointer;color:#052e2b;
+background:linear-gradient(180deg,#5eead4,#14b8a6);box-shadow:0 10px 24px #14b8a640,inset 0 1px 0 #ffffff90;transition:transform .14s,filter .14s}
+button:active{transform:scale(.98)}
+button.ghost{background:#ffffff0f;color:var(--txt);border-color:var(--line);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.screen{display:none}.screen.on{display:block;animation:in .26s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:34px;line-height:1.08;margin:8px 0 6px;letter-spacing:-.03em;font-weight:880}
+h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 16px;line-height:1.45;font-size:15px}
+.hero{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:14px 0 4px;height:118px}
+.hero i{width:42px;height:104px;border:2px solid #d7e9f2b0;border-top:0;border-radius:4px 4px 20px 20px;position:relative;overflow:hidden;
+background:linear-gradient(90deg,#ffffff1c,#ffffff05 45%,#ffffff14);box-shadow:0 16px 26px #0007,inset 8px 0 12px #fff1}
+.hero i:before{content:"";position:absolute;left:0;right:0;bottom:0;height:64%;background:linear-gradient(180deg,#fb8a94,#e11d48);box-shadow:inset 0 8px 10px #ffffff40}
+.hero i:after{content:"";position:absolute;top:12px;bottom:14px;left:7px;width:7px;border-radius:99px;background:linear-gradient(#ffffff70,#ffffff10)}
+.hero i:nth-child(2){height:118px;transform:rotate(7deg)}.hero i:nth-child(2):before{height:80%;background:linear-gradient(180deg,#6ec1f5,#2563eb)}
+.hero i:nth-child(3):before{height:50%;background:linear-gradient(180deg,#fcd34d,#f59e0b)}
+.hero i:nth-child(4){height:96px}.hero i:nth-child(4):before{height:72%;background:linear-gradient(180deg,#c4a1f5,#7c3aed)}
+.playbtn{width:100%;font-size:20px;padding:19px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:10px;
+background:linear-gradient(92deg,#2dd4bf,#0ea5e9);color:#04263b;box-shadow:0 16px 36px #0ea5e955,inset 0 1px 0 #ffffffa0}
+.playbtn small{font-size:13px;font-weight:750;opacity:.75}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{position:relative;text-align:left;padding:17px 15px;border-radius:20px;background:linear-gradient(160deg,#ffffff14,#ffffff07);
+border:1px solid var(--line);color:var(--txt);box-shadow:0 12px 28px #0005,inset 0 1px 0 #ffffff1c}
+.tile .ic{font-size:25px;display:block;margin-bottom:7px}
+.tile b{font-size:16px;display:block}
+.tile small{color:var(--mut);font-weight:620;font-size:12.5px}
+.tile .dot{position:absolute;top:12px;right:12px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px #fb718533;display:none}
+.tile .dot.on{display:block}
+.wolf{text-align:center;font-size:13.5px;color:var(--mut);line-height:1.45;margin:16px 8px 0}.wolf b{color:#dbe7f0}
+.screentitle{display:flex;align-items:center;gap:10px;margin:8px 0 14px}
+.screentitle h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.screentitle .sp{margin-left:auto}
+.backbtn{padding:9px 13px;border-radius:13px}
+.levelgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.levelgrid button{padding:17px 0;font-size:17px;border-radius:17px}
+.levelgrid button.cur{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px 15px;line-height:1.45;font-size:15.5px;color:#e2edf5}
+.balance{display:flex;align-items:center;gap:12px;border-radius:20px;padding:16px;margin-bottom:14px;
+background:linear-gradient(92deg,#164e63,#1e3a5f);border:1px solid #2dd4bf44;box-shadow:0 14px 30px #0006}
+.balance .big{font-size:26px;font-weight:880}
+.balance small{color:var(--mut);display:block;font-weight:650}
+.secttl{font-size:13px;font-weight:820;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:18px 2px 9px}
+.packrow{display:grid;gap:10px}
+.pack{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:19px;color:var(--txt);
+background:linear-gradient(160deg,#ffffff14,#ffffff07);border:1px solid var(--line);box-shadow:0 10px 24px #0005}
+.pack .ic{font-size:26px}.pack b{font-size:17px;display:block}.pack small{color:var(--mut);font-weight:630}
+.pack .price{margin-left:auto;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:860;padding:9px 14px;border-radius:999px;box-shadow:0 8px 18px #f59e0b44}
+.pack .price.free{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.shopgrid button{padding:17px 10px;line-height:1.45;color:var(--txt);background:linear-gradient(160deg,#ffffff14,#ffffff07);border-color:var(--line);box-shadow:none;font-size:16px;border-radius:19px}
+.shopgrid button small{color:var(--mut);font-weight:650}
+.gamehead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 2px}
+#boardWrap{position:relative;border:1px solid #ffffff14;border-radius:26px;margin-top:12px;overflow:hidden;
+background:radial-gradient(440px 260px at 50% -4%,#2dd4bf1c,transparent 70%),linear-gradient(180deg,#ffffff0a,#ffffff04);box-shadow:0 22px 48px #0007,inset 0 1px 0 #ffffff14}
+#board{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:26px 15px;padding:46px 6px 24px;min-height:326px}
+.tube{width:64px;height:198px;border:2.5px solid #d7e9f2c4;border-top:0;border-radius:4px 4px 30px 30px;position:relative;display:flex;flex-direction:column-reverse;
+background:linear-gradient(90deg,#ffffff1a,#ffffff04 38%,#ffffff0d 72%,#ffffff20);box-shadow:inset 0 -18px 24px #0003,inset 8px 0 14px #fff1,0 16px 22px #0006;
+cursor:pointer;transition:transform .2s ease,border-color .2s,box-shadow .2s;z-index:1}
+.tube:before{content:"";position:absolute;top:-4px;left:-6px;right:-6px;height:11px;border:2.5px solid #d7e9f2d9;border-radius:10px;background:linear-gradient(#ffffff26,#ffffff08);z-index:4;pointer-events:none;box-shadow:0 2px 5px #0003}
+.tube:after{content:"";position:absolute;left:10%;right:10%;bottom:-13px;height:10px;border-radius:50%;background:#0009;filter:blur(5px);z-index:-1}
 .tube .glass{position:absolute;inset:2px;border-radius:0 0 27px 27px;overflow:hidden;display:flex;flex-direction:column-reverse;pointer-events:none}
-.tube .shine{position:absolute;top:16px;bottom:18px;left:9px;width:9px;border-radius:99px;background:linear-gradient(#ffffff66,#ffffff08);z-index:3;pointer-events:none;filter:blur(.2px)}
-.tube.sel{transform:translateY(-16px);border-color:var(--teal);box-shadow:0 22px 30px #0007,0 0 0 4px #2dd4bf26}
+.tube .shine{position:absolute;top:16px;bottom:18px;left:9px;width:9px;border-radius:99px;background:linear-gradient(#ffffff6b,#ffffff08);z-index:3;pointer-events:none}
+.tube.sel{transform:translateY(-16px);border-color:var(--teal);box-shadow:0 22px 30px #0007,0 0 0 4px #2dd4bf2b}
 .tube.pouring{transition:transform .52s cubic-bezier(.45,0,.25,1);z-index:6}
 .tube.hintA{outline:3px solid #4ade80;outline-offset:4px}.tube.hintB{outline:3px solid var(--gold);outline-offset:4px}
-.badge{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#052e16;background:#4ade80;z-index:7;box-shadow:0 6px 16px #0008;animation:bob .7s ease-in-out infinite alternate}
+.badge{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#052e16;background:#4ade80;z-index:7;box-shadow:0 6px 16px #0008;animation:bob .7s ease-in-out infinite alternate}
 .badge.b{background:var(--gold);color:#3a2700}@keyframes bob{to{transform:translate(-50%,-5px)}}
 .seg{height:25%;width:100%;position:relative;flex:0 0 auto;transition:height .32s ease-in-out;box-shadow:inset 0 -10px 14px #00000038,inset 0 7px 10px #ffffff30,inset 10px 0 14px #ffffff18}
-.seg.top:before{content:"";position:absolute;left:-7%;right:-7%;top:-6px;height:12px;border-radius:50%;background:inherit;filter:brightness(1.22) saturate(1.05);animation:wave 1.2s ease-in-out infinite alternate;box-shadow:0 1px 3px #0002}
+.seg.top:before{content:"";position:absolute;left:-7%;right:-7%;top:-6px;height:12px;border-radius:50%;background:inherit;filter:brightness(1.22) saturate(1.05);animation:wave 1.2s ease-in-out infinite alternate}
 @keyframes wave{from{transform:translateX(-2px) rotate(-1.1deg)}to{transform:translateX(2px) rotate(1.1deg)}}
 .seg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 28% 72%,#ffffffb0 0 2px,transparent 3px),radial-gradient(circle at 68% 42%,#ffffff8c 0 1.6px,transparent 2.6px),radial-gradient(circle at 48% 86%,#ffffff70 0 1.3px,transparent 2.3px);animation:bubbles 1.9s linear infinite;opacity:.7}
 @keyframes bubbles{from{background-position:0 10px,0 4px,0 14px}to{background-position:0 -18px,0 -22px,0 -14px}}
 #stream{position:absolute;width:7px;border-radius:99px;z-index:5;pointer-events:none;transform-origin:50% 0;opacity:0;box-shadow:0 0 10px #fff5}
 #stream.on{opacity:.94;animation:flow .22s linear infinite}@keyframes flow{from{filter:brightness(1)}to{filter:brightness(1.28)}}
-.msg{text-align:center;min-height:30px;font-weight:720;font-size:16px;margin:12px 4px;line-height:1.35;color:#dbe7f0}
+.msg{text-align:center;min-height:28px;font-weight:720;font-size:15.5px;margin:12px 4px;line-height:1.35;color:#dbe7f0}
 .msg.hintmsg{background:#12352e;border:1px solid #2dd4bf55;border-radius:16px;padding:11px}
-.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:8px}.row button{flex:1 1 31%;padding:12px 8px;font-size:14px}
-.wolf{text-align:center;font-size:14px;color:var(--mut);line-height:1.45}.wolf b{color:#dbe7f0}
-#win{display:none;text-align:center;padding:14px;background:#12352e;border:1px solid #2dd4bf44;border-radius:20px;margin-top:10px}#win.show{display:block}.big{font-size:40px}
-.confetti{position:fixed;top:-10px;font-size:20px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:20}@keyframes fall{to{transform:translateY(105dvh) rotate(340deg);opacity:.2}}
-.modal{position:fixed;inset:0;background:#050a12d9;display:none;place-items:center;z-index:30;padding:18px}.modal.on{display:grid}
-.adbox{max-width:430px;width:100%;background:linear-gradient(160deg,#fff,#e6eef6);color:#172434;border-radius:26px;padding:24px;text-align:center;box-shadow:0 24px 70px #000a}
-.adbox .adicon{font-size:56px}.adbox h2{margin:6px}.adbar{height:12px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:16px 0}.adbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#38bdf8);transition:width .25s linear}
-.small{font-size:13px;opacity:.72}.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
-.shopgrid button{padding:18px 10px;line-height:1.4;background:linear-gradient(160deg,#ffffff12,#ffffff07);color:var(--txt);border-color:var(--line);box-shadow:none;font-size:16px}
-.shopgrid button small{color:var(--mut);font-weight:650}
-.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.day{background:#ffffff0a;border:1px solid var(--line);border-radius:16px;padding:13px 4px;text-align:center;font-weight:760;color:#dbe7f0}.day.done{background:#14532d}.day.today{outline:2px solid var(--teal)}
-.how li{margin:11px 0;line-height:1.45;font-size:16px;color:#dbe7f0}
-@media(max-width:390px){.tube{width:55px;height:176px}h1{font-size:31px}#board{gap:20px 10px}.card{padding:16px}}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls button{padding:15px 8px;font-size:15.5px;border-radius:18px;position:relative}
+.controls .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#052e2b;color:#5eead4;font-size:13px;margin-left:5px;vertical-align:-6px}
+.controls button.ghost .count{background:#ffffff1c;color:#e6f0f7}
+#win{display:none;text-align:center;padding:18px;background:linear-gradient(160deg,#14532d,#12352e);border:1px solid #2dd4bf55;border-radius:22px;margin:10px 0}
+#win.show{display:block;animation:in .3s ease}#win .big{font-size:42px}#win h2{margin:6px 0}
+.confetti{position:fixed;top:-10px;font-size:20px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:40}@keyframes fall{to{transform:translateY(105dvh) rotate(340deg);opacity:.2}}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;
+display:flex;gap:4px;padding:6px;border-radius:24px;background:#0d1f33e8;border:1px solid var(--line);box-shadow:0 18px 44px #000a;backdrop-filter:blur(12px)}
+.bottomnav.hide{display:none}
+.navbtn{background:transparent;color:var(--mut);box-shadow:none;border-radius:18px;padding:9px 20px;font-size:12.5px;font-weight:760;display:flex;flex-direction:column;align-items:center;gap:2px}
+.navbtn .ic{font-size:21px;line-height:1}
+.navbtn.on{background:linear-gradient(180deg,#5eead4,#14b8a6);color:#052e2b}
+.modal{position:fixed;inset:0;background:#04090fd9;display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid}
+.sheet{position:relative;width:100%;max-width:440px;max-height:88dvh;overflow:auto;border-radius:26px;padding:22px;
+background:linear-gradient(165deg,#17304a,#0f2036);border:1px solid #ffffff26;box-shadow:0 28px 70px #000c;animation:in .26s ease}
+.sheet h2{margin:0 34px 6px 0;font-size:22px;letter-spacing:-.02em}
+.sheet .sub2{color:var(--mut);margin:0 0 14px;line-height:1.45;font-size:14.5px}
+.closex{position:absolute;top:14px;right:14px;width:36px;height:36px;padding:0;border-radius:12px;background:#ffffff12;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-size:16px}
+.sheet .stack{display:grid;gap:10px}
+.sheet .stack button,.sheet .stack a{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:15px 16px;border-radius:17px;
+background:#ffffff0f;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:740;text-decoration:none;font-size:15.5px}
+.sheet .stack button.primary{background:linear-gradient(92deg,#2dd4bf,#0ea5e9);color:#04263b;border-color:transparent;justify-content:center;font-size:16.5px}
+.sheet .stack button.danger{color:#fda4af;border-color:#fb718555}
+.sheet .stack small{color:var(--mut);font-weight:630}
+.switchrow{display:flex;align-items:center;gap:10px}
+.switch{margin-left:auto;position:relative;width:56px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#ffffff24;transition:.18s}
+.switch i:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#e6f0f7;transition:.18s;box-shadow:0 3px 8px #0007}
+.switch input:checked+i{background:linear-gradient(90deg,#14b8a6,#0ea5e9)}
+.switch input:checked+i:after{left:28px;background:#fff}
+.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:6px 0 16px}
+.day{background:#ffffff0c;border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;font-weight:760;color:#dbe7f0;font-size:13.5px;line-height:1.5}
+.day .rw{font-size:15px}
+.day.done{background:#14532d;border-color:#22c55e66}
+.day.today{outline:2.5px solid var(--teal);background:#134e4a}
+.day.j7{grid-column:span 2}
+.adbox{text-align:center}
+.adbox .adicon{font-size:54px}.adbar{height:12px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:16px 0}
+.adbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#38bdf8);transition:width .25s linear}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:35;max-width:92vw;
+background:#0f2c26f2;border:1px solid #2dd4bf66;color:#e6fff8;padding:13px 18px;border-radius:17px;font-weight:740;text-align:center;
+box-shadow:0 16px 40px #000a;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.legalfoot{text-align:center;font-size:12.5px;color:#7d93a8;margin:22px 0 0;line-height:1.7}
+.legalfoot a{color:#5eead4;text-decoration:none}
+@media(max-width:390px){.tube{width:55px;height:176px}h1{font-size:30px}#board{gap:22px 10px}.navbtn{padding:9px 15px}}
 @media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge{animation:none}}
-</style></head><body><main>
-<div class="brand"><div class="logo">🧪</div><h1>Tri des Liquides</h1><p class="sub">Verse, trie, respire. Une seule couleur par tube, des niveaux sans fin.</p></div>
+</style></head><body><main id="mainEl">
+<header class="topbar">
+ <div class="brand"><span class="logo">🧪</span>Tri des Liquides</div>
+ <span class="pill gemPill">💎 0</span>
+ <button class="iconbtn" id="gearBtn" aria-label="Réglages">⚙️</button>
+</header>
 
-<section class="card screen on" id="home">
- <div class="hero"><i></i><i></i><i></i></div>
- <div class="progress" id="homeProgress">⭐ 0 étoile</div>
- <button class="bigbtn" id="playBtn">▶ Jouer</button>
- <button class="bigbtn ghost" id="levelsBtn">🗺️ Niveaux</button>
- <button class="bigbtn ghost" id="shopBtn">🛒 Boutique 💎</button>
- <button class="bigbtn ghost" id="dailyBtn">🎁 Récompense quotidienne</button>
- <button class="bigbtn ghost" id="howBtn">❓ Comment jouer</button>
- <button class="bigbtn ghost" id="soundBtnHome">🔊 Son : oui</button>
- <a class="bigbtn ghost" href="politique.html">🔒 Politique de confidentialité</a>
- <a class="bigbtn ghost" href="cgu.html">📜 Conditions d’utilisation (CGU)</a>
- <a class="bigbtn ghost" href="suppression-donnees.html">🗑️ Suppression des données</a>
- <button class="bigbtn ghost" id="eraseDataBtn">🗑️ Effacer mes données locales</button>
- <p class="msg" id="eraseMsg"></p>
- <p class="wolf"><b>Michel :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p>
+<section class="screen on" id="home">
+ <div class="hero"><i></i><i></i><i></i><i></i></div>
+ <h1>Verse, trie,<br><span class="grad">respire.</span></h1>
+ <p class="sub">Une seule couleur par tube, des niveaux sans fin.</p>
+ <button class="playbtn" id="playBtn">▶ Jouer <small id="playLevel">Niveau 1</small></button>
+ <div class="chips">
+  <span class="pill" id="chipStars">⭐ 0</span>
+  <span class="pill gemPill">💎 0</span>
+  <span class="pill" id="chipHints">💡 3</span>
+  <span class="pill" id="chipAnswers">🧠 1</span>
+ </div>
+ <div class="tiles">
+  <button class="tile" id="levelsBtn"><span class="ic">🗺️</span><b>Niveaux</b><small id="levelsSub">Niveau 1 débloqué</small></button>
+  <button class="tile" id="shopBtn"><span class="ic">🛒</span><b>Boutique</b><small>Gemmes et aides</small></button>
+  <button class="tile" id="dailyBtn"><span class="dot" id="dailyDot"></span><span class="ic">🎁</span><b>Récompense</b><small id="dailySub">Chaque jour un cadeau</small></button>
+  <button class="tile" id="howBtn"><span class="ic">❓</span><b>Comment jouer</b><small>Les règles en 30 s</small></button>
+ </div>
+ <p class="wolf"><b>Michel 🐺 :</b> « Une couleur par tube, doucement, sans éclabousser ! »</p>
+ <p class="legalfoot">Tri des Liquides — Core-C Studio<br><a href="politique.html">Politique de confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="suppression-donnees.html">Suppression des données</a></p>
 </section>
 
-<section class="card screen" id="levelsScreen">
- <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🗺️ Niveaux</span></div>
+<section class="screen" id="levelsScreen">
+ <div class="screentitle"><h2>🗺️ Niveaux</h2><span class="pill sp" id="levelsInfo">Niveau 1</span></div>
+ <p class="sub">Les niveaux sont infinis : les suivants sont créés à l’avance pendant que tu joues, de plus en plus complexes, et vérifiés gagnables.</p>
  <div class="levelgrid" id="levelGrid"></div>
 </section>
 
-<section class="card screen" id="howScreen">
- <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">❓ Comment jouer</span></div>
+<section class="screen" id="howScreen">
+ <div class="screentitle"><button class="ghost backbtn" data-home>←</button><h2>Comment jouer</h2></div>
  <ol class="how">
-  <li>Touche un tube pour le soulever.</li>
-  <li>Touche un autre tube : le liquide coule dedans.</li>
-  <li>On peut verser seulement sur la <b>même couleur</b>, ou dans un tube vide.</li>
-  <li>Gagne quand chaque tube plein contient <b>une seule couleur</b>.</li>
+  <li>👆 Touche un tube pour le soulever, puis touche un autre tube : le liquide coule dedans.</li>
+  <li>🎨 On peut verser seulement sur la <b>même couleur</b>, ou dans un tube vide.</li>
+  <li>🏆 Tu gagnes quand chaque tube plein contient <b>une seule couleur</b>.</li>
   <li>💡 <b>Indice</b> : juste un petit coup, le tube <b>1</b> puis le tube <b>2</b>.</li>
   <li>🧠 <b>Réponse</b> : Michel résout tout le niveau, coup par coup, automatiquement.</li>
-  <li>📺 Une pub récompense peut donner un indice ou une réponse en plus.</li><li>♾️ Les niveaux sont <b>infinis</b> : les suivants sont créés à l’avance pendant que tu joues, de plus en plus complexes, et vérifiés gagnables.</li>
+  <li>📺 Plus d’indice ou de réponse ? Une pub ou quelques gemmes, et c’est reparti.</li>
+  <li>🎁 Reviens chaque jour : la récompense quotidienne donne gemmes, indices et réponses.</li>
  </ol>
- <button class="bigbtn" id="howPlay">▶ Jouer</button>
+ <p style="margin-top:16px"><button class="playbtn" id="howPlay">▶ Jouer</button></p>
 </section>
 
-<section class="card screen" id="shopScreen">
- <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🛒 Boutique</span><span class="pill gemPill">💎 0</span></div>
- <p class="wolf"><b>Acheter des gemmes</b> — prototype : aucun vrai paiement pour l’instant.</p>
- <div class="shopgrid">
-  <button data-buy-gems="50">💎 50 gemmes<br><small>0,99 € simulé</small></button>
-  <button data-buy-gems="150">💎 150 gemmes<br><small>2,99 € simulé</small></button>
-  <button data-buy-gems="400">💎 400 gemmes<br><small>5,99 € simulé</small></button>
-  <button id="adGemsBtn">📺 Pub simulée<br><small>+10 gemmes gratuites</small></button>
+<section class="screen" id="shopScreen">
+ <div class="screentitle"><h2>🛒 Boutique</h2></div>
+ <div class="balance"><span style="font-size:30px">💎</span><span><span class="big gemCount">0</span><small>tes gemmes</small></span></div>
+ <p class="secttl">Acheter des gemmes</p>
+ <div class="packrow">
+  <button class="pack" data-buy-gems="50"><span class="ic">💎</span><span><b>50 gemmes</b><small>Pour quelques indices</small></span><span class="price">0,99 €</span></button>
+  <button class="pack" data-buy-gems="150"><span class="ic">💎💎</span><span><b>150 gemmes</b><small>Le pack malin</small></span><span class="price">2,99 €</span></button>
+  <button class="pack" data-buy-gems="400"><span class="ic">👑</span><span><b>400 gemmes</b><small>Le gros trésor</small></span><span class="price">5,99 €</span></button>
+  <button class="pack" id="adGemsBtn"><span class="ic">📺</span><span><b>+10 gemmes gratuites</b><small>En regardant une pub</small></span><span class="price free">Gratuit</span></button>
  </div>
- <p class="wolf"><b>Utiliser les gemmes</b></p>
+ <p class="secttl">Utiliser les gemmes</p>
  <div class="shopgrid">
   <button id="buyHintBtn">💡 +1 indice<br><small>5 💎</small></button>
   <button id="buyAnswerBtn">🧠 +1 réponse<br><small>20 💎</small></button>
@@ -115,43 +217,102 @@ button:disabled{opacity:.42;cursor:default}
  <p class="msg" id="shopMsg"></p>
 </section>
 
-<section class="card screen" id="dailyScreen">
- <div class="top"><button class="ghost" data-home>← Menu</button><span class="pill">🎁 Récompense quotidienne</span><span class="pill gemPill">💎 0</span></div>
- <p class="wolf">Reviens chaque jour pour gagner des gemmes. Jour 7 = gros cadeau !</p>
- <div class="daygrid" id="dayGrid"></div>
- <button class="bigbtn" id="claimDailyBtn">🎁 Réclamer</button>
- <p class="msg" id="dailyMsg"></p>
-</section>
-
-<section class="card screen" id="game">
- <div class="top"><button class="ghost" data-home>☰ Menu</button><span class="pill" id="lvl">Niveau 1</span><span class="pill" id="moves">Coups : 0</span><span class="pill" id="score">⭐ 0</span><span class="pill gemPill">💎 0</span></div>
+<section class="screen" id="game">
+ <div class="gamehead">
+  <button class="ghost backbtn" data-home>← Menu</button>
+  <span class="pill" id="lvl">Niveau 1</span>
+  <span class="pill" id="moves">Coups : 0</span>
+  <span class="pill" id="score">⭐ 0</span>
+ </div>
  <div id="boardWrap"><div id="board"></div><div id="stream"></div></div>
  <p class="msg" id="msg">Touche un tube, puis un autre tube.</p>
  <div id="win"><div class="big">🎉⭐🐺</div><h2>Niveau terminé !</h2><p id="winTxt"></p><button id="next">Niveau suivant ➜</button></div>
- <div class="row">
-  <button class="ghost" id="undo">↩ Annuler</button><button class="ghost" id="restart">↻ Recommencer</button>
-  <button class="ghost" id="hintBtn">💡 Indice</button>
-  <button class="ghost" id="answerBtn">🧠 Réponse</button>
-  <button class="ghost" id="adHintBtn">📺 Pub = +1 indice</button>
-  <button class="ghost" id="adAnswerBtn">📺 Pub = +1 réponse</button>
-  <button class="ghost" id="soundBtn">🔊 Son</button>
+ <div class="controls">
+  <button class="ghost" id="undo">↩ Annuler</button>
+  <button class="ghost" id="restart">↻ Recommencer</button>
+  <button id="hintBtn">💡 Indice<span class="count" id="hintCount">3</span></button>
+  <button id="answerBtn">🧠 Réponse<span class="count" id="answerCount">1</span></button>
  </div>
- <p class="wolf"><b>Michel :</b> « Regarde le liquide couler, c’est satisfaisant ! »</p>
 </section>
-<p class="wolf" style="margin-top:16px">Tri des Liquides — Core-C Studio · <a href="politique.html" style="color:#2dd4bf">Politique de confidentialité</a> · <a href="cgu.html" style="color:#2dd4bf">CGU</a> · <a href="suppression-donnees.html" style="color:#2dd4bf">Suppression des données</a></p>
 </main>
 
-<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité simulée">
- <div class="adbox">
-  <div class="adicon" id="adIcon">📺</div>
-  <h2 id="adTitle">Publicité simulée</h2>
-  <p id="adText">Prototype : plus tard, une vraie pub AdMob pourra apparaître ici.</p>
-  <div class="adbar"><i id="adFill"></i></div>
-  <p><b id="adCount">5</b> secondes…</p>
-  <button id="adClose" disabled>Fermer</button>
-  <p class="small">Aucune vraie publicité pour l’instant.</p>
+<nav class="bottomnav" id="bottomNav">
+ <button class="navbtn on" data-nav="home"><span class="ic">🏠</span>Accueil</button>
+ <button class="navbtn" data-nav="levelsScreen"><span class="ic">🗺️</span>Niveaux</button>
+ <button class="navbtn" data-nav="shopScreen"><span class="ic">🛒</span>Boutique</button>
+</nav>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Réglages">
+ <div class="sheet">
+  <button class="closex" data-close="settingsModal" aria-label="Fermer">✕</button>
+  <h2>⚙️ Réglages</h2>
+  <p class="sub2">Le son, les règles et tes données.</p>
+  <div class="stack">
+   <div class="switchrow" style="background:#ffffff0f;border:1px solid var(--line);border-radius:17px;padding:13px 16px">
+    <span style="font-weight:740">🔊 Son du jeu</span>
+    <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
+   </div>
+   <button id="settingsHowBtn">❓ Comment jouer</button>
+   <a href="politique.html">🔒 Politique de confidentialité</a>
+   <a href="cgu.html">📜 Conditions d’utilisation (CGU)</a>
+   <a href="suppression-donnees.html">🗑️ Suppression des données</a>
+   <button class="danger" id="eraseDataBtn">🗑️ Effacer mes données locales</button>
+  </div>
+  <p class="msg" id="eraseMsg"></p>
  </div>
 </div>
+
+<div class="modal" id="dailyModal" role="dialog" aria-modal="true" aria-label="Récompense quotidienne">
+ <div class="sheet">
+  <button class="closex" data-close="dailyModal" aria-label="Plus tard">✕</button>
+  <h2>🎁 Récompense quotidienne</h2>
+  <p class="sub2">Reviens chaque jour : gemmes, indices et réponses. Jour 7 = gros cadeau !</p>
+  <div class="daygrid" id="dayGrid"></div>
+  <div class="stack">
+   <button class="primary" id="claimDailyBtn">🎁 Réclamer</button>
+  </div>
+  <p class="msg" id="dailyMsg"></p>
+ </div>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Plus d’aide">
+ <div class="sheet">
+  <button class="closex" data-close="helpModal" aria-label="Fermer">✕</button>
+  <h2 id="helpTitle">💡 Plus d’indice !</h2>
+  <p class="sub2" id="helpText"></p>
+  <div class="stack">
+   <button class="primary" id="helpAdBtn">📺 Regarder une pub</button>
+   <button id="helpPayBtn">💎 Utiliser mes gemmes</button>
+   <button id="helpShopBtn" style="display:none">🛒 Aller à la boutique</button>
+   <button data-close="helpModal">Annuler</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="eraseModal" role="dialog" aria-modal="true" aria-label="Effacer les données">
+ <div class="sheet">
+  <button class="closex" data-close="eraseModal" aria-label="Fermer">✕</button>
+  <h2>🗑️ Tout effacer ?</h2>
+  <p class="sub2">Progression, étoiles, gemmes, indices, réponses et réglages seront perdus définitivement, et le jeu repartira à zéro.</p>
+  <div class="stack">
+   <button class="danger" id="eraseConfirmBtn" style="justify-content:center">Oui, tout effacer</button>
+   <button class="primary" data-close="eraseModal">Non, garder mes données</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Publicité">
+ <div class="sheet adbox">
+  <div class="adicon" id="adIcon">📺</div>
+  <h2 id="adTitle" style="margin-right:0">Publicité</h2>
+  <p class="sub2" id="adText">Regarde jusqu’au bout pour recevoir ta récompense.</p>
+  <div class="adbar"><i id="adFill"></i></div>
+  <p><b id="adCount">5</b> secondes…</p>
+  <div class="stack"><button class="primary" id="adClose" disabled>Fermer</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
@@ -182,12 +343,22 @@ let save;try{save=JSON.parse(localStorage.getItem("tri-etoiles")||"{}")}catch(e)
 let unlocked=Math.max(1,save.unlocked||1),stars=save.stars||0,sound=save.sound!==false;
 let hints=(typeof save.hints==="number"?save.hints:3),answers=(typeof save.answers==="number"?save.answers:1),wins=save.wins||0;
 let gems=(typeof save.gems==="number"?save.gems:20),dailyDay=save.dailyDay||0,lastDaily=save.lastDaily||"";
-const DAILY=[5,10,15,20,25,30,50];
+const DAILY=[{gems:10},{hints:2},{gems:20},{answers:1},{gems:30,hints:2},{answers:2},{gems:60,hints:3,answers:1}];
 let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,adTimer=null,adDone=null,hist=[];
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,gen}))}catch(e){}}
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function show(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
+ $("bottomNav").classList.toggle("hide",id==="game");
+ $("mainEl").classList.toggle("ingame",id==="game");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.nav===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openModal(id){$(id).classList.add("on")}
+function closeModal(id){$(id).classList.remove("on")}
+let toastTimer=null;
+function toast(txt){const t=$("toast");t.textContent=txt;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),3400)}
 function msg(s,hint=false){const m=$("msg");m.textContent=s;m.className="msg"+(hint?" hintmsg":"")}
 function topRun(t){if(!t.length)return{color:-1,count:0};const c=t[t.length-1];let n=0;for(let i=t.length-1;i>=0&&t[i]===c;i--)n++;return{color:c,count:n}}
 function canPour(a,b){if(a===b||!tubes[a].length||tubes[b].length>=CAP)return false;const r=topRun(tubes[a]);return !tubes[b].length||tubes[b][tubes[b].length-1]===r.color}
@@ -300,18 +471,41 @@ function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);
 function segEl(c,isTop){const s=document.createElement("div");s.className="seg"+(isTop?" top":"");s.style.background=COLORS[c].c;s.title=COLORS[c].n;return s}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function canClaimDaily(){return lastDaily!==todayKey()}
-function renderDaily(){const g=$("dayGrid");if(!g)return;g.innerHTML="";DAILY.forEach((n,i)=>{const d=document.createElement("div");d.className="day"+(i<dailyDay?" done":"")+((i===dailyDay&&canClaimDaily())?" today":"");d.innerHTML="Jour "+(i+1)+"<br>💎 "+n+(i<dailyDay?"<br>✓":"");g.appendChild(d)});const b=$("claimDailyBtn");b.disabled=!canClaimDaily();b.textContent=canClaimDaily()?("🎁 Réclamer +"+DAILY[dailyDay]+" 💎"):"✓ Déjà réclamé aujourd’hui"}
+function rewardText(r){
+ const parts=[];
+ if(r.gems)parts.push(r.gems+" 💎");
+ if(r.hints)parts.push("+"+r.hints+" 💡");
+ if(r.answers)parts.push("+"+r.answers+" 🧠");
+ return parts.join(" + ");
+}
+function renderDaily(){
+ const g=$("dayGrid");if(!g)return;g.innerHTML="";
+ DAILY.forEach((r,i)=>{
+  const d=document.createElement("div");
+  d.className="day"+(i===6?" j7":"")+(i<dailyDay?" done":"")+((i===dailyDay&&canClaimDaily())?" today":"");
+  d.innerHTML="Jour "+(i+1)+"<br><span class=\"rw\">"+rewardText(r)+"</span>"+(i<dailyDay?"<br>✓":"");
+  g.appendChild(d);
+ });
+ const b=$("claimDailyBtn");
+ b.disabled=!canClaimDaily();
+ b.textContent=canClaimDaily()?("🎁 Réclamer : "+rewardText(DAILY[dailyDay])):"✓ Déjà réclamé aujourd’hui";
+}
 function render(){
  $("lvl").textContent="Niveau "+(level+1)+" ∞";$("moves").textContent="Coups : "+moves;$("score").textContent="⭐ "+stars;
- $("homeProgress").textContent="⭐ "+stars+" étoile"+(stars>1?"s":"")+" • 💎 "+gems+" gemmes • Niveau "+unlocked+" débloqué • 💡 "+hints+" indice"+(hints>1?"s":"")+" • 🧠 "+answers;
+ $("playLevel").textContent="Niveau "+(level+1);
+ $("chipStars").textContent="⭐ "+stars;$("chipHints").textContent="💡 "+hints;$("chipAnswers").textContent="🧠 "+answers;
  document.querySelectorAll(".gemPill").forEach(e=>e.textContent="💎 "+gems);
- $("dailyBtn").textContent=canClaimDaily()?"🎁 Récompense quotidienne — à réclamer !":"🎁 Récompense quotidienne ✓";
+ document.querySelectorAll(".gemCount").forEach(e=>e.textContent=gems);
+ $("levelsSub").textContent="Niveau "+unlocked+" débloqué";
+ $("levelsInfo").textContent="⭐ "+stars+" • Niveau "+unlocked+" débloqué";
+ $("dailyDot").classList.toggle("on",canClaimDaily());
+ $("dailySub").textContent=canClaimDaily()?"Un cadeau t’attend !":"Reviens demain";
+ $("hintCount").textContent=hints;$("answerCount").textContent=answers;
+ $("soundSwitch").checked=sound;
  renderDaily();
- $("hintBtn").textContent="💡 Indice ("+hints+")";$("answerBtn").textContent="🧠 Réponse ("+answers+")";
- $("soundBtn").textContent=sound?"🔊 Son":"🔇 Son";$("soundBtnHome").textContent=sound?"🔊 Son : oui":"🔇 Son : non";
  const grid=$("levelGrid");grid.innerHTML="";
  const total=Math.max(unlocked,level+1),start=Math.max(0,total-80);
- for(let i=start;i<total;i++){const b=document.createElement("button");b.textContent=(i+1);b.className=i===level?"":"ghost";b.onclick=()=>{load(i);show("game")};grid.appendChild(b)}
+ for(let i=start;i<total;i++){const b=document.createElement("button");b.textContent=(i+1);b.className=i===level?"cur":"ghost";b.onclick=()=>{load(i);show("game")};grid.appendChild(b)}
  const nb=document.createElement("button");nb.textContent="🔒 "+(total+1);nb.disabled=true;nb.className="ghost";grid.appendChild(nb);
  const bd=$("board");bd.innerHTML="";
  tubes.forEach((t,i)=>{
@@ -407,7 +601,7 @@ async function autoSolve(path){
 }
 function showAd(seconds,title,text,icon,onDone){
  adDone=onDone;$("adTitle").textContent=title;$("adText").textContent=text;$("adIcon").textContent=icon;
- $("adModal").className="modal on";$("adClose").disabled=true;$("adClose").textContent="Fermer";
+ openModal("adModal");$("adClose").disabled=true;$("adClose").textContent="Fermer";
  let left=seconds;$("adCount").textContent=left;$("adFill").style.width="0%";
  clearInterval(adTimer);
  adTimer=setInterval(()=>{
@@ -416,57 +610,159 @@ function showAd(seconds,title,text,icon,onDone){
   if(left<=0){clearInterval(adTimer);$("adClose").disabled=false;$("adClose").textContent="Fermer ✕";beep(880)}
  },1000);
 }
-$("adClose").onclick=()=>{$("adModal").className="modal";const f=adDone;adDone=null;if(f)f()};
-$("adHintBtn").onclick=()=>{if(busy)return;showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub jusqu’au bout pour gagner +1 indice.","🎁",()=>{
- hints++;persist();render();msg("🎁 Bravo ! Tu gagnes +1 indice. Tu en as "+hints+".",true);beep(990);
-})};
-$("adAnswerBtn").onclick=()=>{if(busy)return;showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub jusqu’au bout pour gagner +1 réponse complète.","🧠",()=>{
- answers++;persist();render();msg("🎁 Bravo ! Tu gagnes +1 réponse. Tu en as "+answers+".",true);beep(990);
-})};
-$("answerBtn").onclick=()=>{
- if(busy||won)return;
- let paidAnswer=false;
- if(answers<=0){if(gems>=20){gems-=20;paidAnswer=true}else{msg("Plus de réponse ! Il faut 20 💎, ou touche « 📺 Pub = +1 réponse ».",true);beep(220);return}}
+$("adClose").onclick=()=>{closeModal("adModal");const f=adDone;adDone=null;if(f)f()};
+
+/* Pont Kodular / App Inventor : messages envoyés à l’application Android. */
+function bridgeSend(message){
+ try{if(window.Kodular&&typeof window.Kodular.setWebViewString==="function"){window.Kodular.setWebViewString(message);return true}}catch(e){}
+ try{if(window.AppInventor&&typeof window.AppInventor.setWebViewString==="function"){window.AppInventor.setWebViewString(message);return true}}catch(e){}
+ return false;
+}
+function hasBridge(){
+ return !!((window.Kodular&&typeof window.Kodular.setWebViewString==="function")||(window.AppInventor&&typeof window.AppInventor.setWebViewString==="function"));
+}
+/* Appelé par Kodular après un achat de gemmes réussi. */
+function triGrantGems(n){
+ n=Math.floor(+n)||0;if(n<=0)return;
+ gems+=n;persist();render();
+ $("shopMsg").textContent="✅ +"+n+" 💎 gemmes ajoutées ! Tu en as "+gems+".";
+ toast("✅ +"+n+" 💎 gemmes ! Tu en as "+gems+".");beep(990);
+}
+/* Appelé par Kodular après une pub récompense terminée : 'hint', 'answer' ou 'gems'. */
+let pendingHelp=null;
+function triGrantReward(type){
+ if(type==="hint")hints++;
+ else if(type==="answer")answers++;
+ else if(type==="gems")gems+=10;
+ else return;
+ persist();render();beep(990);
+ if(pendingHelp===type&&(type==="hint"||type==="answer")){
+  // La pub a été regardée depuis la popup d’aide : on utilise tout de suite le bonus gagné.
+  pendingHelp=null;
+  if(type==="hint"){hints--;persist();render();doHint()}
+  else{answers--;persist();render();doAnswer()}
+  return;
+ }
+ toast(type==="hint"?"🎁 +1 indice ! Tu en as "+hints+".":type==="answer"?"🎁 +1 réponse ! Tu en as "+answers+".":"🎁 +10 💎 gemmes ! Tu en as "+gems+".");
+ if(type==="gems")$("shopMsg").textContent="🎁 +10 💎 gemmes ! Tu en as "+gems+".";
+}
+window.triGrantGems=triGrantGems;
+window.triGrantReward=triGrantReward;
+function rewarded(type){
+ const messages={hint:"rewarded_hint",answer:"rewarded_answer",gems:"rewarded_gems"};
+ if(bridgeSend(messages[type])){toast("📺 Pub en cours…");return}
+ // Navigateur web : pas de pont, on garde le compte à rebours.
+ const labels={hint:["🎁","Regarde jusqu’au bout pour gagner +1 indice."],answer:["🧠","Regarde jusqu’au bout pour gagner +1 réponse complète."],gems:["💎","Regarde jusqu’au bout pour gagner +10 gemmes."]};
+ showAd(5,"Publicité",labels[type][1],labels[type][0],()=>triGrantReward(type));
+}
+
+/* Indice / Réponse : le compteur est déjà consommé ou payé avant l’appel. */
+function doHint(){
+ const best=findHint();
+ if(!best){hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
+ hintPair=best;selected=-1;persist();render();
+ msg("💡 Indice : verse le tube ① "+(best[0]+1)+" dans le tube ② "+(best[1]+1)+".",true);beep(880);
+}
+function doAnswer(){
  msg("🧠 Michel cherche la solution complète…",true);
  setTimeout(()=>{
   const path=solveCurrent();
-  if(!path){if(paidAnswer)gems+=20;persist();render();msg("🧠 Pas de solution depuis ici : recommence le niveau, puis demande la Réponse.",true);beep(220);return}
-  if(!path.length){msg("C’est déjà terminé ! 🎉",true);return}
-  if(!paidAnswer)answers--;persist();render();autoSolve(path);
+  if(!path){answers++;persist();render();msg("🧠 Pas de solution depuis ici : recommence le niveau, puis demande la Réponse. Ta réponse t’est rendue.",true);beep(220);return}
+  if(!path.length){answers++;persist();render();msg("C’est déjà terminé ! 🎉",true);return}
+  persist();render();autoSolve(path);
  },60);
-};
-$("hintBtn").onclick=()=>{
+}
+let helpType="hint";
+function openHelp(type){
+ helpType=type;
+ const isHint=type==="hint",cost=isHint?5:20;
+ $("helpTitle").textContent=isHint?"💡 Plus d’indice !":"🧠 Plus de réponse !";
+ $("helpText").textContent="Tu n’en as plus. Regarde une pub, ou utilise tes gemmes : "+(isHint?"l’indice":"la réponse")+" se lancera tout de suite.";
+ $("helpAdBtn").textContent="📺 Regarder une pub (+1 "+(isHint?"indice":"réponse")+")";
+ $("helpPayBtn").textContent="💎 Utiliser "+cost+" gemmes (tu en as "+gems+")";
+ $("helpPayBtn").disabled=gems<cost;
+ $("helpShopBtn").style.display=gems<cost?"flex":"none";
+ openModal("helpModal");beep(220);
+}
+function requestHelp(type){
  if(busy||won)return;
- let paidHint=false;
- if(hints<=0){if(gems>=5){gems-=5;paidHint=true}else{msg("Plus d’indice ! Il faut 5 💎, ou touche « 📺 Pub = +1 indice ».",true);beep(220);return}}
- const best=findHint();
- if(!best){msg("Aucun indice simple : essaie de libérer un tube.",true);return}
- if(!paidHint)hints--;hintPair=best;selected=-1;persist();render();
- msg("💡 Indice : verse le tube ① "+(best[0]+1)+" dans le tube ② "+(best[1]+1)+".",true);beep(880);
+ if(type==="hint"){if(hints>0){hints--;persist();render();doHint()}else openHelp("hint")}
+ else{if(answers>0){answers--;persist();render();doAnswer()}else openHelp("answer")}
+}
+$("hintBtn").onclick=()=>requestHelp("hint");
+$("answerBtn").onclick=()=>requestHelp("answer");
+$("helpAdBtn").onclick=()=>{closeModal("helpModal");pendingHelp=helpType;rewarded(helpType)};
+$("helpPayBtn").onclick=()=>{
+ const cost=helpType==="hint"?5:20;
+ if(gems<cost)return;
+ gems-=cost;closeModal("helpModal");persist();render();
+ if(helpType==="hint")doHint();else doAnswer();
 };
+$("helpShopBtn").onclick=()=>{closeModal("helpModal");render();show("shopScreen")};
+
 $("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("↩ Coup annulé.");render();persist()};
-$("shopBtn").onclick=()=>{render();show("shopScreen")};
-$("dailyBtn").onclick=()=>{render();show("dailyScreen")};
-document.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>{const n=+b.dataset.buyGems;gems+=n;persist();render();$("shopMsg").textContent="✅ Prototype : +"+n+" 💎 ajoutées, aucun vrai paiement.";beep(990)});
-$("adGemsBtn").onclick=()=>showAd(5,"Pub récompense simulée","Prototype AdMob : regarde la fausse pub pour gagner +10 gemmes.","💎",()=>{gems+=10;persist();render();$("shopMsg").textContent="🎁 +10 💎 gemmes ! Tu en as "+gems+".";beep(990)});
-$("buyHintBtn").onclick=()=>{if(gems<5){$("shopMsg").textContent="Pas assez de gemmes : il faut 5 💎.";return}gems-=5;hints++;persist();render();$("shopMsg").textContent="💡 +1 indice acheté. Indices : "+hints};
-$("buyAnswerBtn").onclick=()=>{if(gems<20){$("shopMsg").textContent="Pas assez de gemmes : il faut 20 💎.";return}gems-=20;answers++;persist();render();$("shopMsg").textContent="🧠 +1 réponse achetée. Réponses : "+answers};
-$("claimDailyBtn").onclick=()=>{if(!canClaimDaily())return;const n=DAILY[dailyDay];gems+=n;lastDaily=todayKey();dailyDay=(dailyDay+1)%7;persist();render();$("dailyMsg").textContent="🎁 +"+n+" 💎 gemmes ! Reviens demain pour la suite.";confetti();beep(990)};
 $("restart").onclick=()=>{if(!busy)load(level)};
 $("next").onclick=()=>{
  const go=()=>{load(level+1);show("game")};
- // Pub interstitielle simulée de temps en temps : tous les 3 niveaux terminés.
- if(wins>0&&wins%3===0)showAd(3,"Petite pub simulée","Prototype : une pub de temps en temps entre les niveaux, pas trop souvent.","📺",go);
- else go();
+ // Petite pub entre niveaux tous les 3 niveaux terminés.
+ if(wins>0&&wins%3===0){
+  if(bridgeSend("interstitial"))go(); // dans l’app : on n’attend pas, le joueur n’est jamais bloqué
+  else showAd(3,"Publicité","Une petite pause pub, puis le niveau suivant.","📺",go);
+ }else go();
 };
-function toggleSound(){sound=!sound;persist();render();beep(700)}
-$("soundBtn").onclick=toggleSound;$("soundBtnHome").onclick=toggleSound;
+
+/* Boutique */
+document.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>{
+ const n=+b.dataset.buyGems;
+ if(bridgeSend("buy_gems_"+n)){$("shopMsg").textContent="🛒 Achat en cours dans l’application…"}
+ else{$("shopMsg").textContent="📱 Les achats de gemmes se font dans l’application Android.";beep(220)}
+});
+$("adGemsBtn").onclick=()=>rewarded("gems");
+$("buyHintBtn").onclick=()=>{if(gems<5){$("shopMsg").textContent="Pas assez de gemmes : il faut 5 💎.";return}gems-=5;hints++;persist();render();$("shopMsg").textContent="💡 +1 indice acheté. Indices : "+hints};
+$("buyAnswerBtn").onclick=()=>{if(gems<20){$("shopMsg").textContent="Pas assez de gemmes : il faut 20 💎.";return}gems-=20;answers++;persist();render();$("shopMsg").textContent="🧠 +1 réponse achetée. Réponses : "+answers};
+
+/* Récompense quotidienne */
+function openDaily(){$("dailyMsg").textContent="";renderDaily();openModal("dailyModal")}
+function claimDaily(){
+ if(!canClaimDaily())return;
+ const r=DAILY[dailyDay];
+ if(r.gems)gems+=r.gems;
+ if(r.hints)hints+=r.hints;
+ if(r.answers)answers+=r.answers;
+ lastDaily=todayKey();dailyDay=(dailyDay+1)%7;
+ persist();render();
+ $("dailyMsg").textContent="🎁 Tu gagnes "+rewardText(r)+" ! Reviens demain pour la suite.";
+ toast("🎁 Récompense : "+rewardText(r)+" !");
+ confetti();beep(990);
+}
+$("claimDailyBtn").onclick=claimDaily;
+$("dailyBtn").onclick=openDaily;
+
+/* Réglages */
+$("gearBtn").onclick=()=>{render();openModal("settingsModal")};
+$("soundSwitch").onchange=e=>{sound=!!e.target.checked;persist();render();beep(700)};
+$("settingsHowBtn").onclick=()=>{closeModal("settingsModal");show("howScreen")};
+$("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
+$("eraseConfirmBtn").onclick=()=>{
+ closeModal("eraseModal");
+ unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;
+ load(0);render();show("home");
+ try{localStorage.removeItem("tri-etoiles")}catch(e){}
+ $("eraseMsg").textContent="✅ Tes données locales ont été effacées.";
+ toast("✅ Données effacées, on repart à zéro !");beep(880);
+};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+
+/* Navigation */
 function startGame(){show("game");try{load(level)}catch(e){tubes=getLevelData(level).map(t=>t.slice());render()}show("game")}
 $("playBtn").addEventListener("click",startGame);
 $("howPlay").addEventListener("click",startGame);
 $("levelsBtn").onclick=()=>{render();show("levelsScreen")};
+$("shopBtn").onclick=()=>{render();show("shopScreen")};
 $("howBtn").onclick=()=>show("howScreen");
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{if(busy)return;render();show(b.dataset.nav)});
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(!busy){render();show("home")}});
-$("eraseDataBtn").onclick=()=>{if(!confirm("Effacer toutes tes données locales ? Progression, étoiles, gemmes, indices, réponses et réglages seront perdus définitivement."))return;try{localStorage.removeItem("tri-etoiles")}catch(e){}unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;load(0);render();show("home");$("eraseMsg").textContent="✅ Tes données locales ont été effacées.";beep(880)};
+
 load(level);show("home");
+if(canClaimDaily())setTimeout(openDaily,700);
 </script></body></html>
