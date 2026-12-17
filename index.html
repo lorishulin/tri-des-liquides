@@ -9,12 +9,13 @@ background:radial-gradient(560px 340px at 12% -6%,#155e63 0,transparent 60%),rad
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#ffffff2e 0 1.4px,transparent 2.4px),radial-gradient(circle,#7dd3fc33 0 2px,transparent 3.4px),radial-gradient(circle,#f0abfc26 0 1.6px,transparent 2.8px);background-size:120px 150px,190px 230px,260px 310px;background-position:8px 20px,60px 90px,130px 40px}
 svg.ic{width:1.3em;height:1.3em;flex:0 0 auto;vertical-align:-.28em}
 .ic-gem{color:#67e8f9}.ic-star{color:#fbbf24}.ic-bulb{color:#fde047}.ic-wand{color:#c4b5fd}.ic-gift{color:#f9a8d4}
-main{position:relative;max-width:560px;margin:auto;padding:0 16px 104px}
+main{position:relative;max-width:560px;margin:auto;padding:0 14px 104px}
 main.ingame{padding-bottom:26px}
-.topbar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 2px 10px;background:linear-gradient(180deg,#0b1b2cf2,#0b1b2c00)}
+.topbar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 2px 6px;background:linear-gradient(180deg,#0b1b2cf2,#0b1b2c00)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;letter-spacing:-.01em;margin-right:auto}
 .brand .logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#a5f3fc;background:linear-gradient(145deg,#155e75,#1e3a5f);border:1px solid #67e8f955;box-shadow:0 8px 20px #0006,inset 0 1px 0 #fff3}
 .brand .logo svg{width:24px;height:24px}
+.brand .logo.avatar{width:38px;height:38px;border-radius:50%;background-color:#173a63;background-image:var(--img-wolf);background-size:212%;background-position:44% 10%}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff12;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:760;font-size:14px;color:#e6f0f7;white-space:nowrap}
 .iconbtn{width:42px;height:42px;padding:0;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#ffffff1c,#ffffff0b);color:#cbd5e1;border:1px solid var(--line);box-shadow:0 8px 20px #0005,inset 0 1px 0 #ffffff2a}
 .iconbtn svg{width:23px;height:23px;transition:transform .35s ease}
@@ -40,8 +41,8 @@ button:disabled{opacity:.4;cursor:default}
 .wolfcard{display:flex;align-items:center;gap:13px;text-align:left;background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid var(--line);border-radius:21px;padding:13px 15px;margin:16px 0 0;box-shadow:0 12px 28px #0005}
 .wolfcard .avatar{width:68px;height:68px}
 .wolfcard p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}.wolfcard b{color:#dbe7f0}
-.msgrow{display:flex;align-items:center;gap:10px;margin:12px 2px}
-.msgrow .avatar{width:42px;height:42px}
+.msgrow{display:flex;align-items:center;gap:9px;margin:8px 2px}
+.msgrow .avatar{width:38px;height:38px}
 .msgrow .msg{flex:1;margin:0;text-align:left}
 .winart{width:min(224px,62vw);aspect-ratio:1;margin:2px auto 6px;border-radius:26px}
 h1{font-size:34px;line-height:1.08;margin:12px 0 6px;letter-spacing:-.03em;font-weight:880}
@@ -94,12 +95,30 @@ h1 .grad{background:linear-gradient(90deg,#5eead4,#38bdf8,#f0abfc);-webkit-backg
 .shopgrid button{padding:16px 10px;line-height:1.5;color:var(--txt);background:linear-gradient(160deg,#ffffff14,#ffffff07);border-color:var(--line);box-shadow:none;font-size:16px;border-radius:19px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .shopgrid button svg.bigic{width:29px;height:29px}
 .shopgrid button small{color:var(--mut);font-weight:650;display:inline-flex;align-items:center;gap:4px}
-.gamehead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 2px}
-#boardWrap{position:relative;border:1px solid #7dd3fc2b;border-radius:28px;margin-top:12px;overflow:hidden;background:linear-gradient(180deg,#0c1d30e0,#0a1728f0),var(--img-hero) center 64%/cover no-repeat,radial-gradient(460px 270px at 50% -6%,#2dd4bf26,transparent 70%),radial-gradient(380px 300px at 88% 108%,#7c3aed26,transparent 70%),linear-gradient(180deg,#132a42,#0c1d30 58%,#0a1728);box-shadow:0 24px 52px #0008,inset 0 1px 0 #ffffff1c,inset 0 -30px 50px #0006}
+.gamehead{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:2px 0 0}
+.gamehead .backbtn{padding:7px 10px;font-size:13.5px;border-radius:12px;white-space:nowrap}
+.gamehead .pill{padding:6px 9px;font-size:13px}
+.tutobar{display:none;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border-radius:19px;background:linear-gradient(160deg,#134e4acc,#12352ee6);border:1.5px solid #2dd4bf88;box-shadow:0 12px 28px #0007,inset 0 1px 0 #ffffff2a}
+.tutobar.on{display:flex}
+.tutobar .avatar{width:44px;height:44px}
+.tutobar .tutotxt{flex:1;min-width:0}
+.tutobar b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#5eead4}
+.tutobar p{margin:2px 0 0;font-size:14.5px;line-height:1.38;font-weight:680;color:#ecfdf5}
+.tutobar .tutoskip{flex:0 0 auto;padding:9px 10px;font-size:12.5px;border-radius:12px;background:#ffffff14;color:#dbe7f0;border:1px solid var(--line);box-shadow:none}
+.tube.tutoTarget{border-color:#5eead4;animation:tutopulse 1s ease-in-out infinite}
+.tube.tutoTarget:before{border-color:#99f6e4}
+@keyframes tutopulse{0%,100%{box-shadow:inset 0 -22px 26px #00000045,0 18px 24px #0007,0 0 0 3px #2dd4bf55,0 0 18px #2dd4bf66}50%{box-shadow:inset 0 -22px 26px #00000045,0 18px 24px #0007,0 0 0 7px #2dd4bf33,0 0 34px #2dd4bf99}}
+.tutoarrow{position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#052e2b;background:linear-gradient(180deg,#5eead4,#14b8a6);border:2px solid #ccfbf1;z-index:8;box-shadow:0 8px 18px #0009;animation:bob .7s ease-in-out infinite alternate}
+.tutoarrow svg{width:17px;height:17px;transform:rotate(90deg)}
+.controls button.tutoTarget{outline:3px solid #5eead4;outline-offset:2px;animation:tutobtn 1s ease-in-out infinite}
+@keyframes tutobtn{50%{filter:brightness(1.18)}}
+.controls.tuto button{font-size:14px}
+.controls .count.free{background:#ccfbf1;color:#065f46;font-size:11.5px}
+#boardWrap{position:relative;border:1px solid #7dd3fc2b;border-radius:26px;margin-top:8px;overflow:hidden;background:linear-gradient(180deg,#0c1d30e0,#0a1728f0),var(--img-hero) center 64%/cover no-repeat,radial-gradient(460px 270px at 50% -6%,#2dd4bf26,transparent 70%),radial-gradient(380px 300px at 88% 108%,#7c3aed26,transparent 70%),linear-gradient(180deg,#132a42,#0c1d30 58%,#0a1728);box-shadow:0 24px 52px #0008,inset 0 1px 0 #ffffff1c,inset 0 -30px 50px #0006}
 #boardWrap:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;background-image:radial-gradient(circle,#a5f3fc30 0 1.6px,transparent 3px),radial-gradient(circle,#ffffff22 0 2.4px,transparent 4.2px),radial-gradient(circle,#f0abfc22 0 1.8px,transparent 3.4px);background-size:92px 118px,150px 180px,210px 240px;background-position:12px 26px,54px 70px,110px 18px}
 #boardWrap:after{content:"";position:absolute;left:5%;right:5%;bottom:14px;height:26px;border-radius:50%;background:radial-gradient(50% 100% at 50% 50%,#38bdf833,transparent 72%);pointer-events:none}
-#board{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:30px 15px;padding:50px 8px 28px;min-height:334px}
-.tube{width:66px;height:204px;border:2px solid #d9f2fcd9;border-top:0;border-radius:9px 9px 33px 33px;position:relative;display:flex;flex-direction:column-reverse;cursor:pointer;z-index:1;
+#board{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:24px 13px;padding:42px 6px 20px;min-height:0}
+.tube{width:64px;height:176px;border:2px solid #d9f2fcd9;border-top:0;border-radius:9px 9px 33px 33px;position:relative;display:flex;flex-direction:column-reverse;cursor:pointer;z-index:1;
 background:linear-gradient(90deg,#ffffff26,#ffffff07 30%,#ffffff03 52%,#ffffff12 78%,#ffffff2b),linear-gradient(180deg,#ffffff10,transparent 34%,#00000024);
 box-shadow:inset 0 -22px 26px #00000045,inset 9px 0 15px #ffffff1f,inset -9px 0 15px #00000030,0 18px 24px #0007;transition:transform .22s ease,border-color .2s,box-shadow .2s}
 .tube:before{content:"";position:absolute;top:-5px;left:-7px;right:-7px;height:13px;border:2px solid #e4f6ffe0;border-radius:11px;background:linear-gradient(180deg,#ffffff40,#ffffff14 55%,#ffffff08);z-index:5;pointer-events:none;box-shadow:0 3px 7px #0005,inset 0 1px 0 #ffffffaa}
@@ -130,10 +149,10 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 #stream.on{opacity:.96;animation:flow .22s linear infinite}
 #stream:after{content:"";position:absolute;left:50%;bottom:-7px;width:7px;height:7px;border-radius:50% 50% 60% 60%;background:inherit;transform:translateX(-50%)}
 @keyframes flow{from{filter:brightness(1)}to{filter:brightness(1.3)}}
-.msg{text-align:center;min-height:28px;font-weight:720;font-size:15.5px;margin:12px 4px;line-height:1.35;color:#dbe7f0}
+.msg{text-align:center;min-height:24px;font-weight:720;font-size:14.5px;margin:8px 4px;line-height:1.35;color:#dbe7f0}
 .msg.hintmsg{background:#12352e;border:1px solid #2dd4bf55;border-radius:16px;padding:11px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.controls button{padding:15px 8px;font-size:15.5px;border-radius:18px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.controls button{padding:12px 7px;font-size:15px;border-radius:18px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px}
 .controls button svg{width:21px;height:21px}
 .controls .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#052e2b;color:#5eead4;font-size:13px}
 .controls button.ghost .count{background:#ffffff1c;color:#e6f0f7}
@@ -192,9 +211,10 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .legalfoot{text-align:center;font-size:12.5px;color:#7d93a8;margin:22px 0 0;line-height:1.7}
 .legalfoot a{color:#5eead4;text-decoration:none}
-#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:57px;height:188px}
-@media(max-width:390px){.tube{width:56px;height:182px}#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:50px;height:172px}h1{font-size:30px}#board{gap:26px 10px}.navbtn{padding:8px 15px}}
-@media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge{animation:none}}
+#board[data-count="7"] .tube,#board[data-count="8"] .tube{width:60px;height:166px}
+#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:54px;height:156px}
+@media(max-width:390px){.tube{width:56px;height:164px}#board[data-count="7"] .tube,#board[data-count="8"] .tube{width:52px;height:156px}#board[data-count="9"] .tube,#board[data-count="10"] .tube{width:48px;height:146px}h1{font-size:30px}#board{gap:22px 9px;padding-top:40px}.navbtn{padding:8px 15px}.brand{font-size:15px}.pill{padding:6px 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.seg.top:before,.seg:after,.badge,.tube.tutoTarget,.tutoarrow,.controls button.tutoTarget{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.60 12.00 L19.75 13.54 L20.87 15.67 L18.57 16.39 L18.79 18.79 L16.39 18.57 L15.67 20.87 L13.54 19.75 L12.00 21.60 L10.46 19.75 L8.33 20.87 L7.61 18.57 L5.21 18.79 L5.43 16.39 L3.13 15.67 L4.25 13.54 L2.40 12.00 L4.25 10.46 L3.13 8.33 L5.43 7.61 L5.21 5.21 L7.61 5.43 L8.33 3.13 L10.46 4.25 L12.00 2.40 L13.54 4.25 L15.67 3.13 L16.39 5.43 L18.79 5.21 L18.57 7.61 L20.87 8.33 L19.75 10.46 Z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8Z"/></symbol>
@@ -275,7 +295,8 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
   <li><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg><span>Plus d’indice ou de réponse ? Une pub ou quelques gemmes, et c’est reparti.</span></li>
   <li><svg class="ic ic-gift" aria-hidden="true"><use href="#i-gift"/></svg><span>Reviens chaque jour : la récompense quotidienne donne gemmes, indices et réponses.</span></li>
  </ol>
- <p style="margin-top:16px"><button class="playbtn" id="howPlay"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Jouer</span></button></p>
+  <p style="margin-top:16px"><button class="ghost" id="tutoAgainBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button></p>
+ <p style="margin-top:10px"><button class="playbtn" id="howPlay"> class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Jouer</span></button></p>
 </section>
 
 <section class="screen" id="shopScreen">
@@ -304,14 +325,15 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
   <span class="pill" id="moves">Coups : 0</span>
   <span class="pill" id="score"><svg class="ic ic-star" aria-hidden="true"><use href="#i-star"/></svg><span id="scoreVal">0</span></span>
  </div>
+ <div class="tutobar" id="tutoBar"><span class="avatar" role="img" aria-label="Michel le loup"></span><div class="tutotxt"><b>Michel te guide</b><p id="tutoText"></p></div><button class="tutoskip" id="tutoSkip">Passer le tutoriel</button></div>
  <div id="boardWrap"><div id="board"></div><div id="stream"></div></div>
  <div class="msgrow"><span class="avatar" role="img" aria-label="Michel le loup"></span><p class="msg" id="msg">Touche un tube, puis un autre tube.</p></div>
  <div id="win"><div class="art art-win winart" role="img" aria-label="Trophée doré et trois tubes d’une seule couleur"></div><h2>Niveau terminé !</h2><p id="winTxt"></p><button id="next"><span>Niveau suivant</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
  <div class="controls">
   <button class="ghost" id="undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>Annuler</span></button>
   <button class="ghost" id="restart"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg><span>Recommencer</span></button>
-  <button id="hintBtn"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>Indice</span><span class="count" id="hintCount">3</span></button>
-  <button id="answerBtn"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg><span>Réponse</span><span class="count" id="answerCount">1</span></button>
+  <button id="hintBtn"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span id="hintLabel">Indice</span><span class="count" id="hintCount">3</span></button>
+  <button id="answerBtn"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg><span id="answerLabel">Réponse</span><span class="count" id="answerCount">1</span></button>
  </div>
 </section>
 </main>
@@ -332,7 +354,8 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
     <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span style="font-weight:740">Son du jeu</span>
     <label class="switch"><input type="checkbox" id="soundSwitch" checked><i></i></label>
    </div>
-   <button id="settingsHowBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Comment jouer</span></button>
+   <button id="settingsTutoBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Refaire le tutoriel</span></button>
+    <button id="settingsHowBtn"> class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Comment jouer</span></button>
    <a href="politique.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Politique de confidentialité</span></a>
    <a href="cgu.html"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Conditions d’utilisation (CGU)</span></a>
    <a href="suppression-donnees.html"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Suppression des données</span></a>
@@ -405,21 +428,21 @@ const COLORS=[
 const svgIcon=(name,cls)=>'<svg class="'+(cls||"ic")+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const CAP=4;
 const LEVELS=[
- [[0,1,0,1],[1,0,1,0],[],[]],
- [[0,1,2,0],[2,0,1,2],[1,2,0,1],[],[]],
- [[0,1,2,3],[3,2,1,0],[1,3,0,2],[2,0,3,1],[],[]],
+ [[0,0,1,1],[1,1,0,0],[],[]],
+ [[0,1,1,0],[1,0,0,1],[],[]],
+ [[0,0,1,1],[1,1,2,2],[2,2,0,0],[],[]],
+ [[0,0,1,2],[1,1,2,0],[2,2,0,1],[],[]],
+ [[0,1,0,1],[1,2,1,2],[2,0,2,0],[],[]],
+ [[0,0,1,1],[1,1,2,2],[2,2,3,3],[3,3,0,0],[],[]],
+ [[0,0,1,2],[1,1,2,3],[2,2,3,0],[3,3,0,1],[],[]],
  [[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2],[],[]],
- [[0,1,2,3],[4,3,2,1],[1,4,0,3],[2,0,4,2],[3,1,4,0],[],[]],
- [[0,1,2,3],[4,0,1,2],[3,4,0,1],[2,3,4,0],[1,2,3,4],[],[]],
- [[0,1,2,3],[4,5,0,1],[2,3,4,5],[5,4,3,2],[1,0,5,4],[3,2,1,0],[],[]],
- [[0,1,2,3],[4,5,6,0],[1,2,3,4],[5,6,0,1],[2,3,4,5],[6,0,1,2],[3,4,5,6],[],[]],
- [[0,1,2,3],[4,5,6,7],[7,6,5,4],[3,2,1,0],[0,2,4,6],[1,3,5,7],[6,4,2,0],[7,5,3,1],[],[]],
+ [[0,1,2,3],[3,2,1,0],[1,3,0,2],[2,0,3,1],[],[]],
+ [[0,0,1,1],[1,1,2,2],[2,2,3,3],[3,3,4,4],[4,4,0,0],[],[]],
+ [[0,0,1,2],[1,1,2,3],[2,2,3,4],[3,3,4,0],[4,4,0,1],[],[]],
  [[4,1,3,1],[2,3,3,4],[1,3,4,2],[0,2,0,4],[1,2,0,0],[],[]],
+ [[1,1,2,3],[2,2,3,4],[3,3,4,0],[4,4,0,1],[0,0,1,2],[],[]],
  [[3,2,0,2],[2,4,0,3],[1,4,0,0],[1,2,3,1],[3,4,1,4],[],[]],
- [[3,3,1,0],[1,5,0,4],[4,1,2,2],[1,5,4,3],[5,3,0,2],[4,5,2,0],[],[]],
- [[3,0,3,5],[4,1,2,5],[0,0,5,5],[4,1,2,1],[4,4,1,2],[3,2,3,0],[],[]],
- [[0,1,3,4],[2,2,6,1],[4,4,3,4],[5,3,0,5],[1,0,2,3],[6,5,1,0],[6,6,2,5],[],[]],
- [[6,5,6,5],[5,0,2,4],[2,6,3,6],[1,4,2,3],[1,5,0,0],[0,3,4,1],[1,2,3,4],[],[]]
+ [[0,1,2,3],[4,0,1,2],[3,4,0,1],[2,3,4,0],[1,2,3,4],[],[]]
 ];
 let save;try{save=JSON.parse(localStorage.getItem("tri-etoiles")||"{}")}catch(e){save={}}
 let unlocked=Math.max(1,save.unlocked||1),stars=save.stars||0,sound=save.sound!==false;
@@ -427,9 +450,10 @@ let hints=(typeof save.hints==="number"?save.hints:3),answers=(typeof save.answe
 let gems=(typeof save.gems==="number"?save.gems:20),dailyDay=save.dailyDay||0,lastDaily=save.lastDaily||"";
 const DAILY=[{gems:10},{hints:2},{gems:20},{answers:1},{gems:30,hints:2},{answers:2},{gems:60,hints:3,answers:1}];
 let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,adTimer=null,adDone=null,hist=[];
+let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;function beep(f,d=.09){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.11,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,gen}))}catch(e){}}
+function persist(){try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,stars,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,gen}))}catch(e){}}
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
  $("bottomNav").classList.toggle("hide",id==="game");
@@ -448,8 +472,19 @@ function isSolved(t){return t.length===0||(t.length===CAP&&t.every(x=>x===t[0]))
 
 /*GEN-START*/
 let genCache=(save.gen&&typeof save.gen==="object")?save.gen:{};
+// Anciens niveaux préparés : on écarte ceux qui ne respectent plus la courbe plafonnée / 2 fioles vides.
+Object.keys(genCache).forEach(k=>{const lv=genCache[k],n=+k;if(!Array.isArray(lv)||lv.filter(t=>Array.isArray(t)&&!t.length).length!==2||new Set(lv.flat()).size!==colorsForLevel(n))delete genCache[k]});
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function colorsForLevel(n){return Math.min(8,6+Math.floor(Math.max(0,n-16)/5))} // n = numero affiche, apres les 15 faits main
+function colorsForLevel(n){return n<50?5:(n<100?6:7)} // montee tres lente, plafond 7 couleurs des le niveau 100, jamais plus
+function solutionBand(n){
+ // Bande de coups de solution plafonnee : le niveau 200/500/1000 reste comme les niveaux 100+.
+ // Dents de scie douces : niveau x0 un peu plus dur, x1 respiration, sinon bande normale.
+ const base=colorsForLevel(n)===5?[11,20]:(colorsForLevel(n)===6?[14,25]:[16,29]);
+ const phase=n%10;
+ if(phase===0)return[base[0]+3,base[1]+3];
+ if(phase===1)return[Math.max(7,base[0]-4),base[1]-4];
+ return base;
+}
 function solveState(start,limit){
  const solvedSt=st=>st.every(t=>!t.length||(t.length===CAP&&t.every(x=>x===t[0])));
  const heur=st=>{let h=0;for(const t of st){if(t.length){h+=new Set(t).size-1;if(new Set(t).size===1&&t.length<CAP)h+=.5}}return h};
@@ -483,39 +518,35 @@ function solveState(start,limit){
  return null;
 }
 function generateLevel(n,maxAttempts,solverLimit){
- // n = numero affiche (>15). Melange par echanges, puis verification solveur obligatoire.
- const colors=colorsForLevel(n);
- for(let attempt=0;attempt<(maxAttempts||220);attempt++){
+ // n = numero affiche (>15). Melange par echanges, puis verification solveur obligatoire :
+ // gagnable ET solution dans la bande plafonnee (jamais impossible, meme au niveau 1000).
+ const colors=colorsForLevel(n),band=solutionBand(n);
+ for(let attempt=0;attempt<(maxAttempts||260);attempt++){
   const rand=rng(n*2654435761+attempt*40503+97);
   const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,c,c,c]);tubes.push([],[]);
-  const swaps=Math.min(90,26+Math.floor((n-15)*1.6)+attempt%7);
-  for(let s=0;s<swaps;s++){
+  const swaps=Math.min(58,16+colors*5+(n%10===0?8:(n%10===1?-6:0))+attempt%7);
+  for(let s2=0;s2<swaps;s2++){
    const a=Math.floor(rand()*colors),b=Math.floor(rand()*colors);
    if(a===b)continue;
    const ia=Math.floor(rand()*CAP),ib=Math.floor(rand()*CAP);
    [tubes[a][ia],tubes[b][ib]]=[tubes[b][ib],tubes[a][ia]];
   }
-  // Eviter un tube deja trie / trop simple, puis prouver gagnable.
   if(tubes.slice(0,colors).some(t=>new Set(t).size===1))continue;
   const mixed=tubes.slice(0,colors).reduce((acc,t)=>acc+new Set(t).size-1,0);
   if(mixed<colors)continue;
   const path=solveState(tubes,solverLimit||90000);
-  if(path&&path.length>=colors*2)return tubes;
+  if(path&&path.length>=band[0]&&path.length<=band[1])return tubes;
  }
- // Secours sur : motif regulier verifie par le meme solveur.
- for(let shift=1;shift<colors;shift++){
-  const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,(c+shift)%colors,c,(c+shift)%colors]);tubes.push([],[]);
-  if(solveState(tubes,solverLimit||90000))return tubes;
- }
+ // Secours sur et facile : motif en paires decalees, verifie par le meme solveur.
+ const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,c,(c+1)%colors,(c+1)%colors]);tubes.push([],[]);
+ if(solveState(tubes,solverLimit||90000))return tubes;
  return LEVELS[LEVELS.length-1].map(t=>t.slice());
 }
 function fallbackLevel(n){
- // Secours immediat, toujours gagnable : motif regulier verifie, sinon dernier niveau fait main.
+ // Secours immediat, toujours gagnable et facile : motif en paires decalees verifie.
  const colors=colorsForLevel(n);
- for(let shift=1;shift<colors;shift++){
-  const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,(c+shift)%colors,c,(c+shift)%colors]);tubes.push([],[]);
-  if(solveState(tubes,60000))return tubes;
- }
+ const tubes=[];for(let c=0;c<colors;c++)tubes.push([c,c,(c+1)%colors,(c+1)%colors]);tubes.push([],[]);
+ if(solveState(tubes,60000))return tubes;
  return LEVELS[LEVELS.length-1].map(t=>t.slice());
 }
 function getLevelData(i){
@@ -549,7 +580,7 @@ function ensureAhead(i){
  step();
 }
 /*GEN-END*/
-function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);setTimeout(()=>ensureAhead(level),400);setTimeout(()=>ensureAhead(level),1500);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist()}
+function load(i){level=i;tubes=getLevelData(i).map(t=>t.slice());ensureAhead(i);setTimeout(()=>ensureAhead(level),400);setTimeout(()=>ensureAhead(level),1500);selected=-1;moves=0;won=false;hist=[];busy=false;hintPair=null;$("win").className="";msg("Touche un tube, puis un autre tube.");render();persist();maybeStartTuto(i)}
 function segEl(c,isTop){const s=document.createElement("div");s.className="seg"+(isTop?" top":"");s.style.setProperty("--c1",COLORS[c].l);s.style.setProperty("--c2",COLORS[c].d);s.title=COLORS[c].n;return s}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function canClaimDaily(){return lastDaily!==todayKey()}
@@ -589,7 +620,14 @@ function render(){
  $("levelsInfo").textContent=stars+" étoile"+(stars>1?"s":"")+" • Niveau "+unlocked+" débloqué";
  $("dailyDot").classList.toggle("on",canClaimDaily());
  $("dailySub").textContent=canClaimDaily()?"Un cadeau t’attend !":"Reviens demain";
- $("hintCount").textContent=hints;$("answerCount").textContent=answers;
+ $("hintCount").textContent=tutoActive?"Gratuit (tuto)":hints;$("answerCount").textContent=tutoActive?"Gratuit (tuto)":answers;
+ $("hintCount").className="count"+(tutoActive?" free":"");$("answerCount").className="count"+(tutoActive?" free":"");
+ document.querySelector(".controls").classList.toggle("tuto",tutoActive);
+ const tt=tutoTargets();
+ $("hintBtn").classList.toggle("tutoTarget",tt.button==="hintBtn");
+ $("answerBtn").classList.toggle("tutoTarget",tt.button==="answerBtn");
+ $("tutoBar").className="tutobar"+(tutoActive?" on":"");
+ document.querySelector(".msgrow").style.display=tutoActive?"none":"";
  $("soundSwitch").checked=sound;
  renderDaily();
  const grid=$("levelGrid");grid.innerHTML="";
@@ -599,7 +637,7 @@ function render(){
  const bd=$("board");bd.innerHTML="";bd.dataset.count=tubes.length;
  tubes.forEach((t,i)=>{
   const d=document.createElement("div");
-  d.className="tube"+(i===selected?" sel":"")+(hintPair&&hintPair[0]===i?" hintA":"")+(hintPair&&hintPair[1]===i?" hintB":"")+(t.length===CAP&&isSolved(t)?" solved":"");
+  d.className="tube"+(i===selected?" sel":"")+(hintPair&&hintPair[0]===i?" hintA":"")+(hintPair&&hintPair[1]===i?" hintB":"")+(t.length===CAP&&isSolved(t)?" solved":"")+(tutoTargets().tubes.includes(i)?" tutoTarget":"");
   d.setAttribute("role","button");d.setAttribute("aria-label","Tube "+(i+1));
   const glass=document.createElement("div");glass.className="glass";
   t.forEach((c,j)=>glass.appendChild(segEl(c,j===t.length-1)));
@@ -609,6 +647,7 @@ function render(){
   const glint=document.createElement("div");glint.className="glint";d.appendChild(glint);
   if(t.length===CAP&&isSolved(t)){const db=document.createElement("span");db.className="donebadge";db.innerHTML=svgIcon("check");d.appendChild(db)}
   if(hintPair&&(hintPair[0]===i||hintPair[1]===i)){const b=document.createElement("span");b.className="badge"+(hintPair[1]===i?" b":"");b.textContent=hintPair[0]===i?"1":"2";d.appendChild(b)}
+  if(tutoTargets().tubes.includes(i)){const ar=document.createElement("span");ar.className="tutoarrow";ar.innerHTML=svgIcon("next");d.appendChild(ar)}
   d.onclick=()=>tap(i);bd.appendChild(d);
  });
 }
@@ -656,11 +695,12 @@ async function pour(a,b){
   $("win").className="show";
   confetti();[523,659,784,1046].forEach((f,j)=>setTimeout(()=>beep(f,.16),j*110));msg("Toutes les couleurs sont triées !");
  }else msg("Bien ! Le liquide a coulé.");
- render();persist();
+ render();persist();tutoAfterPour(a,b);
 }
 function tap(i){
  if(won||busy)return;
- if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;hintPair=null;beep(520);render();return}
+ if(tutoActive&&tutoTapGuard(i))return;
+ if(selected===-1){if(!tubes[i].length){msg("Ce tube est vide.");return}selected=i;if(!(tutoActive&&(tutoStep==="followSrc"||tutoStep==="followDst")))hintPair=null;beep(520);render();return}
  if(selected===i){selected=-1;render();return}
  const a=selected;selected=-1;
  if(!canPour(a,i)){msg("Impossible : même couleur dessus, ou tube vide.");beep(180,.12);render();return}
@@ -749,18 +789,18 @@ function rewarded(type){
 }
 
 /* Indice / Réponse : le compteur est déjà consommé ou payé avant l’appel. */
-function doHint(){
+function doHint(free){
  const best=findHint();
- if(!best){hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
+ if(!best){if(!free)hints++;persist();render();msg("Aucun indice simple : essaie de libérer un tube. Ton indice t’est rendu.",true);return}
  hintPair=best;selected=-1;persist();render();
  msg("Indice : verse le tube 1 ("+(best[0]+1)+") dans le tube 2 ("+(best[1]+1)+").",true);beep(880);
 }
-function doAnswer(){
+function doAnswer(free){
  msg("Michel cherche la solution complète…",true);
  setTimeout(()=>{
   const path=solveCurrent();
-  if(!path){answers++;persist();render();msg("Pas de solution depuis ici : recommence le niveau, puis demande la Réponse. Ta réponse t’est rendue.",true);beep(220);return}
-  if(!path.length){answers++;persist();render();msg("C’est déjà terminé !",true);return}
+  if(!path){if(!free)answers++;persist();render();msg("Pas de solution depuis ici : recommence le niveau, puis demande la Réponse. Ta réponse t’est rendue.",true);if(tutoActive){tutoStep=level===0?"answer":"l2answer";setTuto("Pas de solution depuis ici : appuie sur Recommencer, puis réessaie la Réponse gratuite.");render()}beep(220);return}
+  if(!path.length){if(!free)answers++;persist();render();msg("C’est déjà terminé !",true);return}
   persist();render();autoSolve(path);
  },60);
 }
@@ -779,6 +819,7 @@ function openHelp(type){
 }
 function requestHelp(type){
  if(busy||won)return;
+ if(tutoActive){tutoUseHelp(type);return}
  if(type==="hint"){if(hints>0){hints--;persist();render();doHint()}else openHelp("hint")}
  else{if(answers>0){answers--;persist();render();doAnswer()}else openHelp("answer")}
 }
@@ -793,7 +834,7 @@ $("helpPayBtn").onclick=()=>{
 };
 $("helpShopBtn").onclick=()=>{closeModal("helpModal");render();show("shopScreen")};
 
-$("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("Coup annulé.");render();persist()};
+$("undo").onclick=()=>{if(busy||!hist.length){if(!hist.length)msg("Rien à annuler.");return}const h=hist.pop();tubes=h.tubes;moves=h.moves;won=false;selected=-1;hintPair=null;$("win").className="";msg("Coup annulé.");render();persist();if(tutoActive&&level===0&&moves===0){tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;setTuto("Touche la fiole qui brille, celle avec la flèche.");render()}};
 $("restart").onclick=()=>{if(!busy)load(level)};
 $("next").onclick=()=>{
  const go=()=>{load(level+1);show("game")};
@@ -838,13 +879,126 @@ $("settingsHowBtn").onclick=()=>{closeModal("settingsModal");show("howScreen")};
 $("eraseDataBtn").onclick=()=>{closeModal("settingsModal");openModal("eraseModal")};
 $("eraseConfirmBtn").onclick=()=>{
  closeModal("eraseModal");
- unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;
+ unlocked=1;stars=0;sound=true;hints=3;answers=1;wins=0;gems=20;dailyDay=0;lastDaily="";level=0;genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;tutoDone=false;tutoActive=false;tutoStep="";tutoHintDone=false;tutoAnswerDone=false;
  load(0);render();show("home");
  try{localStorage.removeItem("tri-etoiles")}catch(e){}
  $("eraseMsg").textContent="Tes données locales ont été effacées.";
  toast("Données effacées, on repart à zéro !");beep(880);
 };
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+
+/* Tutoriel guidé niveaux 1-2 : indice et réponse gratuits, rien n'est consommé. */
+function setTuto(txt){$("tutoText").textContent=txt}
+function tutoTargets(){
+ if(!tutoActive)return{tubes:[],button:""};
+ if(tutoStep==="tapSrc")return{tubes:[0],button:""};
+ if(tutoStep==="tapDst")return{tubes:[2],button:""};
+ if(tutoStep==="hint"||tutoStep==="l2hint")return{tubes:[],button:"hintBtn"};
+ if(tutoStep==="followSrc"&&hintPair)return{tubes:[hintPair[0]],button:""};
+ if(tutoStep==="followDst"&&hintPair)return{tubes:[hintPair[1]],button:""};
+ if(tutoStep==="answer"||tutoStep==="l2answer")return{tubes:[],button:"answerBtn"};
+ return{tubes:[],button:""};
+}
+function maybeStartTuto(i){
+ if(tutoDone){tutoActive=false;render();return}
+ if(i===0){
+  tutoActive=true;tutoStep="tapSrc";tutoHintDone=false;tutoAnswerDone=false;
+  setTuto("Bienvenue ! Touche la fiole qui brille, celle avec la flèche : elle va se soulever.");
+ }else if(i===1){
+  tutoActive=true;
+  if(!tutoHintDone){tutoStep="l2hint";setTuto("Niveau 2, petit rappel : on verse sur la même couleur, ou dans une fiole vide. Essaie le bouton Indice, il est gratuit pendant le tutoriel.")}
+  else if(!tutoAnswerDone){tutoStep="l2answer";setTuto("Niveau 2 : essaie le bouton Réponse, il est gratuit pendant le tutoriel et Michel résout le niveau coup par coup.")}
+  else{tutoStep="l2free";setTuto("Rappel : même couleur dessus, ou fiole vide. Indice et Réponse restent gratuits sur ce niveau. Termine-le, ou passe le tutoriel quand tu veux.")}
+ }else{
+  tutoActive=false;tutoStep="";
+ }
+ render();
+}
+function tutoRedirect(txt){setTuto(txt);beep(240,.1);render()}
+function tutoTapGuard(i){
+ // Retourne true si le toucher est redirigé (guidage doux, sans blocage dur ailleurs).
+ if(tutoStep==="tapSrc"){
+  if(i!==0){tutoRedirect("Presque ! Commence par la fiole qui brille, avec la flèche, tout à gauche.");return true}
+  tutoStep="tapDst";setTuto("Bravo, elle est soulevée ! Maintenant touche la fiole vide qui brille : on peut toujours verser dans une fiole vide.");return false;
+ }
+ if(tutoStep==="tapDst"){
+  if(i!==2){tutoRedirect("Verse dans la fiole vide qui brille. Règle d'or : même couleur dessus, ou fiole vide.");return true}
+  tutoStep="pouring1";return false;
+ }
+ if(tutoStep==="hint"||tutoStep==="l2hint"){
+  tutoRedirect("Essaie le bouton Indice qui brille, en bas : pendant le tutoriel il est gratuit, tu ne perds rien.");return true;
+ }
+ if(tutoStep==="followSrc"&&hintPair){
+  if(i!==hintPair[0]){tutoRedirect("Suis l'indice : touche d'abord la fiole avec le badge 1.");return true}
+  tutoStep="followDst";setTuto("Et maintenant la fiole avec le badge 2 : le liquide va couler sur la même couleur.");return false;
+ }
+ if(tutoStep==="followDst"&&hintPair){
+  if(i!==hintPair[1]){tutoRedirect("Verse dans la fiole avec le badge 2, celle qui brille.");return true}
+  tutoStep="pouringHint";return false;
+ }
+ if(tutoStep==="l2answer"){
+  tutoRedirect("Essaie le bouton Réponse qui brille, en bas : pendant le tutoriel il est gratuit, tu ne perds rien.");return true;
+ }
+ return false;
+}
+function tutoUseHelp(type){
+ if(type==="hint"){
+  const wasStep=tutoStep;
+  doHint(true);tutoHintDone=true;
+  if(hintPair&&(wasStep==="hint"||wasStep==="l2hint"||wasStep==="followSrc"||wasStep==="followDst")){
+   tutoStep="followSrc";
+   setTuto("Voilà l'indice, gratuit ! Verse la fiole badge 1 dans la fiole badge 2. Touche la fiole 1.");
+  }else if(wasStep==="hint"||wasStep==="l2hint"){
+   tutoStep=level===0?"answer":"l2free";
+   setTuto(level===0?"Pas d'indice simple ici, ce n'est pas grave. Essaie le bouton Réponse, gratuit pendant le tutoriel.":"Pas d'indice simple ici, ce n'est pas grave. Joue librement, tout reste gratuit sur ce niveau.");
+  }
+  render();return;
+ }
+ const wasStep=tutoStep;
+ tutoAnswerDone=true;
+ if(wasStep==="answer"||wasStep==="l2answer"||level<=1)tutoStep="solving";
+ setTuto("Réponse gratuite lancée ! Regarde Michel résoudre le niveau coup par coup.");
+ render();doAnswer(true);
+}
+function tutoAfterPour(a,b){
+ if(!tutoActive)return;
+ if(tutoStep==="pouring1"){
+  tutoStep="hint";
+  setTuto("Bien versé ! Maintenant essaie le bouton Indice qui brille, en bas : pendant le tutoriel il est gratuit, tu ne perds ni indice ni gemmes.");
+ }else if(tutoStep==="pouringHint"){
+  if(level===0&&!tutoAnswerDone){
+   tutoStep="answer";
+   setTuto("Parfait, tu as suivi l'indice ! Dernier essai : le bouton Réponse qui brille, gratuit pendant le tutoriel. Michel finit le niveau tout seul.");
+  }else if(!tutoAnswerDone){
+   tutoStep="l2answer";
+   setTuto("Parfait ! Essaie maintenant le bouton Réponse qui brille : gratuit pendant le tutoriel.");
+  }else{
+   tutoStep="l2free";
+   setTuto("Parfait ! Termine ce niveau comme tu veux, Indice et Réponse restent gratuits jusqu'à la fin du tutoriel.");
+  }
+ }
+ if(won){
+  if(level===0){
+   tutoStep="l2next";
+   setTuto("Niveau 1 terminé, bravo ! Appuie sur Niveau suivant : petit rappel au niveau 2, toujours gratuit.");
+  }else if(level===1){
+   tutoDone=true;tutoActive=false;tutoStep="";persist();
+   toast("Tutoriel terminé, bravo !");
+  }
+ }
+ render();
+}
+function endTuto(skipped){
+ tutoDone=true;tutoActive=false;tutoStep="";persist();render();
+ toast(skipped?"Tutoriel passé. Tu peux le refaire dans Comment jouer.":"Tutoriel terminé, bravo !");
+}
+$("tutoSkip").onclick=()=>endTuto(true);
+function restartTuto(){
+ tutoDone=false;tutoHintDone=false;tutoAnswerDone=false;persist();
+ closeModal("settingsModal");load(0);show("game");
+}
+$("tutoAgainBtn").onclick=restartTuto;
+$("settingsTutoBtn").onclick=restartTuto;
 
 /* Navigation */
 function startGame(){show("game");try{load(level)}catch(e){tubes=getLevelData(level).map(t=>t.slice());render()}show("game")}
