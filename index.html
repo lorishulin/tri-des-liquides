@@ -606,6 +606,10 @@ const DAILY=[
 let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,hist=[];
 let lastInterstitialAt=(typeof save.lastInterstitialAt==="number"?save.lastInterstitialAt:0);
 let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
+/* Reparation bug synchro v19 : un appareil a pu ecraser level/tutoDone avec un niveau 1
+   alors que unlocked/score/gemmes etaient conserves. Si un code de synchro existe et que
+   la progression est avancee, on ne repart jamais au niveau 1 ni au tutoriel. */
+try{if(localStorage.getItem("tri-sync-code")&&level===0&&unlocked>2&&score>0){level=Math.max(0,unlocked-2);tutoDone=true}}catch(e){}
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null,masterGain=null;
 function audioCtx(){if(!sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();if(!masterGain){const comp=AC.createDynamicsCompressor();comp.threshold.value=-22;comp.ratio.value=6;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4200;masterGain=AC.createGain();masterGain.gain.value=.55;masterGain.connect(lp);lp.connect(comp);comp.connect(AC.destination)}return AC}catch(e){return null}}
@@ -1254,12 +1258,45 @@ function makeSyncCode(){
 async function syncId(){const txt=normalizeSyncCode(syncCode);const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("tri-sync-v1:"+txt));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 function progressRank(d){return [d.unlocked||0,d.score||0,d.wins||0]}
 function rankCompare(a,b){const x=progressRank(a),y=progressRank(b);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0}
+function mergeSyncData(local,remote){
+ // Fusion champ par champ : connecter un code ne fait JAMAIS baisser la progression.
+ const mx=(a,b)=>Math.max(a||0,b||0);
+ const laterDaily=(remote.lastDaily||"")>(local.lastDaily||"")?remote:local;
+ return{v:1,
+  unlocked:mx(local.unlocked,remote.unlocked),
+  level:mx(local.level,remote.level),
+  gems:mx(local.gems,remote.gems),
+  hints:mx(local.hints,remote.hints),
+  answers:mx(local.answers,remote.answers),
+  score:mx(local.score,remote.score),
+  wins:mx(local.wins,remote.wins),
+  dailyDay:laterDaily.dailyDay,lastDaily:laterDaily.lastDaily,
+  usedGiftCodes:[...new Set([...(local.usedGiftCodes||[]),...(remote.usedGiftCodes||[])])],
+  sound:local.sound,autoHint:local.autoHint,autoAnswer:local.autoAnswer,colorblind:local.colorblind,
+  tutoDone:local.tutoDone===true||remote.tutoDone===true,
+  lastInterstitialAt:mx(local.lastInterstitialAt,remote.lastInterstitialAt),
+  updatedAt:mx(local.updatedAt,remote.updatedAt)};
+}
+function applyMergedSync(d){
+ const levelBefore=level;
+ unlocked=Math.max(unlocked,Math.floor(d.unlocked));level=Math.max(level,Math.floor(d.level));
+ gems=Math.max(gems,Math.floor(d.gems));hints=Math.max(hints,Math.floor(d.hints));answers=Math.max(answers,Math.floor(d.answers));
+ score=Math.max(score,Math.floor(d.score));wins=Math.max(wins,Math.floor(d.wins));
+ if((d.lastDaily||"")>=(lastDaily||"")){dailyDay=d.dailyDay;lastDaily=d.lastDaily}
+ usedGiftCodes=[...new Set([...usedGiftCodes,...(d.usedGiftCodes||[])])];
+ if(d.tutoDone)tutoDone=true;
+ lastInterstitialAt=Math.max(lastInterstitialAt,d.lastInterstitialAt||0);
+ if(tutoDone&&level>0){tutoActive=false;tutoStep=""}
+ if(level!==levelBefore){genCache={};hist=[];selected=-1;hintPair=null;won=false;pendingHelp=null;load(level)}
+ render();persist();
+}
+window.mergeSyncData=mergeSyncData;
 async function syncPush(){
  if(!syncCode||syncBusy||syncApplying)return;syncBusy=true;
  try{
   const id=await syncId();const data=backupPayload();data.updatedAt=Date.now();
   const r=await fetch(SYNC_API+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({data})});
-  if(r.status===409){const j=await r.json().catch(()=>null);if(j&&j.data&&validBackupData(j.data)&&rankCompare(j.data,backupPayload())>0){syncApplying=true;applyBackupData(j.data);syncApplying=false;syncStatus("Connecté ! J’ai récupéré ta progression la plus avancée.")}}
+  if(r.status===409){const j=await r.json().catch(()=>null);if(j&&j.data&&validBackupData(j.data)){syncApplying=true;applyMergedSync(mergeSyncData(backupPayload(),j.data));syncApplying=false;syncStatus("Connecté ! J’ai récupéré ta progression la plus avancée.");syncBusy=false;await syncPush();return}}
   else if(r.ok){syncLastPush=Date.now();syncStatus("Connecté ! Progression synchronisée à l’instant.")}
  }catch(e){syncStatus("Connecté, mais la synchro attendra le retour d’internet.")}
  syncBusy=false;
@@ -1272,13 +1309,10 @@ async function syncPull(){
   if(r.status===404){await syncPush();return}
   if(!r.ok)return;const j=await r.json();const remote=j.data;
   if(!remote||!validBackupData(remote))return;
-  const local=backupPayload();const cmp=rankCompare(remote,local);
-  if(cmp>0){syncApplying=true;applyBackupData(remote);syncApplying=false;syncStatus("Connecté ! J’ai récupéré ta progression la plus avancée.");toast("Progression synchronisée récupérée !")}
-  else if(cmp<0){await syncPush()}
-  else if((remote.updatedAt||0)>(local.updatedAt||0)&&(remote.gems!==local.gems||remote.hints!==local.hints||remote.answers!==local.answers)){
-   // Meme avancement : on prend la version la plus recente, sans jamais baisser niveau/score.
-   syncApplying=true;applyBackupData(remote);syncApplying=false;
-  }
+  const local=backupPayload();const merged=mergeSyncData(local,remote);
+  const changed=JSON.stringify({...merged,updatedAt:0})!==JSON.stringify({...local,updatedAt:0});
+  if(changed){syncApplying=true;applyMergedSync(merged);syncApplying=false;syncStatus("Connecté ! J’ai récupéré ta progression la plus avancée.");toast("Progression synchronisée récupérée !")}
+  await syncPush(); // renvoie la fusion au serveur pour que l’autre appareil la recoive aussi
  }catch(e){}
 }
 async function connectSync(code){
