@@ -955,13 +955,27 @@ function renderShopPacks(date){
  row.querySelectorAll("[data-buy-gems]").forEach(b=>b.onclick=()=>buyGems(+b.dataset.buyGems));
  row.querySelectorAll("[data-buy-pack]").forEach(b=>b.onclick=()=>buyPack(b.dataset.buyPack));
 }
+let achatEnCours=false,achatTimer=null;
+function achatDebut(){
+ achatEnCours=true;
+ $("shopMsg").textContent="Achat en cours dans l’application…";
+ clearTimeout(achatTimer);
+ achatTimer=setTimeout(()=>{if(achatEnCours)triPurchaseFailed("timeout")},25000);
+}
+function achatFin(){achatEnCours=false;clearTimeout(achatTimer)}
+function triPurchaseFailed(raison){
+ achatFin();
+ const txt="Michel : « L’achat n’a pas abouti, rien n’a été payé. Réessaie plus tard. »";
+ $("shopMsg").textContent=txt;toast(txt);beep(220);render();
+}
 function buyGems(n){
- if(bridgeSend("buy_gems_"+n)){$("shopMsg").textContent="Achat en cours dans l’application…"}
+ if(achatEnCours)return;
+ if(bridgeSend("buy_gems_"+n)){achatDebut()}
  else{$("shopMsg").textContent="Les achats se font dans l’application Android.";beep(220)}
 }
 function buyPack(id){
- if(!MIXED_PACKS[id])return;
- if(bridgeSend("buy_pack_"+id)){$("shopMsg").textContent="Achat en cours dans l’application…"}
+ if(!MIXED_PACKS[id]||achatEnCours)return;
+ if(bridgeSend("buy_pack_"+id)){achatDebut()}
  else{$("shopMsg").textContent="Les achats se font dans l’application Android.";beep(220)}
 }
 /* Appelé par Kodular après un achat de gemmes réussi : n = quantité du pack
@@ -969,7 +983,7 @@ function buyPack(id){
 function triGrantGems(n,date){
  n=Math.floor(+n)||0;if(n<=0)return;
  const amount=gemPackAmount(n,date);
- gems+=amount;persist();render();
+ achatFin();gems+=amount;persist();render();
  $("shopMsg").textContent="+"+amount+" gemmes ajoutées ! Tu en as "+gems+".";
  toast("+"+amount+" gemmes ! Tu en as "+gems+".");beep(990);
 }
@@ -977,7 +991,7 @@ function triGrantGems(n,date){
 function triGrantPack(id,date){
  const p=MIXED_PACKS[id],c=mixedPackContents(id,date);
  if(!p||!c)return;
- gems+=c.gems;hints+=c.hints;answers+=c.answers;
+ achatFin();gems+=c.gems;hints+=c.hints;answers+=c.answers;
  persist();render();beep(990);
  const txt=p.name+" : +"+c.gems+" gemmes, +"+c.hints+" indices, +"+c.answers+" réponse"+(c.answers>1?"s":"")+" !";
  $("shopMsg").textContent=txt;
@@ -1013,6 +1027,7 @@ function triAdFailed(type){
 function triInterstitialClosed(){render()}
 window.triGrantGems=triGrantGems;
 window.triGrantPack=triGrantPack;
+window.triPurchaseFailed=triPurchaseFailed;
 window.triGrantReward=triGrantReward;
 window.triAdFailed=triAdFailed;
 window.triInterstitialClosed=triInterstitialClosed;
