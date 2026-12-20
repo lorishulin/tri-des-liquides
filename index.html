@@ -327,6 +327,8 @@ box-shadow:inset 0 -11px 15px #00000040,inset 0 6px 9px #ffffff2e}
  #board[data-count="9"] .tube,#board[data-count="10"] .tube{height:clamp(92px,17dvh,124px)}
  #board{padding:32px 5px 10px;gap:12px 10px}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.tube:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.60 12.00 L19.75 13.54 L20.87 15.67 L18.57 16.39 L18.79 18.79 L16.39 18.57 L15.67 20.87 L13.54 19.75 L12.00 21.60 L10.46 19.75 L8.33 20.87 L7.61 18.57 L5.21 18.79 L5.43 16.39 L3.13 15.67 L4.25 13.54 L2.40 12.00 L4.25 10.46 L3.13 8.33 L5.43 7.61 L5.21 5.21 L7.61 5.43 L8.33 3.13 L10.46 4.25 L12.00 2.40 L13.54 4.25 L15.67 3.13 L16.39 5.43 L18.79 5.21 L18.57 7.61 L20.87 8.33 L19.75 10.46 Z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8Z"/></symbol>
@@ -605,6 +607,7 @@ const DAILY=[
  {gems:300,hints:10,answers:5}]; // 30 jours, gros lots 7/14/21, tres gros lot jour 30, puis cycle recommence
 let level=Math.max(0,save.level||0),tubes=[],selected=-1,moves=0,won=false,busy=false,hintPair=null,hist=[];
 let lastInterstitialAt=(typeof save.lastInterstitialAt==="number"?save.lastInterstitialAt:0);
+let rewardedUpTo=(typeof save.rewardedUpTo==="number"?Math.max(0,save.rewardedUpTo):Math.max(0,unlocked-1));
 let tutoDone=save.tutoDone===true,tutoActive=false,tutoStep="",tutoHintDone=false,tutoAnswerDone=false;
 /* Reparation bug synchro v19 : un appareil a pu ecraser level/tutoDone avec un niveau 1
    alors que unlocked/score/gemmes etaient conserves. Si un code de synchro existe et que
@@ -634,7 +637,7 @@ function sfxSynth(kind){if(!sound)return;
 }
 function sfx(kind,arg){if(!sound)return;if(kind==="pour")kind="pour"+Math.min(4,Math.max(1,arg||1));if(!sfxFile(kind))sfxSynth(kind)}
 function beep(f,d=.12){if(!sound)return;if(f<=260){sfx("denied");return}if(f>=900){sfx("reward");return}tone(f,Math.max(.1,d),"triangle",.055);tone(f*2,Math.max(.08,d*.8),"sine",.018,.01)}
-function persist(){scheduleSync();try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,score,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,autoHint,autoAnswer,colorblind,gen}))}catch(e){}}
+function persist(){scheduleSync();try{const gen={};Object.keys(genCache).slice(-40).forEach(k=>gen[k]=genCache[k]);localStorage.setItem("tri-etoiles",JSON.stringify({unlocked,score,sound,level,hints,answers,wins,gems,dailyDay,lastDaily,tutoDone,lastInterstitialAt,usedGiftCodes,autoHint,autoAnswer,colorblind,rewardedUpTo,gen}))}catch(e){}}
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
  $("mainEl").classList.toggle("ingame",id==="game");
@@ -809,7 +812,7 @@ function render(){
  tubes.forEach((t,i)=>{
   const d=document.createElement("div");
   d.className="tube"+(i===selected?" sel":"")+(hintPair&&hintPair[0]===i?" hintA":"")+(hintPair&&hintPair[1]===i?" hintB":"")+(t.length===CAP&&isSolved(t)?" solved":"")+(tutoTargets().tubes.includes(i)?" tutoTarget":"");
-  d.setAttribute("role","button");d.setAttribute("aria-label","Tube "+(i+1));
+  d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-pressed",i===selected?"true":"false");const P=pal();d.setAttribute("aria-label","Tube "+(i+1)+(t.length?(", "+t.length+" couches, dessus "+P[t[t.length-1]].n):", vide")+(i===selected?", sélectionné":""));d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap(i)}};
   const glass=document.createElement("div");glass.className="glass";
   t.forEach((c,j)=>glass.appendChild(segEl(c,j===t.length-1)));
   d.appendChild(glass);
@@ -822,6 +825,7 @@ function render(){
   d.onclick=()=>tap(i);bd.appendChild(d);
  });
 }
+function hasUsefulMove(){for(let a=0;a<tubes.length;a++){if(!tubes[a].length||isSolved(tubes[a]))continue;for(let b=0;b<tubes.length;b++){if(!canPour(a,b))continue;if(tubes[b].length||new Set(tubes[a]).size>1)return true}}return false}
 async function pour(a,b){
  hist.push({tubes:tubes.map(t=>t.slice()),moves});if(hist.length>60)hist.shift();
  busy=true;hintPair=null;
@@ -857,13 +861,13 @@ async function pour(a,b){
  await sleep(240);
  moves++;busy=false;
  if(tubes.every(isSolved)){
-  won=true;wins++;const gain=100+(moves<=11?50:moves<=23?30:moves<=35?15:0);score+=gain;
-  const gemGain=(Math.random()<0.45)?(3+Math.floor(Math.random()*6)):0;gems+=gemGain;
+  won=true;const firstReward=level>=rewardedUpTo;if(firstReward){wins++;rewardedUpTo=level+1}const gain=firstReward?(100+(moves<=11?50:moves<=23?30:moves<=35?15:0)):0;score+=gain;
+  const gemGain=firstReward&&Math.random()<0.45?(3+Math.floor(Math.random()*6)):0;gems+=gemGain;
   unlocked=Math.max(unlocked,level+2);ensureAhead(level+1);
-  $("winTxt").textContent="+"+gain+" points en "+moves+" coups !"+(gemGain?" Bonus : +"+gemGain+" gemmes !":"");
+  $("winTxt").textContent=firstReward?("+"+gain+" points en "+moves+" coups !"+(gemGain?" Bonus : +"+gemGain+" gemmes !":"")):("Niveau refait en "+moves+" coups, bravo ! Récompense déjà reçue pour ce niveau.");
   $("win").className="show";
   confetti();sfx("win");msg("Toutes les couleurs sont triées !");
- }else msg("Bien ! Le liquide a coulé.");
+ }else if(!hasUsefulMove())msg("Tu sembles bloqué : annule un coup ou recommence le niveau, ta progression est gardée.",true);else msg("Bien ! Le liquide a coulé.");
  render();persist();tutoAfterPour(a,b);
 }
 function tap(i){
@@ -1266,7 +1270,7 @@ function mergeSyncData(local,remote){
   unlocked:mx(local.unlocked,remote.unlocked),
   level:mx(local.level,remote.level),
   gems:mx(local.gems,remote.gems),
-  hints:mx(local.hints,remote.hints),
+  hints:mx(local.hints,remote.hints),rewardedUpTo:mx(local.rewardedUpTo,remote.rewardedUpTo),
   answers:mx(local.answers,remote.answers),
   score:mx(local.score,remote.score),
   wins:mx(local.wins,remote.wins),
@@ -1280,7 +1284,7 @@ function mergeSyncData(local,remote){
 function applyMergedSync(d){
  const levelBefore=level;
  unlocked=Math.max(unlocked,Math.floor(d.unlocked));level=Math.max(level,Math.floor(d.level));
- gems=Math.max(gems,Math.floor(d.gems));hints=Math.max(hints,Math.floor(d.hints));answers=Math.max(answers,Math.floor(d.answers));
+ if(typeof d.rewardedUpTo==="number")rewardedUpTo=Math.max(rewardedUpTo,Math.floor(d.rewardedUpTo));gems=Math.max(gems,Math.floor(d.gems));hints=Math.max(hints,Math.floor(d.hints));answers=Math.max(answers,Math.floor(d.answers));
  score=Math.max(score,Math.floor(d.score));wins=Math.max(wins,Math.floor(d.wins));
  if((d.lastDaily||"")>=(lastDaily||"")){dailyDay=d.dailyDay;lastDaily=d.lastDaily}
  usedGiftCodes=[...new Set([...usedGiftCodes,...(d.usedGiftCodes||[])])];
@@ -1324,7 +1328,7 @@ async function connectSync(code){
 const BACKUP_PREFIX="TRI1";
 function backupPayload(){
  return{v:1,unlocked:unlocked,level:level,gems:gems,hints:hints,answers:answers,score:score,wins:wins,
-  dailyDay:dailyDay,lastDaily:lastDaily,usedGiftCodes:usedGiftCodes.slice(),
+  dailyDay:dailyDay,lastDaily:lastDaily,rewardedUpTo:rewardedUpTo,usedGiftCodes:usedGiftCodes.slice(),
   sound:sound,autoHint:autoHint,autoAnswer:autoAnswer,colorblind:colorblind,tutoDone:tutoDone,lastInterstitialAt:lastInterstitialAt};
 }
 function b64urlEncodeText(txt){
@@ -1602,6 +1606,15 @@ $("shopTab").onclick=()=>{if(!busy){render();show("shopScreen")}};
 $("gameTab").onclick=()=>{if(!busy){render();show("game")}};
 document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{if(!busy){render();show("game")}});
 
+document.addEventListener("keydown",e=>{
+ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key>="1"&&e.key<="9"){const i=+e.key-1;if(i<tubes.length&&$("game").classList.contains("on"))tap(i)}
+ else if(e.key.toLowerCase()==="u")$("undo").click();
+ else if(e.key==="Escape"){selected=-1;hintPair=null;render()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){persist();if(syncCode)syncPush()}});
+window.addEventListener("online",()=>{if(syncCode)syncPull()});
+window.addEventListener("pagehide",()=>{persist()});
 load(level);show("game"); // arrivee directe sur le jeu, pas d'ecran menu
 if(canClaimDaily())setTimeout(openDaily,700);
 </script></body></html>
