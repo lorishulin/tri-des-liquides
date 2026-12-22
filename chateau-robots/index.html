@@ -59,7 +59,31 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #guest{margin-top:9px;border:0;background:none;color:#456;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px}
 #playerLine{color:#fff;font-weight:800;text-shadow:1px 2px 3px #245a;font-size:15px}
 #logout{border:0;background:rgba(255,255,255,.85);border-radius:18px;padding:7px 16px;font-weight:800;color:#456;cursor:pointer}
-@media (max-height:430px){.card .scene{display:none}.card h1{font-size:23px}.card{padding:10px 16px}.field input{padding:8px 11px}#loginSubmit{padding:10px}}
+@media (orientation:landscape) and (max-height:560px){
+#login{padding:6px;overflow:hidden}
+.card{width:min(720px,98vw);max-height:calc(100dvh - 12px);padding:8px 16px;overflow:hidden;border-radius:18px}
+.card .scene,.card .sub{display:none}
+.card h1{font-size:22px;margin:0 0 6px}
+.tabs{margin-bottom:6px;padding:3px}
+.tabs button{padding:6px;font-size:14px}
+#loginForm{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+.field{margin:0;text-align:left}
+.field label{font-size:12px;margin:0 0 2px 4px}
+.field input{padding:7px 10px;font-size:15px;border-radius:11px}
+#loginSubmit{grid-column:1/-1;padding:8px;font-size:16px;border-radius:13px}
+#loginError{padding:5px 8px;font-size:12px;margin-bottom:6px}
+.or{margin:6px 0 5px;font-size:11px}
+.others{flex-wrap:nowrap;gap:6px}
+.others button{padding:5px 10px;font-size:12px;white-space:nowrap}
+#google{margin-top:6px;padding:8px;font-size:15px;border-radius:13px}
+#guest{margin-top:3px;padding:2px;font-size:13px}
+}
+@media (orientation:portrait) and (max-height:760px){
+#login{padding:6px;overflow:hidden}.card{max-height:calc(100dvh - 12px);padding:10px 16px;overflow:hidden}
+.card .scene{display:none}.card h1{font-size:24px}.card .sub{margin-bottom:6px}
+.tabs{margin-bottom:7px}.tabs button{padding:7px}.field{margin-bottom:7px}.field input{padding:8px 11px}
+#loginSubmit{padding:10px}.or{margin:8px 0 6px}.others button{padding:6px 10px}#google{margin-top:7px;padding:9px}#guest{margin-top:5px}
+}
 #msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 16px;border-radius:20px;font-weight:700;display:none;z-index:4;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div id="wrap">
@@ -86,7 +110,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="or">AUTRES CONNEXIONS</div>
 <div class="others">
 <button type="button" data-provider="Apple"> Apple</button>
-<button type="button" data-provider="Facebook">f Facebook</button>
+<button type="button" data-provider="Facebook">Facebook</button>
 <button type="button" data-provider="Discord">Discord</button>
 <button type="button" data-provider="téléphone">📞 Téléphone</button>
 </div>
