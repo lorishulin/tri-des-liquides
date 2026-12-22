@@ -109,10 +109,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </form>
 <div class="or">AUTRES CONNEXIONS</div>
 <div class="others">
-<button type="button" data-provider="Apple"> Apple</button>
-<button type="button" data-provider="Facebook">Facebook</button>
-<button type="button" data-provider="Discord">Discord</button>
-<button type="button" data-provider="téléphone">📞 Téléphone</button>
+<button type="button" data-provider="apple">Apple</button>
+<button type="button" data-provider="facebook">Facebook</button>
+<button type="button" data-provider="discord">Discord</button>
+<button type="button" data-provider="phone">Téléphone</button>
 </div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
 <br><button id="guest" type="button">Jouer sans compte</button>
@@ -529,7 +529,7 @@ $('play').onclick=()=>{
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Google / Apple / Facebook / Discord / téléphone sont préparés seulement. */
+   Google / Apple / Facebook / Discord / téléphone : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -594,9 +594,9 @@ function providerSoon(name,bridge){
  try{if(window.AppInventor&&AppInventor.setWebViewString)AppInventor.setWebViewString(bridge);}catch(e){}
  loginError('Connexion '+name+' bientôt disponible — en attendant, nom + code ou invité, progression locale.');
 }
-$('google').onclick=()=>providerSoon('Google','google_login');
+$('google').onclick=()=>providerSoon('Google','auth_google');
 document.querySelectorAll('.others button').forEach(b=>{
- b.onclick=()=>providerSoon(b.dataset.provider,b.dataset.provider.toLowerCase()+'_login');
+ b.onclick=()=>providerSoon(b.dataset.provider,'auth_'+b.dataset.provider);
 });
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer)$('playerName').value=lastPlayer;
