@@ -119,7 +119,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button type="button" data-provider="email">E-mail</button>
 </div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
-<br><button id="guest" type="button">Jouer sans compte</button>
+<div id="recaptcha"></div><br><button id="guest" type="button">Jouer sans compte</button>
 </div>
 </div>
 <div id="menu" style="display:none">
@@ -568,6 +568,7 @@ function enterGame(name){
 }
 $('loginForm').onsubmit=async ev=>{
  ev.preventDefault();loginError('');
+ if(emailMode)return emailAuth();
  const name=$('playerName').value.trim(),code=$('playerCode').value;
  if(name.length<2)return loginError('Choisis un nom de joueur (2 lettres minimum).');
  if(code.length<4)return loginError('Ton code doit faire 4 caractères minimum.');
@@ -589,7 +590,8 @@ $('loginForm').onsubmit=async ev=>{
  $('playerCode').value='';
 };
 $('guest').onclick=()=>enterGame('');
-$('logout').onclick=()=>{
+$('logout').onclick=async()=>{
+ try{if(fbAuth&&fb)await fb.signOut(fbAuth);}catch(e){}
  running=false;document.body.classList.remove('playing');
  $('menu').style.display='none';$('login').style.display='flex';
  loginError('');
@@ -598,9 +600,86 @@ function providerSoon(name,bridge){
  try{if(window.AppInventor&&AppInventor.setWebViewString)AppInventor.setWebViewString(bridge);}catch(e){}
  loginError('Connexion '+name+' bientôt disponible — en attendant, nom + code ou invité, progression locale.');
 }
-$('google').onclick=()=>providerSoon('Google','auth_google');
+/* Firebase Auth — config web publique (pas un secret).
+   Projet ChateauRobots, domaine autorisé lorishulin.github.io.
+   apiKey/appId : à copier depuis Firebase Console > Paramètres du projet >
+   Vos applications > application Web. Sans eux, aucun faux compte. */
+const FIREBASE_CONFIG={
+ apiKey:'',
+ authDomain:'project-ddff94e9-315d-4e1b-901.firebaseapp.com',
+ projectId:'project-ddff94e9-315d-4e1b-901',
+ appId:''
+};
+let fbAuth=null,fb=null,phoneConfirm=null,emailMode=false;
+async function firebaseAuth(){
+ if(fbAuth)return fbAuth;
+ if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId)throw new Error('config-missing');
+ const appMod=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
+ fb=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+ const app=appMod.initializeApp(FIREBASE_CONFIG);
+ fbAuth=fb.getAuth(app);
+ fb.onAuthStateChanged(fbAuth,user=>{
+  if(user)enterGame(user.displayName||user.email||user.phoneNumber||'Chevalier');
+ });
+ try{await fb.getRedirectResult(fbAuth);}catch(e){}
+ return fbAuth;
+}
+function authError(e){
+ if(e&&e.message==='config-missing')return loginError('Firebase est activé, mais la config Web publique doit encore être copiée depuis la console. En attendant : nom + code ou invité.');
+ const map={'auth/popup-closed-by-user':'Connexion annulée.','auth/unauthorized-domain':'Domaine non autorisé dans Firebase.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/email-already-in-use':'E-mail déjà utilisé : connecte-toi.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/invalid-phone-number':'Numéro invalide, format +33…','auth/invalid-verification-code':'Code SMS incorrect.'};
+ loginError(map[e&&e.code]||'Connexion impossible pour le moment, réessaie.');
+}
+$('google').onclick=async()=>{
+ loginError('');
+ try{
+  const auth=await firebaseAuth(),provider=new fb.GoogleAuthProvider();
+  try{await fb.signInWithPopup(auth,provider);}
+  catch(e){
+   if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))
+    await fb.signInWithRedirect(auth,provider);
+   else throw e;
+  }
+ }catch(e){authError(e);}
+};
+async function emailAuth(){
+ const email=$('playerName').value.trim(),pass=$('playerCode').value;
+ if(!email.includes('@'))return loginError('Entre ton adresse e-mail dans le premier champ.');
+ if(pass.length<6)return loginError('Mot de passe : 6 caractères minimum.');
+ try{
+  const auth=await firebaseAuth();
+  if(authMode==='create')await fb.createUserWithEmailAndPassword(auth,email,pass);
+  else await fb.signInWithEmailAndPassword(auth,email,pass);
+ }catch(e){authError(e);}
+}
+async function phoneAuth(){
+ try{
+  const auth=await firebaseAuth();
+  if(!phoneConfirm){
+   const num=prompt('Ton numéro avec indicatif, exemple +33612345678');
+   if(!num)return;
+   const verifier=new fb.RecaptchaVerifier(auth,'recaptcha',{size:'invisible'});
+   phoneConfirm=await fb.signInWithPhoneNumber(auth,num.trim(),verifier);
+   loginError('Code SMS envoyé : appuie encore sur Téléphone pour entrer le code.');
+  }else{
+   const code=prompt('Code reçu par SMS');
+   if(!code)return;
+   await phoneConfirm.confirm(code.trim());phoneConfirm=null;
+  }
+ }catch(e){phoneConfirm=null;authError(e);}
+}
 document.querySelectorAll('.others button').forEach(b=>{
- b.onclick=()=>providerSoon(b.textContent.trim(),'auth_'+b.dataset.provider);
+ b.onclick=()=>{
+  if(b.dataset.provider==='email'){
+   emailMode=!emailMode;
+   document.querySelector('label[for="playerName"]').textContent=emailMode?'Adresse e-mail':'Nom de joueur';
+   $('playerName').placeholder=emailMode?'ton@email.fr':'Ton nom de chevalier';
+   $('playerName').autocomplete=emailMode?'email':'username';
+   loginError(emailMode?'E-mail Firebase : remplis e-mail + mot de passe, puis le gros bouton.':'');
+   return;
+  }
+  if(b.dataset.provider==='phone')return phoneAuth();
+  providerSoon(b.textContent.trim(),'auth_'+b.dataset.provider);
+ };
 });
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer)$('playerName').value=lastPlayer;
