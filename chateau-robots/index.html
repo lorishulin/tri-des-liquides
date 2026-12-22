@@ -109,7 +109,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </form>
 <div class="or">AUTRES CONNEXIONS</div>
 <div class="others">
-<button type="button" data-provider="apple">Apple</button>
 <button type="button" data-provider="facebook">Facebook</button>
 <button type="button" data-provider="microsoft">Microsoft</button>
 <button type="button" data-provider="github">GitHub</button>
@@ -533,7 +532,7 @@ $('play').onclick=()=>{
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Google / Apple / Facebook / Microsoft / GitHub / X / Twitch / téléphone / e-mail : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
+   Google / Facebook / Microsoft / GitHub / X / Twitch / téléphone / e-mail : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
