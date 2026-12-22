@@ -53,7 +53,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #loginSubmit:active{transform:translateY(3px);box-shadow:0 1px #9a5a00}
 .or{display:flex;align-items:center;gap:10px;color:#789;font-weight:800;font-size:12px;margin:11px 0 8px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:#cbd8e2}
-.others{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.others{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .others button{border:1px solid #cbd8e2;background:#fff;border-radius:20px;padding:8px 13px;font-weight:800;font-size:13px;color:#345;cursor:pointer}
 #google{width:100%;margin-top:9px;border:1px solid #ccc;border-radius:16px;padding:12px;font-size:16px;font-weight:800;background:#fff;color:#333;box-shadow:0 3px 8px #0002;cursor:pointer}
 #guest{margin-top:9px;border:0;background:none;color:#456;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px}
@@ -73,8 +73,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #loginSubmit{grid-column:1/-1;padding:8px;font-size:16px;border-radius:13px}
 #loginError{padding:5px 8px;font-size:12px;margin-bottom:6px}
 .or{margin:6px 0 5px;font-size:11px}
-.others{flex-wrap:nowrap;gap:6px}
-.others button{padding:5px 10px;font-size:12px;white-space:nowrap}
+.others{gap:5px}
+.others button{padding:4px 6px;font-size:11px;white-space:nowrap}
 #google{margin-top:6px;padding:8px;font-size:15px;border-radius:13px}
 #guest{margin-top:3px;padding:2px;font-size:13px}
 }
@@ -111,8 +111,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="others">
 <button type="button" data-provider="apple">Apple</button>
 <button type="button" data-provider="facebook">Facebook</button>
-<button type="button" data-provider="discord">Discord</button>
+<button type="button" data-provider="microsoft">Microsoft</button>
+<button type="button" data-provider="github">GitHub</button>
+<button type="button" data-provider="x">X</button>
+<button type="button" data-provider="twitch">Twitch</button>
 <button type="button" data-provider="phone">Téléphone</button>
+<button type="button" data-provider="email">E-mail</button>
 </div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
 <br><button id="guest" type="button">Jouer sans compte</button>
@@ -529,7 +533,7 @@ $('play').onclick=()=>{
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Google / Apple / Facebook / Discord / téléphone : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
+   Google / Apple / Facebook / Microsoft / GitHub / X / Twitch / téléphone / e-mail : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -596,7 +600,7 @@ function providerSoon(name,bridge){
 }
 $('google').onclick=()=>providerSoon('Google','auth_google');
 document.querySelectorAll('.others button').forEach(b=>{
- b.onclick=()=>providerSoon(b.dataset.provider,'auth_'+b.dataset.provider);
+ b.onclick=()=>providerSoon(b.textContent.trim(),'auth_'+b.dataset.provider);
 });
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer)$('playerName').value=lastPlayer;
