@@ -602,13 +602,12 @@ function providerSoon(name,bridge){
 }
 /* Firebase Auth — config web publique (pas un secret).
    Projet ChateauRobots, domaine autorisé lorishulin.github.io.
-   apiKey/appId : à copier depuis Firebase Console > Paramètres du projet >
-   Vos applications > application Web. Sans eux, aucun faux compte. */
+   Fournisseurs actifs : Google, e-mail/mot de passe, téléphone. */
 const FIREBASE_CONFIG={
- apiKey:'',
+ apiKey:'AIzaSyA0C5PtyQkbUHmJR0eu1x6GctPRCcDO6Nk',
  authDomain:'project-ddff94e9-315d-4e1b-901.firebaseapp.com',
  projectId:'project-ddff94e9-315d-4e1b-901',
- appId:''
+ appId:'1:478499916323:web:121a17217db1401426ff96'
 };
 let fbAuth=null,fb=null,phoneConfirm=null,emailMode=false;
 async function firebaseAuth(){
