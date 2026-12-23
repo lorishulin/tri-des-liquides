@@ -181,7 +181,6 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 
 /* Refonte sans Tower Défense, bataille type Age of War */
 #wrap{display:none!important}
-#menu{padding-bottom:64px}
 #modePanel,#gemShop{display:none;flex-direction:column;align-items:center;gap:8px;background:rgba(4,20,38,.78);border:2px solid #ffd34d88;border-radius:20px;padding:12px 16px;max-width:min(620px,96vw)}
 #modePanel.on,#gemShop.on{display:flex}
 #modePanel h2,#gemShop h2{margin:0;color:#ffd34d;font-size:22px}
@@ -189,13 +188,11 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 #gemShop p{font-size:14px}
 .shopBtn{border:0;border-radius:16px;padding:10px 14px;font-weight:900;background:linear-gradient(#29b6f6,#1565c0);color:#fff;box-shadow:0 4px #0d2f57;cursor:pointer}
 .shopBtn:disabled{opacity:.45}
-#bannerAd{position:fixed;left:0;right:0;bottom:0;height:50px;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(5,18,32,.92);color:#b0bec5;font:700 12px Arial;border-top:1px solid #ffffff33}
-#evo{padding-bottom:50px}
 #evoControls{order:1;min-height:76px;background:linear-gradient(#4e342e,#263238);border-bottom:3px solid #ffd34d}
 #evoHud{order:2}
 #evoStage{order:3}
 #evoControls button{border-radius:12px}
-@media(orientation:landscape) and (max-height:430px){#evoControls{min-height:60px}#bannerAd{height:42px}#evo{padding-bottom:42px}#menu{padding-bottom:48px}}
+@media(orientation:landscape) and (max-height:430px){#evoControls{min-height:60px}}
 </style></head><body>
 <div id="wrap">
 <div id="hud"><button id="tdMenu" type="button">Menu</button><span class="pill">Base <span id="lives">20</span></span><span class="pill">Pièces <span id="coins">260</span></span><span class="pill">Niveau <span id="level">1</span> · Vague <span id="wave">0</span>/8</span><span style="flex:1"></span><button id="freeze" title="Gel">Gel</button><button id="meteor" title="Météore">Météore</button><button id="repair" title="Réparer">Réparer</button><button id="sound" title="Son">Son</button><button id="pause" aria-label="Pause">Pause</button><button id="speed">×1</button><button id="start">VAGUE</button></div>
@@ -287,7 +284,6 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 <button id="evoEvolve" type="button"></button>
 </div>
 </div>
-<div id="bannerAd">Publicité</div>
 <script>
 "use strict";
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -1072,10 +1068,6 @@ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{
 const openShop=$('openShop');if(openShop)openShop.onclick=()=>$('gemShop').classList.add('on');
 const shopBack=$('shopBack');if(shopBack)shopBack.onclick=()=>$('gemShop').classList.remove('on');
 refreshGems();
-/* Bannière bas : bridge Kodular guerre_banner, fallback web discret. */
-(function(){const el=$('bannerAd');if(adBridge('guerre_banner')){el.textContent='';el.style.background='transparent';el.style.borderTop='0';}})();
-window.guerreBannerLoaded=function(){const el=$('bannerAd');if(el){el.textContent='';el.style.background='transparent';}};
-
 refreshGems();
 
 /* --- Connexion locale style Gogoland ---
