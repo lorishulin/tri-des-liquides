@@ -55,8 +55,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #loginSubmit:active{transform:translateY(3px);box-shadow:0 1px #9a5a00}
 .or{display:flex;align-items:center;gap:10px;color:#789;font-weight:800;font-size:12px;margin:11px 0 8px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:#cbd8e2}
-.others{display:grid;grid-template-columns:1fr;gap:6px}
-.others button{border:1px solid #cbd8e2;background:#fff;border-radius:20px;padding:8px 13px;font-weight:800;font-size:13px;color:#345;cursor:pointer}
 #google{width:100%;margin-top:9px;border:1px solid #ccc;border-radius:16px;padding:12px;font-size:16px;font-weight:800;background:#fff;color:#333;box-shadow:0 3px 8px #0002;cursor:pointer}
 #guest{margin-top:9px;border:0;background:none;color:#456;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px}
 #playerLine{color:#fff;font-weight:800;text-shadow:1px 2px 3px #245a;font-size:15px}
@@ -75,8 +73,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #loginSubmit{grid-column:1/-1;padding:8px;font-size:16px;border-radius:13px}
 #loginError{padding:5px 8px;font-size:12px;margin-bottom:6px}
 .or{margin:6px 0 5px;font-size:11px}
-.others{gap:5px}
-.others button{padding:4px 6px;font-size:11px;white-space:nowrap}
 #google{margin-top:6px;padding:8px;font-size:15px;border-radius:13px}
 #guest{margin-top:3px;padding:2px;font-size:13px}
 }
@@ -84,7 +80,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #login{padding:6px;overflow:hidden}.card{max-height:calc(100dvh - 12px);padding:10px 16px;overflow:hidden}
 .card .scene{display:none}.card h1{font-size:24px}.card .sub{margin-bottom:6px}
 .tabs{margin-bottom:7px}.tabs button{padding:7px}.field{margin-bottom:7px}.field input{padding:8px 11px}
-#loginSubmit{padding:10px}.or{margin:8px 0 6px}.others button{padding:6px 10px}#google{margin-top:7px;padding:9px}#guest{margin-top:5px}
+#loginSubmit{padding:10px}.or{margin:8px 0 6px}#google{margin-top:7px;padding:9px}#guest{margin-top:5px}
 }
 
 /* Mode Évolution des ères : bataille en lane, identité originale */
@@ -138,9 +134,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button id="loginSubmit" type="submit">Se connecter</button>
 </form>
 <div class="or">OU</div>
-<div class="others">
-<button type="button" data-provider="x">Se connecter avec X</button>
-</div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
 <button id="guest" type="button">Invité</button>
 </div>
@@ -920,7 +913,8 @@ requestAnimationFrame(evoFrame);
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Formulaire e-mail, Google et X : Firebase ou backend, aucun faux compte. */
+   Formulaire e-mail et Google : Firebase, aucun faux compte.
+   Backend X/TikTok préparé côté serveur mais aucun bouton visible. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -1006,9 +1000,8 @@ function providerSoon(name,bridge){
 }
 /* Firebase Auth — config web publique (pas un secret).
    Projet ChateauRobots, domaine autorisé lorishulin.github.io.
-   Fournisseurs actifs : Google et e-mail/mot de passe.
-   X (OAuth2 PKCE) passe par le backend Gogoland,
-   qui signe une session propre (pas de clé Firebase, pas de faux compte). */
+   Fournisseurs visibles : Google et e-mail/mot de passe seulement.
+   Le backend X/TikTok reste préparé côté serveur, sans bouton ici. */
 const FIREBASE_CONFIG={
  apiKey:'AIzaSyA0C5PtyQkbUHmJR0eu1x6GctPRCcDO6Nk',
  authDomain:'project-ddff94e9-315d-4e1b-901.firebaseapp.com',
@@ -1046,44 +1039,7 @@ $('google').onclick=async()=>{
   }
  }catch(e){authError(e);}
 };
-const X_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/x';
-async function backendAuth(name,backend){
- loginError('');
- try{
-  const r=await fetch(backend+'/status');const d=await r.json();
-  if(!d.configured)return loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité.');
-  location.href=backend+'/start';
- }catch(e){loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité.');}
-}
-function xAuth(){return backendAuth('X',X_BACKEND);}
-const SESSION_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/session';
-async function acceptBackendSession(token){
- const r=await fetch(SESSION_BACKEND,{headers:{Authorization:'Bearer '+token}});
- if(!r.ok)throw new Error('session-refusee');
- const compte=await r.json();
- if(!compte.ok||!compte.uid||String(compte.uid).startsWith('twitch:'))throw new Error('session-refusee');
- storeSet('cr_backend_session',token);
- storeSet('cr_last_player',compte.name||compte.username||'Chevalier');
- enterGame(compte.name||compte.username||'Chevalier');
-}
-(async()=>{
- const hash=new URLSearchParams(location.hash.slice(1));
- if(hash.get('x_error')){history.replaceState(null,'',location.pathname+location.search);
-  loginError('Connexion X annulée ou expirée, réessaie.');return;}
- const token=hash.get('x_token');
- if(token){
-  history.replaceState(null,'',location.pathname+location.search);
-  try{await acceptBackendSession(token);}
-  catch(e){loginError('Connexion X impossible pour le moment, réessaie.');}
-  return;
- }
- const saved=storeGet('cr_backend_session');
- if(saved){
-  try{await acceptBackendSession(saved);}
-  catch(e){try{localStorage.removeItem('cr_backend_session');}catch(_){}}
- }
-})();
-document.querySelectorAll('.others button').forEach(b=>{b.onclick=()=>xAuth();});
+try{localStorage.removeItem('cr_backend_session');}catch(e){}
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer&&validPseudo(lastPlayer))$('playerName').value=lastPlayer;
 const lastEmail=storeGet('cr_last_email');if(lastEmail)$('playerEmail').value=lastEmail;
