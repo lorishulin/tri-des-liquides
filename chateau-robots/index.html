@@ -68,7 +68,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .card h1{font-size:22px;margin:0 0 6px}
 .tabs{margin-bottom:6px;padding:3px}
 .tabs button{padding:6px;font-size:14px}
-#loginForm{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+#loginForm{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px 10px}
 .field{margin:0;text-align:left}
 .field label{font-size:12px;margin:0 0 2px 4px}
 .field input{padding:7px 10px;font-size:15px;border-radius:11px}
@@ -129,23 +129,23 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </div>
 <div id="loginError"></div>
 <form id="loginForm" autocomplete="on">
-<div class="field"><label for="playerName">Nom de joueur</label>
-<input id="playerName" name="username" autocomplete="username" maxlength="24" placeholder="Ton nom de chevalier"></div>
-<div class="field"><label for="playerCode">Code / mot de passe</label>
-<input id="playerCode" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="Ton code secret"></div>
+<div class="field"><label for="playerName">Pseudo</label>
+<input id="playerName" name="username" autocomplete="username" maxlength="30" placeholder="Ton pseudo"></div>
+<div class="field"><label for="playerEmail">Adresse e-mail</label>
+<input id="playerEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="ton@email.fr"></div>
+<div class="field"><label for="playerCode">Mot de passe / code</label>
+<input id="playerCode" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="8 caractères minimum"></div>
 <button id="loginSubmit" type="submit">Se connecter</button>
 </form>
 <div class="or">AUTRES CONNEXIONS</div>
 <div class="others">
-<button type="button" data-provider="microsoft">Microsoft</button>
 <button type="button" data-provider="github">GitHub</button>
 <button type="button" data-provider="x">X</button>
 <button type="button" data-provider="twitch">Twitch</button>
-<button type="button" data-provider="phone">Téléphone</button>
 <button type="button" data-provider="email">E-mail</button>
 </div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
-<div id="recaptcha"></div><br><button id="guest" type="button">Jouer sans compte</button>
+<button id="guest" type="button">Jouer sans compte</button>
 </div>
 </div>
 <div id="menu" style="display:none">
@@ -923,7 +923,7 @@ requestAnimationFrame(evoFrame);
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Google / Facebook / Microsoft / GitHub / X / Twitch / téléphone / e-mail : flux natif ou navigateur système via Kodular/Firebase, jamais OAuth dans le WebViewer. */
+   Google / GitHub / X / Twitch / e-mail : Firebase ou backend, aucun faux compte. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -956,26 +956,42 @@ function enterGame(name){
  $('playerLine').textContent=playerName?' Chevalier '+playerName+' — prêt pour la bataille ?':'Mode invité — progression gardée sur cet appareil';
  $('saveinfo').textContent='Sauvegarde locale : niveau '+level+' atteint';
 }
+function validPseudo(n){return /^[A-Za-z0-9_-]{3,30}$/.test(n);}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
+function localAccount(name,email){try{const a=JSON.parse(storeGet('cr_account_'+name.toLowerCase())||'null');if(a&&(!a.email||a.email.toLowerCase()===email.toLowerCase()))return a;}catch(e){}return null;}
+async function saveLocal(name,email,code){const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);storeSet('cr_account_'+name.toLowerCase(),JSON.stringify({name,email,salt,hash:await hashCode(salt,code)}));}
 $('loginForm').onsubmit=async ev=>{
  ev.preventDefault();loginError('');
- if(emailMode)return emailAuth();
- const name=$('playerName').value.trim(),code=$('playerCode').value;
- if(name.length<2)return loginError('Choisis un nom de joueur (2 lettres minimum).');
- if(code.length<4)return loginError('Ton code doit faire 4 caractères minimum.');
- const key='cr_account_'+name.toLowerCase();
- const saved=storeGet(key);
+ const name=$('playerName').value.trim(),email=$('playerEmail').value.trim(),code=$('playerCode').value;
+ if(!validPseudo(name))return loginError('Pseudo invalide : 3 à 30 caractères, sans espace (lettres, chiffres, tiret ou souligné).');
+ if(!validEmail(email))return loginError('Adresse e-mail invalide.');
+ if(code.length<8)return loginError('Mot de passe / code : 8 caractères minimum.');
+ const local=localAccount(name,email);
  if(authMode==='create'){
-  if(saved)return loginError('Ce nom existe déjà sur cet appareil : connecte-toi, ou choisis un autre nom.');
-  const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
-  storeSet(key,JSON.stringify({name,salt,hash:await hashCode(salt,code)}));
-  storeSet('cr_last_player',name);
-  enterGame(name);
+  if(local)return loginError('Ce pseudo existe déjà sur cet appareil : connecte-toi.');
+  try{
+   const auth=await firebaseAuth();
+   const cred=await fb.createUserWithEmailAndPassword(auth,email,code);
+   try{await fb.updateProfile(cred.user,{displayName:name});}catch(e){}
+   await saveLocal(name,email,code);storeSet('cr_last_player',name);storeSet('cr_last_email',email);
+   enterGame(name);
+  }catch(e){
+   if(e&&e.code==='auth/email-already-in-use')return authError(e);
+   await saveLocal(name,email,code);storeSet('cr_last_player',name);storeSet('cr_last_email',email);
+   enterGame(name);loginError('');
+  }
  }else{
-  if(!saved)return loginError('Compte introuvable sur cet appareil : crée ton compte d’abord.');
-  let acc;try{acc=JSON.parse(saved);}catch(e){return loginError('Compte illisible, crée un nouveau compte.');}
-  if(await hashCode(acc.salt,code)!==acc.hash)return loginError('Code incorrect, réessaie.');
-  storeSet('cr_last_player',acc.name);
-  enterGame(acc.name);
+  try{
+   const auth=await firebaseAuth();
+   const cred=await fb.signInWithEmailAndPassword(auth,email,code);
+   const shown=cred.user.displayName||name;
+   if(!local)await saveLocal(shown,email,code);
+   storeSet('cr_last_player',shown);storeSet('cr_last_email',email);enterGame(shown);
+  }catch(e){
+   if(local&&await hashCode(local.salt,code)===local.hash){storeSet('cr_last_player',local.name);storeSet('cr_last_email',email);enterGame(local.name);}
+   else if(!local)loginError('Compte introuvable : vérifie pseudo, e-mail et mot de passe, ou crée ton compte.');
+   else loginError('Mot de passe / code incorrect, réessaie.');
+  }
  }
  $('playerCode').value='';
 };
@@ -989,11 +1005,11 @@ $('logout').onclick=async()=>{
 };
 function providerSoon(name,bridge){
  try{if(window.AppInventor&&AppInventor.setWebViewString)AppInventor.setWebViewString(bridge);}catch(e){}
- loginError('Connexion '+name+' bientôt disponible — en attendant, nom + code ou invité, progression locale.');
+ loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité, progression locale.');
 }
 /* Firebase Auth — config web publique (pas un secret).
    Projet ChateauRobots, domaine autorisé lorishulin.github.io.
-   Fournisseurs actifs : Google, e-mail/mot de passe, téléphone, GitHub.
+   Fournisseurs actifs : Google, e-mail/mot de passe, GitHub.
    X (OAuth2 PKCE) et Twitch (OAuth2) passent par le backend Gogoland,
    qui signe une session propre (pas de clé Firebase, pas de faux compte). */
 const FIREBASE_CONFIG={
@@ -1002,7 +1018,7 @@ const FIREBASE_CONFIG={
  projectId:'project-ddff94e9-315d-4e1b-901',
  appId:'1:478499916323:web:121a17217db1401426ff96'
 };
-let fbAuth=null,fb=null,phoneConfirm=null,emailMode=false;
+let fbAuth=null,fb=null;
 async function firebaseAuth(){
  if(fbAuth)return fbAuth;
  if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId)throw new Error('config-missing');
@@ -1011,14 +1027,14 @@ async function firebaseAuth(){
  const app=appMod.initializeApp(FIREBASE_CONFIG);
  fbAuth=fb.getAuth(app);
  fb.onAuthStateChanged(fbAuth,user=>{
-  if(user)enterGame(user.displayName||user.email||user.phoneNumber||'Chevalier');
+  if(user)enterGame(user.displayName||storeGet('cr_last_player')||user.email||'Chevalier');
  });
  try{await fb.getRedirectResult(fbAuth);}catch(e){}
  return fbAuth;
 }
 function authError(e){
- if(e&&e.message==='config-missing')return loginError('Firebase est activé, mais la config Web publique doit encore être copiée depuis la console. En attendant : nom + code ou invité.');
- const map={'auth/popup-closed-by-user':'Connexion annulée.','auth/unauthorized-domain':'Domaine non autorisé dans Firebase.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/email-already-in-use':'E-mail déjà utilisé : connecte-toi.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/invalid-phone-number':'Numéro invalide, format +33…','auth/invalid-verification-code':'Code SMS incorrect.'};
+ if(e&&e.message==='config-missing')return loginError('Firebase est activé, mais la config Web publique doit encore être copiée depuis la console. En attendant : pseudo + e-mail + mot de passe ou invité.');
+ const map={'auth/popup-closed-by-user':'Connexion annulée.','auth/unauthorized-domain':'Domaine non autorisé dans Firebase.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court (8 caractères minimum).','auth/email-already-in-use':'E-mail déjà utilisé : connecte-toi.','auth/invalid-credential':'E-mail ou mot de passe incorrect.'};
  loginError(map[e&&e.code]||'Connexion impossible pour le moment, réessaie.');
 }
 $('google').onclick=async()=>{
@@ -1034,41 +1050,40 @@ $('google').onclick=async()=>{
  }catch(e){authError(e);}
 };
 async function emailAuth(){
- const email=$('playerName').value.trim(),pass=$('playerCode').value;
- if(!email.includes('@'))return loginError('Entre ton adresse e-mail dans le premier champ.');
- if(pass.length<6)return loginError('Mot de passe : 6 caractères minimum.');
+ const email=$('playerEmail').value.trim(),pass=$('playerCode').value;
+ if(!validEmail(email)){$('playerEmail').focus();return loginError('Entre ton adresse e-mail, puis ton mot de passe / code.');}
+ if(pass.length<8){$('playerCode').focus();return loginError('Mot de passe / code : 8 caractères minimum.');}
  try{
   const auth=await firebaseAuth();
-  if(authMode==='create')await fb.createUserWithEmailAndPassword(auth,email,pass);
-  else await fb.signInWithEmailAndPassword(auth,email,pass);
+  if(authMode==='create'){
+   const cred=await fb.createUserWithEmailAndPassword(auth,email,pass);
+   const name=$('playerName').value.trim();
+   if(validPseudo(name)){try{await fb.updateProfile(cred.user,{displayName:name});}catch(e){}await saveLocal(name,email,pass);storeSet('cr_last_player',name);}
+  }else await fb.signInWithEmailAndPassword(auth,email,pass);
+  storeSet('cr_last_email',email);
  }catch(e){authError(e);}
 }
-async function phoneAuth(){
+async function githubAuth(){
+ loginError('');
  try{
-  const auth=await firebaseAuth();
-  if(!phoneConfirm){
-   const num=prompt('Ton numéro avec indicatif, exemple +33612345678');
-   if(!num)return;
-   const verifier=new fb.RecaptchaVerifier(auth,'recaptcha',{size:'invisible'});
-   phoneConfirm=await fb.signInWithPhoneNumber(auth,num.trim(),verifier);
-   loginError('Code SMS envoyé : appuie encore sur Téléphone pour entrer le code.');
-  }else{
-   const code=prompt('Code reçu par SMS');
-   if(!code)return;
-   await phoneConfirm.confirm(code.trim());phoneConfirm=null;
+  const auth=await firebaseAuth(),provider=new fb.GithubAuthProvider();
+  try{await fb.signInWithPopup(auth,provider);}
+  catch(e){
+   if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))
+    await fb.signInWithRedirect(auth,provider);
+   else throw e;
   }
- }catch(e){phoneConfirm=null;authError(e);}
+ }catch(e){authError(e);}
 }
-
 const X_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/x';
 const TWITCH_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/twitch';
 async function backendAuth(name,backend){
  loginError('');
  try{
   const r=await fetch(backend+'/status');const d=await r.json();
-  if(!d.configured)return loginError('Connexion '+name+' bientôt disponible — en attendant, nom + code ou invité.');
+  if(!d.configured)return loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité.');
   location.href=backend+'/start';
- }catch(e){loginError('Connexion '+name+' bientôt disponible — en attendant, nom + code ou invité.');}
+ }catch(e){loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité.');}
 }
 function xAuth(){return backendAuth('X',X_BACKEND);}
 function twitchAuth(){return backendAuth('Twitch',TWITCH_BACKEND);}
@@ -1101,22 +1116,15 @@ async function acceptBackendSession(token){
 })();
 document.querySelectorAll('.others button').forEach(b=>{
  b.onclick=()=>{
-  if(b.dataset.provider==='email'){
-   emailMode=!emailMode;
-   document.querySelector('label[for="playerName"]').textContent=emailMode?'Adresse e-mail':'Nom de joueur';
-   $('playerName').placeholder=emailMode?'ton@email.fr':'Ton nom de chevalier';
-   $('playerName').autocomplete=emailMode?'email':'username';
-   loginError(emailMode?'E-mail Firebase : remplis e-mail + mot de passe, puis le gros bouton.':'');
-   return;
-  }
-  if(b.dataset.provider==='phone')return phoneAuth();
+  if(b.dataset.provider==='email')return emailAuth();
+  if(b.dataset.provider==='github')return githubAuth();
   if(b.dataset.provider==='x')return xAuth();
   if(b.dataset.provider==='twitch')return twitchAuth();
-  providerSoon(b.textContent.trim(),'auth_'+b.dataset.provider);
  };
 });
 const lastPlayer=storeGet('cr_last_player');
-if(lastPlayer)$('playerName').value=lastPlayer;
+if(lastPlayer&&validPseudo(lastPlayer))$('playerName').value=lastPlayer;
+const lastEmail=storeGet('cr_last_email');if(lastEmail)$('playerEmail').value=lastEmail;
 $('start').onclick=()=>{if(running&&!waveActive&&!paused)makeWave();};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause';msg(paused?'Pause':'Reprise');};
 $('speed').onclick=()=>{speed=speed>=3?1:speed+1;$('speed').textContent='×'+speed;};
