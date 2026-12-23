@@ -162,6 +162,22 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 #rewardAd{border:0;border-radius:999px;padding:8px 16px;font-weight:900;background:linear-gradient(#ffe08a,#f0ad2e);color:#3a2400;cursor:pointer;box-shadow:0 4px #9a5a00}
 #rewardAd:disabled{opacity:.5;cursor:default;box-shadow:none}
 #adToast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;display:none;max-width:92vw;padding:10px 16px;border-radius:999px;background:rgba(3,18,38,.94);color:#fff;font-weight:800;text-align:center;border:1px solid #f2c14e}
+
+#emailCodeBox{margin-top:8px;background:#eef7ff;border:1px solid #b9d9f2;border-radius:14px;padding:8px}
+#emailCodeBtn,#emailCodeVerify{border:0;border-radius:12px;padding:9px 12px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#19c8bd,#1769aa);color:#fff}
+#emailCodePanel{display:none;margin-top:7px}
+#emailDigits{display:flex;gap:6px;justify-content:center;margin:6px 0}
+#emailDigits input{width:42px;height:48px;text-align:center;font-size:24px;font-weight:900;border:2px solid #9fc7e8;border-radius:12px;background:#fff;color:#0b2c4e;outline:none}
+#emailDigits input:focus{border-color:#f2c14e;box-shadow:0 0 0 3px #f2c14e55}
+#emailCodeMsg{font-size:12px;font-weight:700;color:#345;margin-top:5px}
+@media(orientation:landscape) and (max-height:560px){
+ .card h1{font-size:20px;margin:0 0 4px}.tabs{margin-bottom:4px}.tabs button{padding:5px}
+ .field input{padding:6px 9px}#loginSubmit{padding:7px}
+ #emailCodeBox{margin-top:5px;padding:5px}#emailCodeBtn,#emailCodeVerify{padding:6px 10px;font-size:13px}
+ #emailDigits{margin:4px 0}#emailDigits input{width:36px;height:38px;font-size:20px}
+ #emailCodeMsg{font-size:11px;margin-top:3px}.or{margin:4px 0 3px}#google{padding:7px;margin-top:4px}
+ #guest{margin-top:1px}.note{display:none}
+}
 </style></head><body>
 <div id="wrap">
 <div id="hud"><button id="tdMenu" type="button">Menu</button><span class="pill">Base <span id="lives">20</span></span><span class="pill">Pièces <span id="coins">260</span></span><span class="pill">Niveau <span id="level">1</span> · Vague <span id="wave">0</span>/8</span><span style="flex:1"></span><button id="freeze" title="Gel">Gel</button><button id="meteor" title="Météore">Météore</button><button id="repair" title="Réparer">Réparer</button><button id="sound" title="Son">Son</button><button id="pause" aria-label="Pause">Pause</button><button id="speed">×1</button><button id="start">VAGUE</button></div>
@@ -186,9 +202,25 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 <input id="playerCode" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="8 caractères minimum"></div>
 <button id="loginSubmit" type="submit">Se connecter</button>
 </form>
+<div id="emailCodeBox">
+<button id="emailCodeBtn" type="button">Recevoir un code e-mail à 6 chiffres</button>
+<div id="emailCodePanel">
+<div style="font-weight:900;color:#0b2c4e">Entre le code reçu par e-mail</div>
+<div id="emailDigits" aria-label="Code e-mail à 6 chiffres">
+<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Chiffre 1">
+<input inputmode="numeric" maxlength="1" aria-label="Chiffre 2">
+<input inputmode="numeric" maxlength="1" aria-label="Chiffre 3">
+<input inputmode="numeric" maxlength="1" aria-label="Chiffre 4">
+<input inputmode="numeric" maxlength="1" aria-label="Chiffre 5">
+<input inputmode="numeric" maxlength="1" aria-label="Chiffre 6">
+</div>
+<button id="emailCodeVerify" type="button">Valider le code</button>
+</div>
+<div id="emailCodeMsg">Code valable 10 minutes. Si l’envoi est indisponible, un lien magique Firebase te sera proposé.</div>
+</div>
 <div class="or">OU</div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
-<button id="guest" type="button">Invité</button><div class="note">Compte instantané sur cet appareil : aucun e-mail envoyé, rien à confirmer.</div>
+<button id="guest" type="button">Invité</button><div class="note">Invité : aucun e-mail. Formulaire classique toujours disponible en secours.</div>
 </div>
 </div>
 <div id="menu" style="display:none">
@@ -1076,6 +1108,95 @@ $('loginForm').onsubmit=async ev=>{
  }
  $('playerCode').value='';
 };
+
+/* Code e-mail 6 chiffres via backend Reverhost (Mailjet/Brevo seulement,
+   jamais EmailJS). Si aucun fournisseur n'est configuré ou si l'envoi
+   échoue : lien magique Firebase gratuit, sans mot de passe. */
+const EMAIL_CODE_API='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/email-code';
+let emailCodeConfigured=null,emailCodeChallenge='',emailCodeResendAt=0;
+const digitInputs=[...document.querySelectorAll('#emailDigits input')];
+function emailCodeMsg(t){$('emailCodeMsg').textContent=t;}
+async function emailCodeStatus(){
+ try{
+  const r=await fetch(EMAIL_CODE_API+'/status',{cache:'no-store'});
+  const d=await r.json();emailCodeConfigured=!!d.configured;
+ }catch(e){emailCodeConfigured=false;}
+ $('emailCodeBtn').textContent=emailCodeConfigured?'Recevoir un code e-mail à 6 chiffres':'Recevoir un lien magique par e-mail';
+ if(!emailCodeConfigured)emailCodeMsg('Code 6 chiffres indisponible pour le moment : lien magique Firebase gratuit, ou formulaire classique ci-dessus.');
+}
+async function sendMagicLink(name,email){
+ const auth=await firebaseAuth();
+ storeSet('cr_email_link_email',email);storeSet('cr_email_link_name',name);
+ await fb.sendSignInLinkToEmail(auth,email,{url:location.origin+location.pathname,handleCodeInApp:true});
+ emailCodeMsg('Lien magique envoyé à '+email+'. Ouvre-le depuis cet appareil, puis reviens dans le jeu. Pense aux spams.');
+}
+async function requestEmailCode(){
+ loginError('');
+ const name=$('playerName').value.trim(),email=$('playerEmail').value.trim();
+ if(!validPseudo(name))return loginError('Pseudo invalide : 3 à 30 caractères, sans espace.');
+ if(!validEmail(email))return loginError('Adresse e-mail invalide.');
+ if(Date.now()<emailCodeResendAt)return emailCodeMsg('Attends encore quelques secondes avant de redemander un envoi.');
+ $('emailCodeBtn').disabled=true;
+ try{
+  if(emailCodeConfigured===null)await emailCodeStatus();
+  if(!emailCodeConfigured){await sendMagicLink(name,email);emailCodeResendAt=Date.now()+60000;return;}
+  const r=await fetch(EMAIL_CODE_API+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pseudo:name,email})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.challengeId){
+   if(d.fallback==='firebase-email-link'||r.status===503){
+    emailCodeConfigured=false;$('emailCodeBtn').textContent='Recevoir un lien magique par e-mail';
+    emailCodeMsg('Envoi du code indisponible : je t’envoie un lien magique Firebase à la place.');
+    await sendMagicLink(name,email);emailCodeResendAt=Date.now()+60000;return;
+   }
+   throw new Error(d.error==='trop_de_demandes'?'Trop de demandes : attends 1 minute.':'Envoi impossible, utilise le formulaire classique ou Invité.');
+  }
+  emailCodeChallenge=d.challengeId;emailCodeResendAt=Date.now()+60000;
+  $('emailCodePanel').style.display='block';
+  digitInputs.forEach(i=>i.value='');digitInputs[0].focus();
+  emailCodeMsg('Code envoyé à '+email+' : valable 10 minutes, 5 tentatives. Pense aux spams.');
+ }catch(e){
+  if(e&&e.code==='auth/operation-not-allowed')emailCodeMsg('Lien e-mail Firebase pas encore activé dans la console : utilise le formulaire classique ou Invité.');
+  else emailCodeMsg((e&&e.message)||'Envoi impossible, utilise le formulaire classique ou Invité.');
+ }finally{$('emailCodeBtn').disabled=false;}
+}
+async function verifyEmailCode(){
+ const email=$('playerEmail').value.trim(),code=digitInputs.map(i=>i.value).join('');
+ if(!emailCodeChallenge)return emailCodeMsg('Demande d’abord un code.');
+ if(!/^\d{6}$/.test(code))return emailCodeMsg('Entre les 6 chiffres du code.');
+ $('emailCodeVerify').disabled=true;
+ try{
+  const r=await fetch(EMAIL_CODE_API+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challengeId:emailCodeChallenge,email,code})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.token)throw new Error(d.attemptsLeft!==undefined?'Code incorrect : '+d.attemptsLeft+' tentative(s) restante(s).':'Code incorrect ou expiré : redemande un code.');
+  storeSet('cr_backend_session',d.token);storeSet('cr_last_player',d.name);storeSet('cr_last_email',email);
+  digitInputs.forEach(i=>i.value='');emailCodeChallenge='';
+  enterGame(d.name);
+ }catch(e){emailCodeMsg(e.message||'Vérification impossible, réessaie.');}
+ finally{$('emailCodeVerify').disabled=false;}
+}
+$('emailCodeBtn').onclick=requestEmailCode;
+$('emailCodeVerify').onclick=verifyEmailCode;
+digitInputs.forEach((input,i)=>{
+ input.addEventListener('input',()=>{
+  const chiffres=input.value.replace(/\D/g,'');
+  if(chiffres.length>1){chiffres.slice(0,6).split('').forEach((c,j)=>{if(digitInputs[j])digitInputs[j].value=c;});digitInputs[Math.min(5,chiffres.length-1)].focus();}
+  else{input.value=chiffres;if(chiffres&&i<5)digitInputs[i+1].focus();}
+  if(digitInputs.every(x=>x.value))verifyEmailCode();
+ });
+ input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&i>0)digitInputs[i-1].focus();});
+});
+emailCodeStatus();
+async function restoreEmailCodeSession(){
+ const token=storeGet('cr_backend_session');if(!token)return;
+ try{
+  const r=await fetch('https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/session',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.provider==='email-code'&&d.name)enterGame(d.name);
+  else try{localStorage.removeItem('cr_backend_session');}catch(e){}
+ }catch(e){}
+}
+restoreEmailCodeSession();
+
 $('guest').onclick=()=>enterGame('');
 $('logout').onclick=async()=>{
  try{localStorage.removeItem('cr_backend_session');}catch(e){}
@@ -1109,6 +1230,20 @@ async function firebaseAuth(){
  fb.onAuthStateChanged(fbAuth,user=>{
   if(user)enterGame(user.displayName||storeGet('cr_last_player')||user.email||'Chevalier');
  });
+ try{
+  if(fb.isSignInWithEmailLink(fbAuth,location.href)){
+   const email=storeGet('cr_email_link_email')||storeGet('cr_last_email')||'';
+   if(email){
+    const cred=await fb.signInWithEmailLink(fbAuth,email,location.href);
+    const shown=storeGet('cr_email_link_name')||cred.user.displayName||'Chevalier';
+    try{await fb.updateProfile(cred.user,{displayName:shown});}catch(e){}
+    storeSet('cr_last_player',shown);storeSet('cr_last_email',email);
+    try{localStorage.removeItem('cr_email_link_email');localStorage.removeItem('cr_email_link_name');}catch(e){}
+    history.replaceState(null,'',location.pathname);
+    enterGame(shown);
+   }
+  }
+ }catch(e){loginError('Lien magique expiré ou déjà utilisé : redemande un lien, ou utilise le formulaire.');}
  try{await fb.getRedirectResult(fbAuth);}catch(e){}
  return fbAuth;
 }
@@ -1132,7 +1267,6 @@ $('google').onclick=async()=>{
  }catch(e){authError(e);}
 };
 firebaseAuth().catch(()=>{}); /* restaure la session Google/formulaire sans retaper */
-try{localStorage.removeItem('cr_backend_session');}catch(e){}
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer&&validPseudo(lastPlayer))$('playerName').value=lastPlayer;
 const lastEmail=storeGet('cr_last_email');if(lastEmail)$('playerEmail').value=lastEmail;

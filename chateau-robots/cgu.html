@@ -32,6 +32,8 @@ h1{line-height:1.2;margin:0 0 8px}h2{margin-top:30px;line-height:1.3}.date{color
 <li><strong>Invité :</strong> aucun compte n’est créé. La progression reste sur l’appareil utilisé.</li>
 <li><strong>Formulaire :</strong> pseudo, adresse e-mail et mot de passe. Le compte est géré avec Firebase Authentication lorsque le service répond ; une copie locale de secours peut aussi permettre la connexion sur l’appareil.</li>
 <li><strong>Google :</strong> connexion avec un compte Google, gérée par Google et Firebase Authentication.</li>
+<li><strong>Code e-mail à 6 chiffres :</strong> lorsque l’envoi est disponible, un code temporaire valable 10 minutes est envoyé à ton adresse e-mail. Il accepte 5 tentatives et ne doit jamais être partagé.</li>
+<li><strong>Lien magique e-mail :</strong> si l’envoi du code est indisponible, Firebase Authentication peut envoyer un lien de connexion temporaire à ton adresse e-mail, sans mot de passe. Le formulaire classique et le mode Invité restent disponibles en secours.</li>
 </ul>
 <p>Le jeu peut être modifié, suspendu ou arrêté, notamment pour maintenance, correction de bugs ou évolution du service. Une connexion internet peut être nécessaire pour charger le jeu et utiliser la connexion Google ou par formulaire.</p>
 
