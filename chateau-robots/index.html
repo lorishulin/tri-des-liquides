@@ -1199,7 +1199,7 @@ restoreEmailCodeSession();
 
 $('guest').onclick=()=>enterGame('');
 $('logout').onclick=async()=>{
- try{localStorage.removeItem('cr_backend_session');}catch(e){}
+ try{localStorage.removeItem('cr_backend_session');localStorage.removeItem('cr_native_google_session');}catch(e){}
  try{if(fbAuth&&fb)await fb.signOut(fbAuth);}catch(e){}
  running=false;document.body.classList.remove('playing');
  $('menu').style.display='none';$('login').style.display='flex';
@@ -1252,19 +1252,63 @@ function authError(e){
  const map={'auth/popup-closed-by-user':'Connexion annulée.','auth/unauthorized-domain':'Domaine non autorisé dans Firebase.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court (8 caractères minimum).','auth/email-already-in-use':'E-mail déjà utilisé : connecte-toi.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/operation-not-supported-in-this-environment':'Google bloque la connexion dans ce WebViewer. Utilise le formulaire ou Invité : ton compte reste gardé sur le téléphone.','auth/disallowed-useragent':'Google bloque la connexion dans ce WebViewer. Utilise le formulaire ou Invité : ton compte reste gardé sur le téléphone.'};
  loginError(map[e&&e.code]||'Connexion impossible pour le moment, réessaie.');
 }
+/* Google natif Kodular : le bouton envoie 'guerre_google' au bridge
+   AppInventor, Kodular ouvre le choix de compte Android (sans taper
+   adresse/mot de passe), puis rappelle guerreGoogleSuccess(name,email)
+   ou guerreGoogleFailed(message). Session gardée localement.
+   Sans bridge (web classique) : fallback Firebase ci-dessous. */
+let nativeGooglePending=false;
+function nativeGoogleBridge(){
+ try{return !!(window.AppInventor&&AppInventor.setWebViewString);}catch(e){return false;}
+}
+function nativeGoogleDone(){
+ nativeGooglePending=false;
+ const b=$('google');if(b)b.disabled=false;
+}
+window.guerreGoogleSuccess=function(name,email){
+ nativeGoogleDone();
+ const cleanName=String(name||'').trim().slice(0,60);
+ const cleanEmail=String(email||'').trim().slice(0,120);
+ const shown=cleanName||(validEmail(cleanEmail)?cleanEmail.split('@')[0]:'')||storeGet('cr_last_player')||'Chevalier';
+ storeSet('cr_native_google_session',JSON.stringify({provider:'google-native',name:shown,email:validEmail(cleanEmail)?cleanEmail:'',ts:Date.now()}));
+ storeSet('cr_last_player',shown);
+ if(validEmail(cleanEmail))storeSet('cr_last_email',cleanEmail);
+ loginError('');
+ enterGame(shown);
+};
+window.guerreGoogleFailed=function(message){
+ nativeGoogleDone();
+ loginError(String(message||'').trim()||'Connexion Google annulée ou impossible. Réessaie, ou utilise le formulaire ou Invité.');
+};
+(function restoreNativeGoogleSession(){
+ try{
+  const s=JSON.parse(storeGet('cr_native_google_session')||'null');
+  if(s&&s.provider==='google-native'&&s.name)enterGame(s.name);
+ }catch(e){}
+})();
+async function googleWebFallback(){
+ const auth=await firebaseAuth(),provider=new fb.GoogleAuthProvider();
+ const hint=storeGet('cr_last_email');if(hint)provider.setCustomParameters({login_hint:hint});
+ const inWebView=/; wv\)|WebView/i.test(navigator.userAgent);
+ if(inWebView){loginError('Ouverture de Google… si Google bloque le WebViewer, reviens et utilise le formulaire ou Invité.');await fb.signInWithRedirect(auth,provider);return;}
+ try{await fb.signInWithPopup(auth,provider);}
+ catch(e){
+  if(['auth/popup-blocked','auth/cancelled-popup-request'].includes(e.code))await fb.signInWithRedirect(auth,provider);
+  else throw e;
+ }
+}
 $('google').onclick=async()=>{
  loginError('');
- try{
-  const auth=await firebaseAuth(),provider=new fb.GoogleAuthProvider();
-  const hint=storeGet('cr_last_email');if(hint)provider.setCustomParameters({login_hint:hint});
-  const inWebView=/; wv\)|WebView/i.test(navigator.userAgent);
-  if(inWebView){loginError('Ouverture de Google… si Google bloque le WebViewer, reviens et utilise le formulaire ou Invité.');await fb.signInWithRedirect(auth,provider);return;}
-  try{await fb.signInWithPopup(auth,provider);}
-  catch(e){
-   if(['auth/popup-blocked','auth/cancelled-popup-request'].includes(e.code))await fb.signInWithRedirect(auth,provider);
-   else throw e;
-  }
- }catch(e){authError(e);}
+ if(nativeGoogleBridge()){
+  if(nativeGooglePending)return;
+  nativeGooglePending=true;$('google').disabled=true;
+  loginError('Ouverture du choix du compte Google…');
+  try{AppInventor.setWebViewString('guerre_google');}
+  catch(e){window.guerreGoogleFailed('Connexion Google native indisponible. Réessaie, ou utilise le formulaire ou Invité.');return;}
+  setTimeout(()=>{if(nativeGooglePending){nativeGoogleDone();loginError('Google n’a pas répondu. Réessaie, ou utilise le formulaire ou Invité.');}},120000);
+  return;
+ }
+ try{await googleWebFallback();}catch(e){authError(e);}
 };
 firebaseAuth().catch(()=>{}); /* restaure la session Google/formulaire sans retaper */
 const lastPlayer=storeGet('cr_last_player');
