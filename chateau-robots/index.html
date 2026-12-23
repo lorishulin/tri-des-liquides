@@ -158,6 +158,10 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 #evo{background:#07182e}
 #evoControls button{border-radius:14px;background:linear-gradient(160deg,#234b73,#0b2747)}
 @media(orientation:landscape) and (max-height:560px){#menu .logo{width:58px;height:58px}#menu h1{font-size:28px}#menu p{font-size:12px;padding:3px 10px}.big{padding:9px 24px;font-size:17px}#multiplayer{padding:7px 26px;font-size:15px}#difficulty{font-size:12px}#difficulty button{padding:5px 9px}}
+#rewardBox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;color:#fff;font-weight:900}
+#rewardAd{border:0;border-radius:999px;padding:8px 16px;font-weight:900;background:linear-gradient(#ffe08a,#f0ad2e);color:#3a2400;cursor:pointer;box-shadow:0 4px #9a5a00}
+#rewardAd:disabled{opacity:.5;cursor:default;box-shadow:none}
+#adToast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;display:none;max-width:92vw;padding:10px 16px;border-radius:999px;background:rgba(3,18,38,.94);color:#fff;font-weight:800;text-align:center;border:1px solid #f2c14e}
 </style></head><body>
 <div id="wrap">
 <div id="hud"><button id="tdMenu" type="button">Menu</button><span class="pill">Base <span id="lives">20</span></span><span class="pill">Pièces <span id="coins">260</span></span><span class="pill">Niveau <span id="level">1</span> · Vague <span id="wave">0</span>/8</span><span style="flex:1"></span><button id="freeze" title="Gel">Gel</button><button id="meteor" title="Météore">Météore</button><button id="repair" title="Réparer">Réparer</button><button id="sound" title="Son">Son</button><button id="pause" aria-label="Pause">Pause</button><button id="speed">×1</button><button id="start">VAGUE</button></div>
@@ -195,6 +199,7 @@ body{background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Arial
 <div><button id="lvlPrev" class="google" type="button">Préc.</button> <span id="lvlPick" style="font-weight:900;color:#fff;text-shadow:1px 2px 3px #245a"></span> <button id="lvlNext" class="google" type="button">Suiv.</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="big" id="play">TOWER DÉFENSE</button><button class="big" id="playEvo" style="background:linear-gradient(#ba68c8,#6a1b9a);color:#fff;box-shadow:0 6px #38006b">ÉVOLUTION DES ÈRES</button></div>
 <div id="difficulty" aria-label="Difficulté IA"><span>IA robot :</span><button type="button" data-diff="facile">Facile</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hardcore">Hardcore</button></div>
 <div id="multiBox"><button class="big" id="multiplayer" type="button" disabled aria-disabled="true">MULTIJOUEUR</button><small>Aucun joueur disponible pour le moment</small></div>
+<div id="rewardBox"><span>Gemmes : <span id="gems">0</span></span><button id="rewardAd" type="button">Pub bonus : +10 gemmes et +150 or</button></div>
 <p id="saveinfo"></p>
 <button id="logout" type="button">Changer de compte</button>
 </div>
@@ -435,14 +440,14 @@ function update(dt){
  parts=parts.filter(p=>p.life>0);
  if(lives<=0){
   lives=0;running=false;waveActive=false;
-  showMenu('Recommencer');msg('Ta base est tombée !');
+  showMenu('Recommencer');msg('Ta base est tombée !');maybeInterstitial('td-defeat');
  }
  if(waveActive&&!spawnQueue.length&&!robots.length){
   waveActive=false;const perfect=leaksThisWave===0;coins+=30+wave*5+(perfect?25:0);
   if(wave>=8){
    level++;unlocked=Math.max(unlocked,level);try{localStorage.setItem('cr_level',level);localStorage.setItem('cr_unlocked',unlocked);}catch(e){}saveInfo();beep(880,.35,'triangle');
    wave=0;coins+=150;lives=Math.min(20,lives+5);
-   msg('Niveau terminé ! '+era().name+' · Niveau '+level);
+   msg('Niveau terminé ! '+era().name+' · Niveau '+level);maybeInterstitial('td-level');
   }else msg('Vague terminée ! +'+(30+wave*5+(perfect?25:0))+' pièces'+(perfect?' · Parfaite !':''));
   $('start').disabled=false;
  }
@@ -937,7 +942,7 @@ function evoFrame(ts){
    }else if(ev.type==='end'){
     $('evoEndTitle').textContent=ev.winner==='player'?'Victoire !':'Défaite';
     $('evoEndText').textContent=ev.winner==='player'?'La base ennemie est détruite. Ton ère finale : '+EVO_ERAS[evo.player.era].name+'.':'Ta base est tombée. Réessaie et évolue plus vite !';
-    $('evoEnd').classList.add('on');beep(ev.winner==='player'?990:140,.5,'triangle');
+    $('evoEnd').classList.add('on');beep(ev.winner==='player'?990:140,.5,'triangle');maybeInterstitial('evo-end');
    }
   }
  }
@@ -955,6 +960,45 @@ $('evoMenu').onclick=evoStopToMenu;
 $('evoEndMenu').onclick=evoStopToMenu;
 $('evoAgain').onclick=evoStart;
 requestAnimationFrame(evoFrame);
+
+
+/* --- Publicités Guerre des Âges ---
+   Rewarded uniquement sur clic volontaire. Interstitiel rare : après 3 fins
+   de niveau/partie, au moins 5 min entre deux, jamais avant le niveau 3
+   ni pendant les 2 premières parties (début/tuto protégés).
+   Bridge Kodular : AppInventor.setWebViewString('guerre_rewarded'|'guerre_interstitial')
+   Callbacks Kodular : guerreAdRewarded(true/false), guerreAdFailed(), guerreAdClosed().
+   Web sans bridge : aucune fausse pub, aucune récompense. */
+let gems=0,adPending=null,adEnds=0,lastInterstitial=0;
+try{gems=Math.max(0,+(localStorage.getItem('cr_gems')||0));adEnds=+(localStorage.getItem('cr_ad_ends')||0);lastInterstitial=+(localStorage.getItem('cr_ad_last')||0);}catch(e){}
+function adToast(t){const e=$('adToast');if(!e)return;e.textContent=t;e.style.display='block';clearTimeout(adToast._t);adToast._t=setTimeout(()=>e.style.display='none',3500);}
+function refreshGems(){const e=$('gems');if(e)e.textContent=gems;const b=$('rewardAd');if(b)b.disabled=!!adPending;}
+function adBridge(cmd){try{if(window.AppInventor&&AppInventor.setWebViewString){AppInventor.setWebViewString(cmd);return true;}}catch(e){}return false;}
+function requestRewarded(){
+ if(adPending)return;
+ if(!adBridge('guerre_rewarded')){adToast('Pub bonus disponible dans l’application Android. Aucune récompense sur le web.');return;}
+ adPending='rewarded';refreshGems();adToast('Chargement de la pub bonus…');
+ setTimeout(()=>{if(adPending==='rewarded'){adPending=null;refreshGems();adToast('Pub indisponible pour le moment. Réessaie plus tard.');}},45000);
+}
+window.guerreAdRewarded=function(ok){
+ if(adPending!=='rewarded')return;adPending=null;
+ if(ok===true||ok==='true'||ok===1){gems+=10;coins+=150;try{localStorage.setItem('cr_gems',gems);}catch(e){}adToast('Récompense reçue : +10 gemmes et +150 or !');if(typeof hud==='function')hud();}
+ else adToast('Pub fermée avant la fin : pas de récompense.');
+ refreshGems();
+};
+window.guerreAdFailed=function(){if(!adPending)return;adPending=null;refreshGems();adToast('Pub indisponible pour le moment.');};
+window.guerreAdClosed=function(){if(adPending==='interstitial'){adPending=null;refreshGems();}};
+function maybeInterstitial(source){
+ adEnds++;try{localStorage.setItem('cr_ad_ends',adEnds);}catch(e){}
+ const now=Date.now();
+ if(adPending||level<3||adEnds<=2||adEnds%3!==0||now-lastInterstitial<5*60*1000)return false;
+ if(!adBridge('guerre_interstitial'))return false;
+ adPending='interstitial';lastInterstitial=now;try{localStorage.setItem('cr_ad_last',now);}catch(e){}
+ setTimeout(()=>{if(adPending==='interstitial')adPending=null;},45000);
+ return true;
+}
+const rewardBtn=$('rewardAd');if(rewardBtn)rewardBtn.onclick=requestRewarded;
+refreshGems();
 
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
@@ -1104,4 +1148,5 @@ $('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('cr_sound',sou
 $('lvlPrev').onclick=()=>{level=Math.max(1,level-1);try{localStorage.setItem('cr_level',level);}catch(e){}saveInfo();hud();};
 $('lvlNext').onclick=()=>{level=Math.min(unlocked,level+1);try{localStorage.setItem('cr_level',level);}catch(e){}saveInfo();hud();};
 resize();hud();requestAnimationFrame(loop);
-</script></body></html>
+</script><div id="adToast" role="status"></div>
+</body></html>
