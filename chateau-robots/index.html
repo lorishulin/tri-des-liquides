@@ -55,7 +55,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #loginSubmit:active{transform:translateY(3px);box-shadow:0 1px #9a5a00}
 .or{display:flex;align-items:center;gap:10px;color:#789;font-weight:800;font-size:12px;margin:11px 0 8px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:#cbd8e2}
-.others{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.others{display:grid;grid-template-columns:1fr;gap:6px}
 .others button{border:1px solid #cbd8e2;background:#fff;border-radius:20px;padding:8px 13px;font-weight:800;font-size:13px;color:#345;cursor:pointer}
 #google{width:100%;margin-top:9px;border:1px solid #ccc;border-radius:16px;padding:12px;font-size:16px;font-weight:800;background:#fff;color:#333;box-shadow:0 3px 8px #0002;cursor:pointer}
 #guest{margin-top:9px;border:0;background:none;color:#456;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px}
@@ -137,12 +137,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <input id="playerCode" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="8 caractères minimum"></div>
 <button id="loginSubmit" type="submit">Se connecter</button>
 </form>
-<div class="or">AUTRES CONNEXIONS</div>
+<div class="or">OU</div>
 <div class="others">
-<button type="button" data-provider="github">GitHub</button>
-<button type="button" data-provider="x">X</button>
-<button type="button" data-provider="twitch">Twitch</button>
-<button type="button" data-provider="email">E-mail</button>
+<button type="button" data-provider="x">Se connecter avec X</button>
 </div>
 <button class="google" id="google" type="button"><span style="color:#4285F4;font-weight:900">G</span> Se connecter avec Google</button>
 <button id="guest" type="button">Jouer sans compte</button>
@@ -923,7 +920,7 @@ requestAnimationFrame(evoFrame);
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
-   Google / GitHub / X / Twitch / e-mail : Firebase ou backend, aucun faux compte. */
+   Formulaire e-mail, Google et X : Firebase ou backend, aucun faux compte. */
 let authMode='login',playerName='';
 function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -1009,8 +1006,8 @@ function providerSoon(name,bridge){
 }
 /* Firebase Auth — config web publique (pas un secret).
    Projet ChateauRobots, domaine autorisé lorishulin.github.io.
-   Fournisseurs actifs : Google, e-mail/mot de passe, GitHub.
-   X (OAuth2 PKCE) et Twitch (OAuth2) passent par le backend Gogoland,
+   Fournisseurs actifs : Google et e-mail/mot de passe.
+   X (OAuth2 PKCE) passe par le backend Gogoland,
    qui signe une session propre (pas de clé Firebase, pas de faux compte). */
 const FIREBASE_CONFIG={
  apiKey:'AIzaSyA0C5PtyQkbUHmJR0eu1x6GctPRCcDO6Nk',
@@ -1049,34 +1046,7 @@ $('google').onclick=async()=>{
   }
  }catch(e){authError(e);}
 };
-async function emailAuth(){
- const email=$('playerEmail').value.trim(),pass=$('playerCode').value;
- if(!validEmail(email)){$('playerEmail').focus();return loginError('Entre ton adresse e-mail, puis ton mot de passe / code.');}
- if(pass.length<8){$('playerCode').focus();return loginError('Mot de passe / code : 8 caractères minimum.');}
- try{
-  const auth=await firebaseAuth();
-  if(authMode==='create'){
-   const cred=await fb.createUserWithEmailAndPassword(auth,email,pass);
-   const name=$('playerName').value.trim();
-   if(validPseudo(name)){try{await fb.updateProfile(cred.user,{displayName:name});}catch(e){}await saveLocal(name,email,pass);storeSet('cr_last_player',name);}
-  }else await fb.signInWithEmailAndPassword(auth,email,pass);
-  storeSet('cr_last_email',email);
- }catch(e){authError(e);}
-}
-async function githubAuth(){
- loginError('');
- try{
-  const auth=await firebaseAuth(),provider=new fb.GithubAuthProvider();
-  try{await fb.signInWithPopup(auth,provider);}
-  catch(e){
-   if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))
-    await fb.signInWithRedirect(auth,provider);
-   else throw e;
-  }
- }catch(e){authError(e);}
-}
 const X_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/x';
-const TWITCH_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/twitch';
 async function backendAuth(name,backend){
  loginError('');
  try{
@@ -1086,26 +1056,25 @@ async function backendAuth(name,backend){
  }catch(e){loginError('Connexion '+name+' bientôt disponible — en attendant, pseudo + e-mail + mot de passe ou invité.');}
 }
 function xAuth(){return backendAuth('X',X_BACKEND);}
-function twitchAuth(){return backendAuth('Twitch',TWITCH_BACKEND);}
 const SESSION_BACKEND='https://gogolnom-0043ad31.reverhost.com/api/chateau-auth/session';
 async function acceptBackendSession(token){
  const r=await fetch(SESSION_BACKEND,{headers:{Authorization:'Bearer '+token}});
  if(!r.ok)throw new Error('session-refusee');
  const compte=await r.json();
- if(!compte.ok||!compte.uid)throw new Error('session-refusee');
+ if(!compte.ok||!compte.uid||String(compte.uid).startsWith('twitch:'))throw new Error('session-refusee');
  storeSet('cr_backend_session',token);
  storeSet('cr_last_player',compte.name||compte.username||'Chevalier');
  enterGame(compte.name||compte.username||'Chevalier');
 }
 (async()=>{
  const hash=new URLSearchParams(location.hash.slice(1));
- for(const [name,key] of [['X','x'],['Twitch','twitch']]){
-  if(hash.get(key+'_error')){history.replaceState(null,'',location.pathname+location.search);
-   loginError('Connexion '+name+' annulée ou expirée, réessaie.');return;}
-  const token=hash.get(key+'_token');if(!token)continue;
+ if(hash.get('x_error')){history.replaceState(null,'',location.pathname+location.search);
+  loginError('Connexion X annulée ou expirée, réessaie.');return;}
+ const token=hash.get('x_token');
+ if(token){
   history.replaceState(null,'',location.pathname+location.search);
   try{await acceptBackendSession(token);}
-  catch(e){loginError('Connexion '+name+' impossible pour le moment, réessaie.');}
+  catch(e){loginError('Connexion X impossible pour le moment, réessaie.');}
   return;
  }
  const saved=storeGet('cr_backend_session');
@@ -1114,14 +1083,7 @@ async function acceptBackendSession(token){
   catch(e){try{localStorage.removeItem('cr_backend_session');}catch(_){}}
  }
 })();
-document.querySelectorAll('.others button').forEach(b=>{
- b.onclick=()=>{
-  if(b.dataset.provider==='email')return emailAuth();
-  if(b.dataset.provider==='github')return githubAuth();
-  if(b.dataset.provider==='x')return xAuth();
-  if(b.dataset.provider==='twitch')return twitchAuth();
- };
-});
+document.querySelectorAll('.others button').forEach(b=>{b.onclick=()=>xAuth();});
 const lastPlayer=storeGet('cr_last_player');
 if(lastPlayer&&validPseudo(lastPlayer))$('playerName').value=lastPlayer;
 const lastEmail=storeGet('cr_last_email');if(lastEmail)$('playerEmail').value=lastEmail;
