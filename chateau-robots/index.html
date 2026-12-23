@@ -86,6 +86,32 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .tabs{margin-bottom:7px}.tabs button{padding:7px}.field{margin-bottom:7px}.field input{padding:8px 11px}
 #loginSubmit{padding:10px}.or{margin:8px 0 6px}.others button{padding:6px 10px}#google{margin-top:7px;padding:9px}#guest{margin-top:5px}
 }
+
+/* Mode Évolution des ères : bataille en lane, identité originale */
+#evo{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;background:#87ceeb;overflow:hidden}
+#evo.on{display:flex}
+#evoHud{min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 7px;background:linear-gradient(#4a2c14,#2b1708);color:#fff;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0006;z-index:2}
+#evoHud .pill{padding:4px 8px}
+#evoHud button,#evoControls button{border:0;border-radius:13px;font-weight:900;cursor:pointer}
+#evoHud button{padding:7px 10px;background:#ffd34d;color:#4a2b00}
+#evoStage{flex:1;position:relative;min-height:0}
+#evoCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#evoMsg{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#000b;color:#fff;padding:7px 14px;border-radius:18px;font-weight:800;display:none;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;z-index:3}
+#evoEnd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0007;z-index:4}
+#evoEnd.on{display:flex}
+#evoEndBox{background:#fff;border-radius:22px;padding:20px 28px;text-align:center;box-shadow:0 14px 40px #0007}
+#evoEndBox h2{margin:0 0 8px;color:#5a2d00;font-size:32px}
+#evoEndBox p{margin:0 0 14px;font-weight:800;color:#456}
+#evoEndBox button{border:0;border-radius:22px;padding:12px 24px;margin:0 4px;font-size:17px;font-weight:900;background:linear-gradient(#ffe066,#f5a623);color:#5a2d00;box-shadow:0 4px #9a5a00;cursor:pointer}
+#evoControls{min-height:76px;display:flex;gap:6px;padding:6px;background:linear-gradient(#4a2c14,#2b1708);box-shadow:0 -2px 8px #0006;z-index:2}
+#evoControls button{flex:1;padding:4px 3px;color:#fff;font-size:13px;line-height:1.15;background:linear-gradient(#607d8b,#263238);border:2px solid #ffffff44}
+#evoControls button small{display:block;color:#ffe58a;font-size:11px;margin-top:2px}
+#evoControls button:disabled{opacity:.42;cursor:default}
+#evoEvolve{background:linear-gradient(#8e24aa,#4a148c)!important}
+#evoSpecial{background:linear-gradient(#e64a19,#7f1d00)!important}
+#evoTurret{background:linear-gradient(#00838f,#004d40)!important}
+@media(max-width:760px){#evoHud{font-size:12px;gap:4px;padding:4px}#evoHud .pill{padding:3px 5px}#evoHud button{padding:6px 7px;font-size:12px}#evoControls{min-height:68px;gap:4px;padding:4px}#evoControls button{font-size:11px}#evoControls button small{font-size:10px}}
+@media(orientation:landscape) and (max-height:430px){#evoHud{min-height:38px}#evoControls{min-height:62px}#menu{gap:7px}#menu .scene{font-size:54px}#menu h1{font-size:34px}.big{padding:11px 38px;font-size:21px}}
 #msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 16px;border-radius:20px;font-weight:700;display:none;z-index:4;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div id="wrap">
@@ -127,9 +153,34 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <h1>Château vs Robots - Tower Défense</h1>
 <p>Commence à l’âge de pierre et termine face aux robots futuristes.<br>Chaque ère change le décor, tes tours, ta base et les ennemis.</p>
 <div id="playerLine"></div>
-<div><button id="lvlPrev" class="google" type="button">Préc.</button> <span id="lvlPick" style="font-weight:900;color:#fff;text-shadow:1px 2px 3px #245a"></span> <button id="lvlNext" class="google" type="button">Suiv.</button></div><button class="big" id="play">JOUER</button>
+<div><button id="lvlPrev" class="google" type="button">Préc.</button> <span id="lvlPick" style="font-weight:900;color:#fff;text-shadow:1px 2px 3px #245a"></span> <button id="lvlNext" class="google" type="button">Suiv.</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="big" id="play">TOWER DÉFENSE</button><button class="big" id="playEvo" style="background:linear-gradient(#ba68c8,#6a1b9a);color:#fff;box-shadow:0 6px #38006b">ÉVOLUTION DES ÈRES</button></div>
 <p id="saveinfo"></p>
 <button id="logout" type="button">Changer de compte</button>
+</div>
+
+<div id="evo" aria-label="Mode Évolution des ères">
+<div id="evoHud">
+<span class="pill">Or <span id="evoGold">0</span></span>
+<span class="pill">XP <span id="evoXp">0</span></span>
+<span class="pill" id="evoEra">Âge de pierre</span>
+<span class="pill">Ennemi <span id="evoEnemyEra">Âge de pierre</span></span>
+<span style="flex:1"></span>
+<button id="evoSound" type="button">Son</button>
+<button id="evoPause" type="button">Pause</button>
+<button id="evoSpeed" type="button">×1</button>
+<button id="evoMenu" type="button">Menu</button>
+</div>
+<div id="evoStage"><canvas id="evoCanvas"></canvas><div id="evoMsg"></div>
+<div id="evoEnd"><div id="evoEndBox"><h2 id="evoEndTitle">Victoire !</h2><p id="evoEndText"></p><button id="evoAgain" type="button">Rejouer</button><button id="evoEndMenu" type="button">Menu</button></div></div>
+</div>
+<div id="evoControls">
+<button id="evoUnit0" type="button"></button>
+<button id="evoUnit1" type="button"></button>
+<button id="evoUnit2" type="button"></button>
+<button id="evoTurret" type="button"></button>
+<button id="evoSpecial" type="button"></button>
+<button id="evoEvolve" type="button"></button>
+</div>
 </div>
 <script>
 "use strict";
@@ -141,6 +192,7 @@ for(let x=7;x>=2;x--)pathCells.push([x,3]); pathCells.push([2,4]);
 for(let x=2;x<11;x++)pathCells.push([x,5]);
 const pathSet=new Set(pathCells.map(p=>p[0]+','+p[1]));
 const slots=[[1,0],[4,0],[6,0],[8,2],[9,1],[5,2],[3,2],[1,3],[4,4],[7,4],[9,4],[1,6],[4,6],[7,6],[9,6],[10,3]];
+const slotSet=new Set(slots.map(p=>p[0]+','+p[1]));
 const TYPES={
  archer:{name:'Tour',icon:'●',cost:50,range:2.7,dmg:15,rate:.55,color:'#a06a2c',roof:'#c0392b',proj:'#fff2b0',magic:false},
  cata:{name:'Tour',icon:'●',cost:90,range:3.0,dmg:40,rate:1.5,color:'#8d8d9c',roof:'#5d6d7e',proj:'#e8e8e8',magic:false,splash:1},
@@ -569,6 +621,305 @@ $('play').onclick=()=>{
  hud();
  msg(era().name+' · Défends ta '+era().base.toLowerCase()+' contre les '+era().enemy);saveInfo();
 };
+
+/*EVO_CORE_START*/
+/* Mécaniques génériques de bataille par ères, noms et identité originaux. */
+const EVO_ERAS=[
+{name:'Âge de pierre',short:'Pierre',sky:'#8ed0e8',ground:'#79a653',base:'#8d6e63',accent:'#5d4037',units:[['Chasseur à massue',20],['Lanceur de pierres',35],['Mammouth blindé',110]],turret:'Lance-rochers',special:'Pluie de rochers'},
+{name:'Âge médiéval',short:'Médiéval',sky:'#7ecdf2',ground:'#63b34e',base:'#bdb2a0',accent:'#c0392b',units:[['Chevalier',55],['Archer du château',80],['Bélier royal',260]],turret:'Catapulte',special:'Pluie de flèches'},
+{name:'Âge industriel',short:'Industriel',sky:'#9db7c4',ground:'#7d8b5a',base:'#a1887f',accent:'#37474f',units:[['Soldat vapeur',140],['Fusilier',210],['Char vapeur',650]],turret:'Mortier',special:'Barrage de mortiers'},
+{name:'Âge moderne',short:'Moderne',sky:'#87b5d6',ground:'#5f8f5a',base:'#90a4ae',accent:'#263238',units:[['Fantassin',360],['Tireur précis',540],['Tank blindé',1650]],turret:'Lance-roquettes',special:'Frappe aérienne'},
+{name:'Âge futuriste',short:'Futuriste',sky:'#1d2a6b',ground:'#234d5a',base:'#5e35b1',accent:'#00e5ff',units:[['Robot à lame',900],['Robot plasma',1400],['Méca géant',4200]],turret:'Canon plasma',special:'Laser orbital'}];
+const EVO_XP=[120,380,950,2200];
+const EVO_ROLE=[
+{hp:95,dmg:16,range:2.2,speed:5.2,rate:.85,xp:12},
+{hp:65,dmg:20,range:13,speed:4.7,rate:1.15,xp:16},
+{hp:330,dmg:42,range:2.8,speed:3.1,rate:1.35,xp:42}];
+function evoScale(era){return Math.pow(2.0,era);}
+function evoSide(){return{era:0,gold:180,xp:0,baseHp:650,baseMax:650,turrets:[],specialCd:0,spawnCd:0,aiT:1.2,turretT:8};}
+function evoCreate(){const st={time:0,over:false,winner:null,player:evoSide(),enemy:evoSide(),units:[],shots:[],parts:[],nextId:1,events:[]};st.player.gold=250;st.enemy.gold=145;return st;}
+function evoUnitCost(era,role){return EVO_ERAS[era].units[role][1];}
+function evoTurretCost(side){return Math.round((120+side.turrets.length*90)*Math.pow(1.9,side.era));}
+function evoSpawn(st,who,role,free){
+ const side=st[who],cost=evoUnitCost(side.era,role);
+ if(st.over||side.spawnCd>0||(!free&&side.gold<cost))return null;
+ side.spawnCd=.32;
+ if(!free)side.gold-=cost;
+ const r=EVO_ROLE[role],sc=evoScale(side.era),dir=who==='player'?1:-1;
+ const u={id:st.nextId++,who,role,era:side.era,x:who==='player'?11:89,hp:r.hp*sc,maxhp:r.hp*sc,dmg:r.dmg*1.3*sc*Math.min(5,1+Math.max(0,st.time-210)/95),range:r.range,speed:r.speed,rate:r.rate,cool:Math.random()*.25,flash:0,wob:Math.random()*6,dir};
+ st.units.push(u);return u;
+}
+function evoBuyTurret(st,who){
+ const side=st[who],cost=evoTurretCost(side);
+ if(st.over||side.gold<cost||side.turrets.length>=3)return false;
+ side.gold-=cost;side.turrets.push({era:side.era,lvl:1,cool:0});return true;
+}
+function evoEvolve(st,who){
+ const side=st[who];
+ if(st.over||side.era>=4||side.xp<EVO_XP[side.era])return false;
+ side.xp-=EVO_XP[side.era];side.era++;
+ const add=Math.round(120*evoScale(side.era));side.baseMax+=add;side.baseHp=Math.min(side.baseMax,side.baseHp+add);
+ st.events.push({type:'evolve',who,era:side.era});return true;
+}
+function evoSpecial(st,who){
+ const side=st[who],foe=who==='player'?'enemy':'player';
+ if(st.over||side.specialCd>0)return false;
+ side.specialCd=35;
+ const dmg=95*evoScale(side.era);
+ for(const u of st.units)if(u.who===foe){u.hp-=dmg;u.flash=1;}
+ st.events.push({type:'special',who,era:side.era});return true;
+}
+function evoDamageBase(st,who,dmg){
+ const side=st[who];side.baseHp-=dmg;
+ if(side.baseHp<=0&&!st.over){side.baseHp=0;st.over=true;st.winner=who==='player'?'enemy':'player';st.events.push({type:'end',winner:st.winner});}
+}
+function evoStep(st,dt){
+ if(st.over)return st;
+ st.time+=dt;
+ for(const who of['player','enemy']){
+  const side=st[who];
+  side.gold+=dt*(15+side.era*13)*(1+st.time/650)*(who==='enemy'?.78:1);
+  side.specialCd=Math.max(0,side.specialCd-dt);side.spawnCd=Math.max(0,side.spawnCd-dt);
+ }
+ // IA ennemie : achats, tourelle, évolution et spécial indépendants.
+ const ai=st.enemy;ai.aiT-=dt;ai.turretT-=dt;
+ if(ai.era<4&&ai.xp>=EVO_XP[ai.era])evoEvolve(st,'enemy');
+ if(ai.aiT<=0){
+  ai.aiT=1.8+Math.random()*.9;
+  const affordable=[0,1,2].filter(r=>ai.gold>=evoUnitCost(ai.era,r));
+  if(affordable.length){
+   const roll=Math.random();
+   const role=roll<.48?0:roll<.82?1:2;
+   evoSpawn(st,'enemy',affordable.includes(role)?role:affordable[affordable.length-1]);
+  }
+ }
+ if(ai.turretT<=0){ai.turretT=16;if(ai.turrets.length<3&&ai.gold>evoTurretCost(ai)*1.7)evoBuyTurret(st,'enemy');}
+ if(ai.specialCd<=0&&st.units.filter(u=>u.who==='player').length>=8)evoSpecial(st,'enemy');
+ // Tourelles des deux bases.
+ for(const who of['player','enemy']){
+  const side=st[who],foe=who==='player'?'enemy':'player',bx=who==='player'?7:93;
+  side.turrets.forEach((t,i)=>{
+   t.cool-=dt;if(t.cool>0)return;
+   let target=null,bd=1e9;
+   for(const u of st.units)if(u.who===foe&&u.hp>0){const d=Math.abs(u.x-bx);if(d<30&&d<bd){bd=d;target=u;}}
+   if(target){t.cool=1.05;const dmg=24*evoScale(t.era);target.hp-=dmg;target.flash=1;st.shots.push({x:bx,y:18+i*13,tx:target.x,ty:8,life:.16,color:who==='player'?'#ffe082':'#ff8a80'});}
+  });
+ }
+ // Unités : avancer, bloquer au contact, tirer/frapper, attaquer la base.
+ const sorted=[...st.units].sort((a,b)=>a.x-b.x);
+ for(const u of sorted){
+  if(u.hp<=0)continue;
+  u.cool-=dt;u.flash=Math.max(0,u.flash-dt*6);
+  const foe=u.who==='player'?'enemy':'player';
+  let target=null,bd=1e9;
+  for(const o of st.units)if(o.who===foe&&o.hp>0){
+   const ahead=(o.x-u.x)*u.dir;
+   if(ahead>=-1&&ahead<bd){bd=ahead;target=o;}
+  }
+  const baseX=u.who==='player'?93:7,baseDist=(baseX-u.x)*u.dir;
+  if(target&&bd<=u.range){
+   if(u.cool<=0){u.cool=u.rate;target.hp-=u.dmg;target.flash=1;if(u.range>4)st.shots.push({x:u.x,y:10,tx:target.x,ty:8,life:.14,color:u.who==='player'?'#fff59d':'#ffab91'});}
+  }else if(baseDist<=u.range+2){
+   if(u.cool<=0){u.cool=u.rate;evoDamageBase(st,foe,u.dmg);}
+  }else{
+   let nx=u.x+u.dir*u.speed*dt;
+   // Petit espacement pour éviter un tas illisible.
+   for(const o of st.units)if(o!==u&&o.who===u.who&&o.hp>0){const ahead=(o.x-nx)*u.dir;if(ahead>.25&&ahead<1.15)nx=u.x;}
+   u.x=Math.max(9,Math.min(91,nx));
+  }
+ }
+ for(const u of st.units)if(u.hp<=0&&!u.counted){
+  u.counted=true;
+  const winner=u.who==='player'?'enemy':'player',loser=u.who;
+  st[winner].gold+=Math.round(evoUnitCost(u.era,u.role)*.8);
+  st[winner].xp+=Math.round(EVO_ROLE[u.role].xp*evoScale(u.era)*(winner==='player'?1.15:.72));
+  st[loser].xp+=Math.round(EVO_ROLE[u.role].xp*evoScale(u.era)*.35);
+  st.parts.push({x:u.x,y:8,life:.5,color:u.who==='player'?'#90caf9':'#ffcc80'});
+ }
+ st.units=st.units.filter(u=>u.hp>0);
+ for(const s of st.shots)s.life-=dt;
+ st.shots=st.shots.filter(s=>s.life>0);
+ for(const p of st.parts)p.life-=dt;
+ st.parts=st.parts.filter(p=>p.life>0);
+ return st;
+}
+const EVO_CORE={ERAS:EVO_ERAS,XP:EVO_XP,create:evoCreate,spawn:evoSpawn,buyTurret:evoBuyTurret,evolve:evoEvolve,special:evoSpecial,step:evoStep,unitCost:evoUnitCost,turretCost:evoTurretCost};
+if(typeof window!=='undefined')window.EVO_CORE=EVO_CORE;
+/*EVO_CORE_END*/
+
+/* Interface du mode Évolution */
+let evo=null,evoRunning=false,evoPaused=false,evoSpeed=1,evoLast=0,evoW=0,evoH=0;
+const evoCv=$('evoCanvas'),evoCtx=evoCv.getContext('2d');
+function evoMsg(t){const m=$('evoMsg');m.textContent=t;m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',2600);}
+function evoResize(){
+ const r=evoCv.parentElement.getBoundingClientRect();if(r.width<10||r.height<10)return;
+ const d=Math.min(window.devicePixelRatio||1,2);
+ evoCv.width=Math.round(r.width*d);evoCv.height=Math.round(r.height*d);
+ evoCtx.setTransform(d,0,0,d,0,0);evoW=r.width;evoH=r.height;
+}
+addEventListener('resize',()=>{if(evoRunning)evoResize();});
+function evoStart(){
+ evo=evoCreate();evoRunning=true;evoPaused=false;evoSpeed=1;evoLast=0;
+ $('menu').style.display='none';document.body.classList.remove('playing');
+ $('evo').classList.add('on');$('evoEnd').classList.remove('on');
+ $('evoPause').textContent='Pause';$('evoSpeed').textContent='×1';
+ requestAnimationFrame(()=>{evoResize();evoHud();evoDraw();});
+ evoMsg('Envoie des unités, gagne de l’XP et évolue avant l’ennemi !');
+}
+function evoStopToMenu(){
+ evoRunning=false;$('evo').classList.remove('on');showMenu('TOWER DÉFENSE');saveInfo();
+}
+function evoHud(){
+ if(!evo)return;
+ const p=evo.player,e=evo.enemy,era=EVO_ERAS[p.era];
+ $('evoGold').textContent=Math.floor(p.gold);
+ $('evoXp').textContent=Math.floor(p.xp)+(p.era<4?' / '+EVO_XP[p.era]:'');
+ $('evoEra').textContent=era.name;
+ $('evoEnemyEra').textContent=EVO_ERAS[e.era].short;
+ $('evoSound').textContent=soundOn?'Son oui':'Son non';
+ for(let i=0;i<3;i++){
+  const b=$('evoUnit'+i),cost=evoUnitCost(p.era,i);
+  b.innerHTML=era.units[i][0]+'<small>'+cost+' or</small>';
+  b.disabled=evo.over||evoPaused||p.gold<cost;
+  b.style.background='linear-gradient('+era.accent+',#263238)';
+ }
+ const tc=evoTurretCost(p);
+ $('evoTurret').innerHTML=era.turret+' ('+p.turrets.length+'/3)<small>'+(p.turrets.length>=3?'maximum':tc+' or')+'</small>';
+ $('evoTurret').disabled=evo.over||evoPaused||p.turrets.length>=3||p.gold<tc;
+ $('evoSpecial').innerHTML=era.special+'<small>'+(p.specialCd>0?'prêt dans '+Math.ceil(p.specialCd)+' s':'attaque spéciale')+'</small>';
+ $('evoSpecial').disabled=evo.over||evoPaused||p.specialCd>0;
+ $('evoEvolve').innerHTML=(p.era<4?'Évoluer : '+EVO_ERAS[p.era+1].name:'Ère maximum')+'<small>'+(p.era<4?Math.floor(p.xp)+' / '+EVO_XP[p.era]+' XP':'robots futuristes')+'</small>';
+ $('evoEvolve').disabled=evo.over||evoPaused||p.era>=4||p.xp<EVO_XP[p.era];
+}
+function evoBaseDraw(x,groundY,side,flip){
+ const era=EVO_ERAS[side.era],w=Math.min(92,evoW*.13),h=groundY*.62;
+ evoCtx.save();evoCtx.translate(x,groundY);if(flip)evoCtx.scale(-1,1);
+ evoCtx.fillStyle='rgba(0,0,0,.22)';evoCtx.beginPath();evoCtx.ellipse(0,4,w*.72,10,0,0,7);evoCtx.fill();
+ evoCtx.fillStyle=era.base;
+ if(side.era===0){evoCtx.beginPath();evoCtx.moveTo(-w*.65,0);evoCtx.lineTo(-w*.35,-h);evoCtx.lineTo(w*.25,-h*1.08);evoCtx.lineTo(w*.65,0);evoCtx.closePath();evoCtx.fill();}
+ else if(side.era===4){evoCtx.beginPath();evoCtx.moveTo(-w*.55,0);evoCtx.lineTo(-w*.25,-h*1.12);evoCtx.lineTo(w*.15,-h*.82);evoCtx.lineTo(w*.55,0);evoCtx.closePath();evoCtx.fill();}
+ else{evoCtx.fillRect(-w*.55,-h,w*1.1,h);evoCtx.fillRect(-w*.72,-h*.78,w*.34,h*.78);evoCtx.fillRect(w*.38,-h*.78,w*.34,h*.78);}
+ evoCtx.fillStyle=era.accent;
+ if(side.era===1||side.era===4){evoCtx.beginPath();evoCtx.moveTo(-w*.68,-h);evoCtx.lineTo(0,-h*1.38);evoCtx.lineTo(w*.68,-h);evoCtx.closePath();evoCtx.fill();}
+ else evoCtx.fillRect(-w*.62,-h-8,w*1.24,10);
+ evoCtx.fillStyle='#263238';evoCtx.beginPath();evoCtx.arc(w*.18,-h*.28,w*.18,Math.PI,0);evoCtx.fillRect(w*.0,-h*.28,w*.36,h*.28);evoCtx.fill();
+ evoCtx.fillStyle='#ffe082';evoCtx.fillRect(-w*.38,-h*.72,w*.18,h*.18);evoCtx.fillRect(w*.12,-h*.72,w*.18,h*.18);
+ // Tourelles sur la base.
+ side.turrets.forEach((t,i)=>{
+  const tx=-w*.38+i*w*.38,ty=-h-12-i*2;
+  evoCtx.fillStyle=EVO_ERAS[t.era].accent;evoCtx.fillRect(tx-8,ty-12,16,14);
+  evoCtx.fillRect(tx,ty-17,24,5);
+  evoCtx.fillStyle='#ffd34d';evoCtx.beginPath();evoCtx.arc(tx,ty-14,4,0,7);evoCtx.fill();
+ });
+ evoCtx.restore();
+ // Barre de vie de base.
+ const bw=Math.min(130,evoW*.17),bx=x-bw/2,by=Math.max(8,groundY-h*1.52);
+ evoCtx.fillStyle='rgba(0,0,0,.65)';evoCtx.fillRect(bx,by,bw,10);
+ evoCtx.fillStyle=side.baseHp/side.baseMax>.35?'#69f06e':'#ff5252';
+ evoCtx.fillRect(bx,by,bw*Math.max(0,side.baseHp/side.baseMax),10);
+ evoCtx.fillStyle='#fff';evoCtx.font='800 11px Arial';evoCtx.textAlign='center';
+ evoCtx.fillText(era.name+' · '+Math.ceil(side.baseHp),x,by-4);
+}
+function evoUnitDraw(u,groundY){
+ const x=u.x/100*evoW,era=EVO_ERAS[u.era],s=(u.role===2?1.45:u.role===1?.9:1)*Math.max(.72,Math.min(1.15,evoH/330));
+ const bob=Math.sin(evo.time*9+u.wob)*2;
+ evoCtx.save();evoCtx.translate(x,groundY+bob*.25);evoCtx.scale(u.dir*s,s);
+ evoCtx.fillStyle='rgba(0,0,0,.25)';evoCtx.beginPath();evoCtx.ellipse(0,3,18,5,0,0,7);evoCtx.fill();
+ if(u.role===2&&u.era===0){
+  evoCtx.fillStyle=u.flash>.4?'#fff':'#8d6e63';evoCtx.beginPath();evoCtx.ellipse(0,-24,30,20,0,0,7);evoCtx.fill();
+  evoCtx.beginPath();evoCtx.arc(25,-34,15,0,7);evoCtx.fill();
+  evoCtx.strokeStyle='#d7ccc8';evoCtx.lineWidth=5;evoCtx.beginPath();evoCtx.arc(35,-24,13,-.4,1.5);evoCtx.stroke();
+  evoCtx.fillStyle='#5d4037';evoCtx.fillRect(-22,-12,9,14);evoCtx.fillRect(10,-12,9,14);
+ }else if(u.role===2&&(u.era===3||u.era===4)){
+  evoCtx.fillStyle=u.flash>.4?'#fff':era.accent;evoCtx.fillRect(-30,-22,60,18);
+  evoCtx.fillRect(-12,-38,30,17);evoCtx.fillRect(12,-34,38,6);
+  evoCtx.fillStyle='#263238';for(let i=0;i<5;i++){evoCtx.beginPath();evoCtx.arc(-22+i*11,-3,6,0,7);evoCtx.fill();}
+  if(u.era===4){evoCtx.strokeStyle='#00e5ff';evoCtx.lineWidth=3;evoCtx.beginPath();evoCtx.arc(0,-24,34,0,7);evoCtx.stroke();}
+ }else{
+  evoCtx.fillStyle='#37474f';evoCtx.fillRect(-10,-18,7,18);evoCtx.fillRect(4,-18,7,18);
+  evoCtx.fillStyle=u.flash>.4?'#fff':(u.who==='player'?'#42a5f5':'#ef5350');
+  evoCtx.fillRect(-13,-43,26,27);
+  evoCtx.fillStyle=era.base;evoCtx.beginPath();evoCtx.arc(0,-52,12,0,7);evoCtx.fill();
+  evoCtx.fillStyle=era.accent;evoCtx.fillRect(-13,-64,26,7);
+  evoCtx.strokeStyle='#263238';evoCtx.lineWidth=4;evoCtx.beginPath();
+  if(u.role===1){evoCtx.moveTo(8,-38);evoCtx.lineTo(30,-43);}
+  else{evoCtx.moveTo(9,-39);evoCtx.lineTo(27,-55);}
+  evoCtx.stroke();
+  if(u.era===4){evoCtx.fillStyle='#00e5ff';evoCtx.beginPath();evoCtx.arc(-4,-53,2.5,0,7);evoCtx.arc(5,-53,2.5,0,7);evoCtx.fill();}
+ }
+ evoCtx.restore();
+ const w=34*s;
+ evoCtx.fillStyle='rgba(0,0,0,.65)';evoCtx.fillRect(x-w/2,groundY-76*s,w,5);
+ evoCtx.fillStyle=u.hp/u.maxhp>.35?'#69f06e':'#ff5252';
+ evoCtx.fillRect(x-w/2,groundY-76*s,w*Math.max(0,u.hp/u.maxhp),5);
+}
+function evoDraw(){
+ if(!evo||!evoW||!evoH)return;
+ const pEra=EVO_ERAS[evo.player.era],eEra=EVO_ERAS[evo.enemy.era];
+ const g=evoCtx.createLinearGradient(0,0,evoW,0);
+ g.addColorStop(0,pEra.sky);g.addColorStop(.5,'#cfe8ef');g.addColorStop(1,eEra.sky);
+ evoCtx.fillStyle=g;evoCtx.fillRect(0,0,evoW,evoH);
+ evoCtx.fillStyle='rgba(255,245,157,.95)';evoCtx.beginPath();evoCtx.arc(evoW*.5,34,24,0,7);evoCtx.fill();
+ evoCtx.fillStyle='rgba(255,255,255,.85)';
+ for(let i=0;i<4;i++){const cx=((i*evoW/3.1+evo.time*8)%(evoW+140))-70,cy=24+i*13;evoCtx.beginPath();evoCtx.ellipse(cx,cy,42,12,0,0,7);evoCtx.ellipse(cx+28,cy+3,30,10,0,0,7);evoCtx.fill();}
+ const groundY=evoH*.82;
+ evoCtx.fillStyle=pEra.ground;evoCtx.fillRect(0,groundY,evoW/2,evoH-groundY);
+ evoCtx.fillStyle=eEra.ground;evoCtx.fillRect(evoW/2,groundY,evoW/2,evoH-groundY);
+ evoCtx.fillStyle='rgba(255,255,255,.55)';evoCtx.fillRect(evoW/2-2,groundY,4,evoH-groundY);
+ evoCtx.fillStyle='rgba(0,0,0,.16)';
+ for(let i=0;i<18;i++){const x=(i*83)%evoW;evoCtx.beginPath();evoCtx.ellipse(x,groundY+14+(i%4)*10,22,4,0,0,7);evoCtx.fill();}
+ evoBaseDraw(evoW*.07,groundY,evo.player,false);
+ evoBaseDraw(evoW*.93,groundY,evo.enemy,true);
+ [...evo.units].sort((a,b)=>a.role-b.role).forEach(u=>evoUnitDraw(u,groundY));
+ for(const s of evo.shots){
+  evoCtx.strokeStyle=s.color;evoCtx.lineWidth=3;evoCtx.beginPath();
+  evoCtx.moveTo(s.x/100*evoW,groundY-s.y*2.1);
+  evoCtx.lineTo(s.tx/100*evoW,groundY-s.ty*2.1);evoCtx.stroke();
+ }
+ for(const p of evo.parts){
+  evoCtx.globalAlpha=Math.max(0,Math.min(1,p.life*2));evoCtx.fillStyle=p.color;
+  for(let i=0;i<7;i++){evoCtx.beginPath();evoCtx.arc(p.x/100*evoW+(i-3)*5,groundY-24-Math.abs(i-3)*3,3.4,0,7);evoCtx.fill();}
+  evoCtx.globalAlpha=1;
+ }
+ if(evoPaused&&!evo.over){
+  evoCtx.fillStyle='rgba(0,0,0,.35)';evoCtx.fillRect(0,0,evoW,evoH);
+  evoCtx.fillStyle='#fff';evoCtx.font='900 34px Arial';evoCtx.textAlign='center';evoCtx.fillText('PAUSE',evoW/2,evoH/2);
+ }
+}
+function evoFrame(ts){
+ requestAnimationFrame(evoFrame);
+ if(!evoRunning||!evo)return;
+ const dt=Math.min(.05,evoLast?(ts-evoLast)/1000:0);evoLast=ts;
+ if(!evoPaused&&!evo.over){
+  evoStep(evo,dt*evoSpeed);
+  for(const ev of evo.events.splice(0)){
+   if(ev.type==='evolve'){
+    evoMsg((ev.who==='player'?'Tu évolues : ':'L’ennemi évolue : ')+EVO_ERAS[ev.era].name+' !');
+    beep(ev.who==='player'?880:220,.3,'triangle');
+   }else if(ev.type==='special'){
+    evoMsg((ev.who==='player'?'':'Ennemi : ')+EVO_ERAS[ev.era].special+' !');beep(90,.4,'sawtooth');
+   }else if(ev.type==='end'){
+    $('evoEndTitle').textContent=ev.winner==='player'?'Victoire !':'Défaite';
+    $('evoEndText').textContent=ev.winner==='player'?'La base ennemie est détruite. Ton ère finale : '+EVO_ERAS[evo.player.era].name+'.':'Ta base est tombée. Réessaie et évolue plus vite !';
+    $('evoEnd').classList.add('on');beep(ev.winner==='player'?990:140,.5,'triangle');
+   }
+  }
+ }
+ evoHud();evoDraw();
+}
+$('playEvo').onclick=evoStart;
+for(let i=0;i<3;i++)$('evoUnit'+i).onclick=()=>{if(evo&&evoSpawn(evo,'player',i)){beep(520,.08,'square');evoHud();}};
+$('evoTurret').onclick=()=>{if(evo&&evoBuyTurret(evo,'player')){evoMsg('Tourelle posée sur ta base');beep(700,.12,'triangle');evoHud();}};
+$('evoSpecial').onclick=()=>{if(evo&&evoSpecial(evo,'player'))evoHud();};
+$('evoEvolve').onclick=()=>{if(evo&&evoEvolve(evo,'player'))evoHud();};
+$('evoPause').onclick=()=>{evoPaused=!evoPaused;$('evoPause').textContent=evoPaused?'Reprendre':'Pause';evoHud();};
+$('evoSpeed').onclick=()=>{evoSpeed=evoSpeed>=3?1:evoSpeed+1;$('evoSpeed').textContent='×'+evoSpeed;};
+$('evoSound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('cr_sound',soundOn?'1':'0');}catch(e){}evoHud();if(soundOn)beep(660,.12);};
+$('evoMenu').onclick=evoStopToMenu;
+$('evoEndMenu').onclick=evoStopToMenu;
+$('evoAgain').onclick=evoStart;
+requestAnimationFrame(evoFrame);
+
 /* --- Connexion locale style Gogoland ---
    Compte gardé sur l'appareil : nom + empreinte SHA-256 salée du code.
    Le code n'est jamais envoyé ni gardé en clair. Aucun faux compte :
